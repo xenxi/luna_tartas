@@ -204,7 +204,7 @@
     },
     {
       "sourcePath": "src/content/products/kit-pintura-halloween.yml",
-      "blobSha": "794698ccc539483d4ebe9d44070ffafea710df14",
+      "blobSha": "a0d2b868ba27feed382a2e86c3a63e3f0722c0dc",
       "id": "kit-pintura-halloween",
       "slug": "kit-pintura-halloween",
       "name": "🎨Kit Pinta,lava y vuelve a Pintar!",
@@ -590,5 +590,5 @@
       "order": 20
     }
   ],
-  "generatedAt": "2026-11-21T08:53:11.188120Z"
+  "generatedAt": "2026-11-26T16:57:55.515731Z"
 }
