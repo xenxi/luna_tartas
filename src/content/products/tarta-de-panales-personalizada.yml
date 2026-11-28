@@ -13,7 +13,7 @@ recipients:
   - bebe
 price:
   kind: from
-  amountMinor: 2000
+  amountMinor: 2500
   currency: EUR
 media:
   cover:
@@ -70,10 +70,11 @@ media:
 customization:
   kind: available
   options:
-    - Tarta de Minnie o Mickey con 40 pañales Disney Baby Deliplus — 20 €
-    - Tarta de cualquier temática con 40 pañales de marca blanca — 25 €
-    - Con 40 pañales Dodot —  35 €
-    - Con 40 pañales Huggies- 35€
+    - Tarta de Minnie o Mickey con 40 pañales Disney Baby Deliplus — 25 €
+    - Tarta de cualquier temática con 40 pañales de marca blanca — 30 €
+    - Cualquiera temática
+    - Con 40 pañales Dodot —  38 €
+    - Con 40 pañales Huggies- 38€
     - (winnie the pooh)
   description: La temática, los detalles y el acabado se adaptan al encargo. El tipo de pañal elegido determina la modalidad y el precio.
 featured: false

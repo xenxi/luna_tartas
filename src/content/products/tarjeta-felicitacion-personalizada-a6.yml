@@ -13,7 +13,7 @@ recipients:
   - alguien-especial
 price:
   kind: fixed
-  amountMinor: 190
+  amountMinor: 150
   currency: EUR
 media:
   cover:

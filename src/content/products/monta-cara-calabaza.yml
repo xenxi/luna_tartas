@@ -13,7 +13,7 @@ recipients:
   - ninos
 price:
   kind: fixed
-  amountMinor: 150
+  amountMinor: 195
   currency: EUR
 media:
   cover:

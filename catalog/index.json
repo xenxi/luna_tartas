@@ -204,14 +204,14 @@
     },
     {
       "sourcePath": "src/content/products/kit-pintura-halloween.yml",
-      "blobSha": "a0d2b868ba27feed382a2e86c3a63e3f0722c0dc",
+      "blobSha": "d0a19df7c44ca0fe0cc86e4406fa6d7457646d47",
       "id": "kit-pintura-halloween",
       "slug": "kit-pintura-halloween",
       "name": "🎨Kit Pinta,lava y vuelve a Pintar!",
       "status": "published",
       "price": {
         "kind": "from",
-        "amountMinor": 230,
+        "amountMinor": 290,
         "currency": "EUR"
       },
       "inventory": {
@@ -228,10 +228,10 @@
     },
     {
       "sourcePath": "src/content/products/lamina-historia-del-nombre.yml",
-      "blobSha": "c4f42cf2d3e716fcf9ed4a9d713a4d2606157496",
+      "blobSha": "b23f0570a8207aefbc3b564642f2a0d159623872",
       "id": "lamina-historia-del-nombre",
       "slug": "lamina-historia-del-nombre",
-      "name": "Significado del nombre",
+      "name": "Cuadro Significado del nombre",
       "status": "draft",
       "price": {
         "kind": "fixed",
@@ -324,10 +324,10 @@
     },
     {
       "sourcePath": "src/content/products/libreta-personalizada-a5.yml",
-      "blobSha": "356e9a77d58983a2ccd434452564473a4c8ca956",
+      "blobSha": "b0237757d4a947c3961f121ed2e2057dfa4d0a90",
       "id": "libreta-personalizada-a5",
       "slug": "libreta-personalizada-a5",
-      "name": "Libreta Personalizada A5",
+      "name": "Libreta A5 Personalizada | Bloc de notas Diseño floral y nombre",
       "status": "published",
       "price": {
         "kind": "fixed",
@@ -348,14 +348,14 @@
     },
     {
       "sourcePath": "src/content/products/monta-cara-calabaza.yml",
-      "blobSha": "b98f22b6de640ebc2586ac28992f7f6677fd9317",
+      "blobSha": "75e3d0e195b4365ce3c9dc89803f4869f4375de5",
       "id": "monta-cara-calabaza",
       "slug": "monta-cara-calabaza",
       "name": "Crea la Cara Calabaza 🎃",
       "status": "published",
       "price": {
         "kind": "fixed",
-        "amountMinor": 150,
+        "amountMinor": 195,
         "currency": "EUR"
       },
       "inventory": {
@@ -395,15 +395,39 @@
       }
     },
     {
+      "sourcePath": "src/content/products/percha-luna-personalizada.yml",
+      "blobSha": "e37bcd09f21eacc35feeb8117907921b991c3ed4",
+      "id": "percha-luna-personalizada",
+      "slug": "percha-luna-personalizada",
+      "name": "Percha Luna personalizada",
+      "status": "published",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 1490,
+        "currency": "EUR"
+      },
+      "inventory": {
+        "mode": "made-to-order"
+      },
+      "categories": ["packs-personalizados"],
+      "order": null,
+      "featured": true,
+      "cover": {
+        "src": "percha-luna-personalizada/cover-48ffc06ce8b6.jpg",
+        "alt": "Percha Luna personalizada",
+        "blobSha": "96095fbe2b0b3acacf35af1e89fb683ffce36745"
+      }
+    },
+    {
       "sourcePath": "src/content/products/tarjeta-felicitacion-personalizada-a6.yml",
-      "blobSha": "ce967870057bef78b339d8d2f7c403a186a85568",
+      "blobSha": "1bf01e24ee3a3e99b5e7136fa2d993ad7cad2a26",
       "id": "tarjeta-felicitacion-personalizada-a6",
       "slug": "tarjeta-felicitacion-personalizada-a6",
       "name": "Tarjeta de Felicitación Elefante",
       "status": "published",
       "price": {
         "kind": "fixed",
-        "amountMinor": 190,
+        "amountMinor": 150,
         "currency": "EUR"
       },
       "inventory": {
@@ -419,39 +443,15 @@
       }
     },
     {
-      "sourcePath": "src/content/products/tarjetas-cumplemes.yml",
-      "blobSha": "0cdc034d93473ae8bdfb6e9a17f0d786e37d5b86",
-      "id": "tarjetas-cumplemes",
-      "slug": "tarjetas-cumplemes",
-      "name": "Tarjetas CumpleMes",
-      "status": "draft",
-      "price": {
-        "kind": "from",
-        "amountMinor": 590,
-        "currency": "EUR"
-      },
-      "inventory": {
-        "mode": "made-to-order"
-      },
-      "categories": [],
-      "order": null,
-      "featured": false,
-      "cover": {
-        "src": "tarjetas-cumplemes/cover-1ce42adedb1e.jpg",
-        "alt": "Tarjetas CumpleMes",
-        "blobSha": "ac2b10d5fcba1d623c2180809b4ab47a9ec98504"
-      }
-    },
-    {
       "sourcePath": "src/content/products/tarta-de-panales-personalizada.yml",
-      "blobSha": "1adc9ff58bad3cf3dc2ba2636babb561da1c516d",
+      "blobSha": "452510fd66856790ca90e790c9a9a66adc8650a1",
       "id": "tarta-de-panales-personalizada",
       "slug": "tarta-de-panales-personalizada",
       "name": "Tartas de pañales",
       "status": "published",
       "price": {
         "kind": "from",
-        "amountMinor": 2000,
+        "amountMinor": 2500,
         "currency": "EUR"
       },
       "inventory": {
@@ -590,5 +590,5 @@
       "order": 20
     }
   ],
-  "generatedAt": "2026-11-26T16:57:55.515731Z"
+  "generatedAt": "2026-11-28T02:48:35.176401Z"
 }

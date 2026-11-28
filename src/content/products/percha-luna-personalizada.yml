@@ -1,0 +1,40 @@
+id: percha-luna-personalizada
+slug: percha-luna-personalizada
+status: published
+name: Percha Luna personalizada
+summary: Percha personalizada con el nombre.
+description: Percha Luna
+categories:
+  - packs-personalizados
+occasions:
+  - nacimiento
+  - baby-shower
+  - cumpleanos
+recipients:
+  - bebe
+  - ninos
+price:
+  kind: fixed
+  amountMinor: 1490
+  currency: EUR
+media:
+  cover:
+    src: percha-luna-personalizada/cover-48ffc06ce8b6.jpg
+    alt: Percha Luna personalizada
+    rights:
+      owner: Luna
+      licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
+      evidence: Catálogo propio de Luna; autorización de la titular.
+customization:
+  kind: available
+  options:
+    - Indica que nombre quieres poner en la percha..
+  description: El nombre del bebé en la percha
+featured: true
+approval:
+  source: Revisión del producto en Luna Studio
+  sourceDate: 2026-11-28
+  approvedBy: Luna
+  approvedAt: 2026-11-28
+inventory:
+  mode: made-to-order
