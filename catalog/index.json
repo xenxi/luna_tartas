@@ -300,7 +300,7 @@
     },
     {
       "sourcePath": "src/content/products/libreta-carrusel.yml",
-      "blobSha": "2c007bc7173c1b2afd6fbc7c92f30e20c4e9848a",
+      "blobSha": "a838b6476c8708e42328bd849acaff1f83fed494",
       "id": "libreta-carrusel",
       "slug": "libreta-carrusel",
       "name": "Libretas Recordatorio",
@@ -590,5 +590,5 @@
       "order": 20
     }
   ],
-  "generatedAt": "2026-11-28T02:48:35.176401Z"
+  "generatedAt": "2026-12-01T21:44:37.722018Z"
 }
