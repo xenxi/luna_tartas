@@ -468,7 +468,7 @@
     },
     {
       "sourcePath": "src/content/products/tarta-de-panales-personalizada.yml",
-      "blobSha": "452510fd66856790ca90e790c9a9a66adc8650a1",
+      "blobSha": "1a03f169ce197dd0fee69f96ab2154152c64e1ed",
       "id": "tarta-de-panales-personalizada",
       "slug": "tarta-de-panales-personalizada",
       "name": "Tartas de pañales",
@@ -614,5 +614,5 @@
       "order": 20
     }
   ],
-  "generatedAt": "2026-12-01T21:54:29.453769Z"
+  "generatedAt": "2026-12-01T22:28:21.873189Z"
 }
