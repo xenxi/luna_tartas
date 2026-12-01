@@ -19,22 +19,6 @@
   },
   "products": [
     {
-      "sourcePath": "src/content/products/cuento-infantil-personalizado.yml",
-      "blobSha": "b6e23b10340e933360d5a589f3668dfffa764349",
-      "id": "cuento-infantil-personalizado",
-      "slug": "cuento-infantil-personalizado",
-      "name": "Cuento infantil personalizado",
-      "status": "draft",
-      "price": null,
-      "inventory": {
-        "mode": "made-to-order"
-      },
-      "categories": [],
-      "order": null,
-      "featured": false,
-      "cover": null
-    },
-    {
       "sourcePath": "src/content/products/dinosaurio-articulado-3d.yml",
       "blobSha": "05aa1019bc169b0b28bf53d7dd0b4217b7668ae1",
       "id": "dinosaurio-articulado-3d",
@@ -108,14 +92,14 @@
     },
     {
       "sourcePath": "src/content/products/invitacion-de-comunion.yml",
-      "blobSha": "4ca044ede192bc4a711263217e9240a6aa675d1b",
+      "blobSha": "cb20a350e0418558a4c2fd4d5ec9dc16008c4fc7",
       "id": "invitacion-de-comunion",
       "slug": "invitacion-de-comunion",
       "name": "Invitación de Comunión",
       "status": "published",
       "price": {
         "kind": "fixed",
-        "amountMinor": 240,
+        "amountMinor": 260,
         "currency": "EUR"
       },
       "inventory": {
@@ -180,14 +164,14 @@
     },
     {
       "sourcePath": "src/content/products/kit-erizos-pinta-lava-y-vuelve-a-pintar.yml",
-      "blobSha": "8d0edf1216426729b028f691c7ab44f1340e98c3",
+      "blobSha": "63c8fbc8a9965509c1eef37db6739606d531ba38",
       "id": "kit-erizos-pinta-lava-y-vuelve-a-pintar",
       "slug": "kit-erizos-pinta-lava-y-vuelve-a-pintar",
       "name": "Kit Erizos pinta, lava y vuelve a pintar!",
       "status": "published",
       "price": {
         "kind": "fixed",
-        "amountMinor": 220,
+        "amountMinor": 250,
         "currency": "EUR"
       },
       "inventory": {
@@ -204,14 +188,14 @@
     },
     {
       "sourcePath": "src/content/products/kit-pintura-halloween.yml",
-      "blobSha": "d0a19df7c44ca0fe0cc86e4406fa6d7457646d47",
+      "blobSha": "9b7ae3726433329c9dd83c925bb8439583ea042f",
       "id": "kit-pintura-halloween",
       "slug": "kit-pintura-halloween",
       "name": "🎨Kit Pinta,lava y vuelve a Pintar!",
       "status": "published",
       "price": {
-        "kind": "from",
-        "amountMinor": 290,
+        "kind": "fixed",
+        "amountMinor": 590,
         "currency": "EUR"
       },
       "inventory": {
@@ -300,7 +284,7 @@
     },
     {
       "sourcePath": "src/content/products/libreta-carrusel.yml",
-      "blobSha": "a838b6476c8708e42328bd849acaff1f83fed494",
+      "blobSha": "bb4c56bf501a25c2e4ae66158462c150306268f2",
       "id": "libreta-carrusel",
       "slug": "libreta-carrusel",
       "name": "Libretas Recordatorio",
@@ -614,5 +598,5 @@
       "order": 20
     }
   ],
-  "generatedAt": "2026-12-01T22:28:21.873189Z"
+  "generatedAt": "2026-12-01T22:38:00.968272Z"
 }
