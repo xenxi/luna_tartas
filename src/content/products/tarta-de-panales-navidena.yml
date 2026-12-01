@@ -1,0 +1,56 @@
+id: tarta-de-panales-navidena
+slug: tarta-de-panales-navidena
+status: published
+name: Tarta de pañales Navideña
+summary: Tarta de pañales con motivos navideños
+description: "Tarta de dos plantas con 40 pañales Dodot Sensitive Talla 2, motivos navideños, incluye envoltorio en papel celofán y lazo, también añadimos el nombre del bebé."
+categories:
+  - tartas-de-panales
+occasions:
+  - nacimiento
+recipients:
+  - bebe
+price:
+  kind: fixed
+  amountMinor: 3690
+  currency: EUR
+media:
+  cover:
+    src: tarta-de-panales-navidena/cover-8602938e75ab.jpg
+    alt: Tarta de pañales Navideña
+    rights:
+      owner: Luna
+      licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
+      evidence: Catálogo propio de Luna; autorización de la titular.
+  gallery:
+    - src: tarta-de-panales-navidena/gallery-a0de145e3a69.jpg
+      alt: Tarta de pañales Navideña
+      rights:
+        owner: Luna
+        licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
+        evidence: Catálogo propio de Luna; autorización de la titular.
+    - src: tarta-de-panales-navidena/gallery-8bd6b6efa651.jpg
+      alt: Tarta de pañales Navideña
+      rights:
+        owner: Luna
+        licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
+        evidence: Catálogo propio de Luna; autorización de la titular.
+    - src: tarta-de-panales-navidena/gallery-b8232f5b9811.jpg
+      alt: Tarta de pañales Navideña
+      rights:
+        owner: Luna
+        licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
+        evidence: Catálogo propio de Luna; autorización de la titular.
+customization:
+  kind: available
+  options:
+    - Indica el nombre del bebé
+  description: Personalizamos la tarta de pañales incluyendo el nombre del bebé.
+featured: false
+approval:
+  source: Revisión del producto en Luna Studio
+  sourceDate: 2026-12-01
+  approvedBy: Luna
+  approvedAt: 2026-12-01
+inventory:
+  mode: made-to-order

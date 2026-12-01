@@ -443,6 +443,30 @@
       }
     },
     {
+      "sourcePath": "src/content/products/tarta-de-panales-navidena.yml",
+      "blobSha": "cb336e7d4bd1f1150ae20010ba268cd4a10c5b3d",
+      "id": "tarta-de-panales-navidena",
+      "slug": "tarta-de-panales-navidena",
+      "name": "Tarta de pañales Navideña",
+      "status": "published",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 3690,
+        "currency": "EUR"
+      },
+      "inventory": {
+        "mode": "made-to-order"
+      },
+      "categories": ["tartas-de-panales"],
+      "order": null,
+      "featured": false,
+      "cover": {
+        "src": "tarta-de-panales-navidena/cover-8602938e75ab.jpg",
+        "alt": "Tarta de pañales Navideña",
+        "blobSha": "3a95bafa007f29b6a0e85934bd197071c23c3709"
+      }
+    },
+    {
       "sourcePath": "src/content/products/tarta-de-panales-personalizada.yml",
       "blobSha": "452510fd66856790ca90e790c9a9a66adc8650a1",
       "id": "tarta-de-panales-personalizada",
@@ -590,5 +614,5 @@
       "order": 20
     }
   ],
-  "generatedAt": "2026-12-01T21:44:37.722018Z"
+  "generatedAt": "2026-12-01T21:54:29.453769Z"
 }
