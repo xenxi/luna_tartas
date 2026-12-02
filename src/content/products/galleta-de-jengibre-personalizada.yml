@@ -1,0 +1,55 @@
+id: galleta-de-jengibre-personalizada
+slug: galleta-de-jengibre-personalizada
+status: published
+name: Galleta de jengibre personalizada
+summary: Adornos para colgar
+description: Galleta de jengibre Personalizada con el nombre
+categories:
+  - packs-personalizados
+recipients:
+  - ninos
+  - alguien-especial
+price:
+  kind: fixed
+  amountMinor: 390
+  currency: EUR
+media:
+  cover:
+    src: galleta-de-jengibre-personalizada/cover-2efb0a66be15.jpg
+    alt: Galleta de jengibre personalizada
+    rights:
+      owner: Luna
+      licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
+      evidence: Catálogo propio de Luna; autorización de la titular.
+  gallery:
+    - src: galleta-de-jengibre-personalizada/gallery-a23ba553e217.jpg
+      alt: Galleta de jengibre personalizada
+      rights:
+        owner: Luna
+        licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
+        evidence: Catálogo propio de Luna; autorización de la titular.
+    - src: galleta-de-jengibre-personalizada/gallery-2efb0a66be15.jpg
+      alt: Galleta de jengibre personalizada
+      rights:
+        owner: Luna
+        licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
+        evidence: Catálogo propio de Luna; autorización de la titular.
+    - src: galleta-de-jengibre-personalizada/gallery-1b8c7853b617.jpg
+      alt: Galleta de jengibre personalizada
+      rights:
+        owner: Luna
+        licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
+        evidence: Catálogo propio de Luna; autorización de la titular.
+customization:
+  kind: available
+  options:
+    - Indica el nombre que quieres para galleta
+  description: opcional fecha
+featured: false
+approval:
+  source: Revisión del producto en Luna Studio
+  sourceDate: 2026-12-02
+  approvedBy: Luna
+  approvedAt: 2026-12-02
+inventory:
+  mode: made-to-order

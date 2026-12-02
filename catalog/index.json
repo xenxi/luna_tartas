@@ -67,6 +67,30 @@
       }
     },
     {
+      "sourcePath": "src/content/products/galleta-de-jengibre-personalizada.yml",
+      "blobSha": "e42644d20b95c406d332e3761520dee8200cb562",
+      "id": "galleta-de-jengibre-personalizada",
+      "slug": "galleta-de-jengibre-personalizada",
+      "name": "Galleta de jengibre personalizada",
+      "status": "published",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 390,
+        "currency": "EUR"
+      },
+      "inventory": {
+        "mode": "made-to-order"
+      },
+      "categories": ["packs-personalizados"],
+      "order": null,
+      "featured": false,
+      "cover": {
+        "src": "galleta-de-jengibre-personalizada/cover-2efb0a66be15.jpg",
+        "alt": "Galleta de jengibre personalizada",
+        "blobSha": "9aab9008e99ceab8e8350d709748ca78634d9638"
+      }
+    },
+    {
       "sourcePath": "src/content/products/halloween.yml",
       "blobSha": "63e6904bed691a50167ec1a84fec0a589db2f3c2",
       "id": "halloween",
@@ -598,5 +622,5 @@
       "order": 20
     }
   ],
-  "generatedAt": "2026-12-01T22:38:00.968272Z"
+  "generatedAt": "2026-12-02T21:14:19.785565Z"
 }
