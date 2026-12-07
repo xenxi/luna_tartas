@@ -68,7 +68,7 @@
     },
     {
       "sourcePath": "src/content/products/galleta-de-jengibre-personalizada.yml",
-      "blobSha": "5993c6f86b095079b38f7f5e2370b6670946486c",
+      "blobSha": "99e50ac7e53083b92af820efc2a8b07a34ee0e04",
       "id": "galleta-de-jengibre-personalizada",
       "slug": "galleta-de-jengibre-personalizada",
       "name": "Adorno galleta de jengibre personalizada",
@@ -622,5 +622,5 @@
       "order": 20
     }
   ],
-  "generatedAt": "2026-12-07T00:50:12.392407Z"
+  "generatedAt": "2026-12-07T03:11:13.125338Z"
 }
