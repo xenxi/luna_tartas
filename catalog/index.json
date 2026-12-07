@@ -236,14 +236,14 @@
     },
     {
       "sourcePath": "src/content/products/lamina-historia-del-nombre.yml",
-      "blobSha": "b23f0570a8207aefbc3b564642f2a0d159623872",
+      "blobSha": "22958a0c04a5c3d2a85d5d0f5a55ec19a5c71b10",
       "id": "lamina-historia-del-nombre",
       "slug": "lamina-historia-del-nombre",
       "name": "Cuadro Significado del nombre",
-      "status": "draft",
+      "status": "published",
       "price": {
         "kind": "fixed",
-        "amountMinor": 550,
+        "amountMinor": 890,
         "currency": "EUR"
       },
       "inventory": {
@@ -253,9 +253,9 @@
       "order": null,
       "featured": false,
       "cover": {
-        "src": "lamina-historia-del-nombre/cover-62643e8e3d4d.jpg",
-        "alt": "Lámina Significado del nombre",
-        "blobSha": "361701639573200f2fbcdb272d3c928caa17c3ec"
+        "src": "lamina-historia-del-nombre/cover-1b41a36da2e5.jpg",
+        "alt": "Cuadro Significado del nombre",
+        "blobSha": "060275070048d5d5d79fc6e7184321ccc3d99e0d"
       }
     },
     {
@@ -622,5 +622,5 @@
       "order": 20
     }
   ],
-  "generatedAt": "2026-12-07T03:11:13.125338Z"
+  "generatedAt": "2026-12-07T03:16:50.562717Z"
 }
