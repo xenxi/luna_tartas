@@ -1,8 +1,8 @@
 id: galleta-de-jengibre-personalizada
 slug: galleta-de-jengibre-personalizada
 status: published
-name: Galleta de jengibre personalizada
-summary: Adornos para colgar
+name: Adorno galleta de jengibre personalizada
+summary: "Adorno para colgar personalizado con firma de galleta de jengibre, incluye presentación en papel celofán, tarjeta y cuerda. \nDescuento por cantidad a partir de 2 unidades.\n1 unidad 4,90€\n2 unid. 7€\n3 unid. 12€\n4 unid. 15€\n5 unid. 20€"
 description: Galleta de jengibre Personalizada con el nombre
 categories:
   - packs-personalizados
@@ -11,12 +11,12 @@ recipients:
   - alguien-especial
 price:
   kind: fixed
-  amountMinor: 390
+  amountMinor: 490
   currency: EUR
 media:
   cover:
-    src: galleta-de-jengibre-personalizada/cover-2efb0a66be15.jpg
-    alt: Galleta de jengibre personalizada
+    src: galleta-de-jengibre-personalizada/cover-ab45864c755a.jpg
+    alt: "Colgante con forma de galleta de jengibre, se personaliza con el nombre que quieras en cada galleta. Incluye presentación con envoltorio en papel celofán, tarjeta y cuerda."
     rights:
       owner: Luna
       licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
@@ -43,7 +43,7 @@ media:
 customization:
   kind: available
   options:
-    - Indica el nombre que quieres para galleta
+    - Indica el nombre que quieres en cada galleta
   description: opcional fecha
 featured: false
 approval:
