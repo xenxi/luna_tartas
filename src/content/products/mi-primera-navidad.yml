@@ -1,0 +1,40 @@
+id: mi-primera-navidad
+slug: mi-primera-navidad
+status: published
+name: Mi primera Navidad
+summary: Elige un adorno para su primer árbol y añade su nombre en relieve.
+description: |-
+  Una estrella, un carrito o un bebé en tonos pastel para celebrar su primera Navidad. La imagen muestra los tres modelos disponibles. Cada adorno se pide por separado.
+
+  Medidas aproximadas con anilla, de ancho por alto. La estrella mide 7,8 × 7,9 cm, el carrito 7,9 × 8,6 cm y el bebé 7,6 × 9,5 cm. Los tres tienen 4 mm de grosor.
+categories:
+  - adornos-y-cajas
+occasions:
+  - navidad
+recipients:
+  - bebe
+price:
+  kind: on_request
+media:
+  cover:
+    src: mi-primera-navidad/cover.webp
+    alt: Simulación de los tres adornos a elegir, estrella de Vega, carrito de Sofía y bebé de Nico
+    rights:
+      owner: Luna
+      licenseOrPermission: Simulación generada para el catálogo de Luna a partir de las referencias del taller.
+      evidence: Portada provisional aprobada para integrar el 17 de diciembre de 2026.
+customization:
+  kind: available
+  options:
+    - Nombre del bebé
+    - Estrella, carrito o bebé
+  description: La vista previa es orientativa. Confirmaremos el ajuste del nombre y el acabado antes de prepararlo.
+order: 4
+featured: false
+approval:
+  source: Solicitud de integración de Constelación de nombres
+  sourceDate: 2026-12-16
+  approvedBy: Responsable del proyecto
+  approvedAt: 2026-12-16
+inventory:
+  mode: made-to-order

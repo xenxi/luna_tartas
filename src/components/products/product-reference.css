@@ -98,14 +98,7 @@
     font-size: 0.95rem;
     line-height: 1.55;
   }
-  .product-detail__cloud {
-    display: block;
-    position: absolute;
-    width: 10rem;
-    height: auto;
-    inset: -4rem -1rem auto auto;
-    pointer-events: none;
-  }
+
   .product-reference .product-gallery {
     position: relative;
     inset: auto;
@@ -184,91 +177,6 @@
   .product-gallery__zoom-label {
     display: none;
   }
-  .product-detail__gallery-hint {
-    display: block;
-    margin: 0.6rem 0 0 5.5rem;
-    text-align: center;
-    color: var(--color-text-muted);
-    font-size: 0.72rem;
-  }
-  .product-detail__visual-benefits {
-    display: block;
-    margin-block-start: 1.5rem;
-  }
-  .product-detail__visual-benefits .category-benefits {
-    width: 100%;
-    margin: 0;
-    background: none;
-  }
-  .product-detail__visual-benefits .category-benefits ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
-    padding: 1rem;
-  }
-  .product-detail__visual-benefits .category-benefits li {
-    justify-content: start;
-    padding: 0;
-    gap: 0.8rem;
-  }
-  .product-detail__visual-benefits .category-benefits li::before {
-    display: none;
-  }
-  .product-detail__visual-benefits .category-benefits__icon {
-    width: 3rem;
-    padding: 0.5rem;
-    border: 1px solid var(--color-border);
-    border-radius: 50%;
-  }
-  .product-detail__visual-benefits .category-benefits strong {
-    font-weight: 400;
-  }
-  .product-detail__signature {
-    display: block;
-    position: relative;
-    min-height: 15rem;
-    margin: 1rem 1rem 0;
-    pointer-events: none;
-  }
-  .product-detail__signature p {
-    position: relative;
-    margin: 0 0 0 20%;
-    padding-block-start: 1.5rem;
-    width: 72%;
-    color: var(--color-accent);
-    font-family: var(--font-script);
-    font-size: clamp(2rem, calc(3 * var(--page-unit)), 2.85rem);
-    line-height: 1;
-    text-align: center;
-    transform: rotate(-9deg);
-  }
-  .product-detail__moon {
-    position: absolute;
-    inset: auto auto 0 0;
-    width: 8.5rem;
-    height: auto;
-  }
-  .product-detail__pink-cloud {
-    position: absolute;
-    inset: auto 0 0 auto;
-    width: 8rem;
-    height: auto;
-  }
-  .product-detail__signature-heart {
-    position: absolute;
-    inset: 0 auto auto 12%;
-    width: 2rem;
-    height: auto;
-  }
-  .product-detail__signature > .ornament--sparkle {
-    position: absolute;
-    inset: 45% auto auto 2%;
-    width: 1.2rem;
-  }
-  .product-detail__signature > .ornament--heart {
-    position: absolute;
-    inset: 26% 0 auto auto;
-    width: 2rem;
-  }
   .product-conversion {
     gap: 1.1rem;
   }
@@ -282,39 +190,9 @@
   .product-conversion__badge {
     display: none;
   }
-  .product-detail__intro-benefits {
-    display: block;
-  }
-  .product-detail__intro-benefits .category-benefits {
-    width: 100%;
-    margin: 0;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 0.75rem;
-    box-shadow: var(--shadow-soft);
-  }
-  .product-detail__intro-benefits .category-benefits ul {
-    padding: 0.9rem 0.4rem;
-    gap: 0.3rem;
-  }
-  .product-detail__intro-benefits .category-benefits li {
-    padding: 0;
-    gap: 0.4rem;
-  }
-  .product-detail__intro-benefits .category-benefits li::before {
-    display: none;
-  }
-  .product-detail__intro-benefits .category-benefits__icon {
-    width: 1.8rem;
-  }
-  .product-detail__intro-benefits .category-benefits strong,
-  .product-detail__intro-benefits .category-benefits small {
-    font-size: 0.67rem;
-    font-weight: 400;
-  }
   .product-personalization {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
     border: 0;
     background: none;
     box-shadow: none;
@@ -323,7 +201,6 @@
     gap: 1.3rem;
   }
   .product-personalization__note {
-    order: -1;
     padding: 1rem;
     border: 1px solid var(--color-border);
     border-radius: 0.65rem;
@@ -363,17 +240,9 @@
     padding: 0;
   }
   .product-personalization__options li {
-    padding: 0.8rem 1rem 0.8rem 2.3rem;
-    border: 1px solid var(--color-border);
-    border-radius: 0.65rem;
-    background: var(--color-surface);
     color: var(--color-text);
     font-size: 0.85rem;
     line-height: 1.45;
-  }
-  .product-personalization__options li::before {
-    inset: 1.05rem auto auto 0.85rem;
-    background: var(--color-surface-warm);
   }
   .product-process {
     border-block: 1px solid var(--color-border);

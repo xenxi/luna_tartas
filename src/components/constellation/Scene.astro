@@ -1,0 +1,53 @@
+---
+import type { Preview } from '../../content/constellation';
+import { illustration, paper } from './art';
+import PhotoPreview from './PhotoPreview.astro';
+import './scene.css';
+interface Props {
+  preview: Preview;
+  prefix: string;
+  detail?: boolean;
+}
+const { preview, prefix, detail } = Astro.props;
+const { kind } = preview;
+const photo = preview.kind === 'paper' && preview.photo;
+const illustrated =
+  (kind === 'paper' && !photo) || kind === 'star' || kind === 'box';
+---
+
+<div class:list={['planet', kind]} aria-hidden="true">
+  {illustrated && <Fragment set:html={illustration('snow', prefix + '-sky')} />}
+  <div class="model">
+    {
+      photo ? (
+        <PhotoPreview photo={photo} />
+      ) : (
+        <Fragment
+          set:html={
+            kind === 'paper'
+              ? paper(preview.code, prefix + '-print')
+              : illustration(kind, prefix)
+          }
+        />
+      )
+    }
+    {
+      detail && kind === 'star' && (
+        <>
+          <>
+            <Fragment set:html={illustration('pram', prefix + '-pram')} />
+            <Fragment set:html={illustration('baby', prefix + '-baby')} />
+          </>
+        </>
+      )
+    }
+  </div>
+  {illustrated && <div class="powder" />}
+  {
+    kind === 'box' && (
+      <span class="photo-tag">
+        <span data-dedication>Para ti</span>
+      </span>
+    )
+  }
+</div>

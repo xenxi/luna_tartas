@@ -6,6 +6,7 @@ import ProductRelated from '../../components/products/ProductRelated.astro';
 import CategoryBenefits from '../../components/taxonomies/CategoryBenefits.astro';
 import CustomIdeaCta from '../../components/home/CustomIdeaCta.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
+import { productAliases } from '../../content/constellation';
 import { siteConfig } from '../../config/site';
 import { loadCatalog } from '../../lib/catalog/source';
 import {
@@ -22,18 +23,22 @@ export const getStaticPaths = (async () => {
   const catalog = await loadCatalog();
   const products = getPublishedProducts(catalog);
 
-  return products.map((product) => ({
-    params: { slug: product.slug },
-    props: {
-      product,
-      taxonomies: {
-        category: getPublishedTaxonomies(catalog, 'category'),
-        occasion: getPublishedTaxonomies(catalog, 'occasion'),
-        recipient: getPublishedTaxonomies(catalog, 'recipient'),
+  return products.flatMap((product) => {
+    const alias = productAliases[product.slug];
+    const slugs = alias ? [product.slug, alias] : [product.slug];
+    return slugs.map((slug) => ({
+      params: { slug },
+      props: {
+        product,
+        taxonomies: {
+          category: getPublishedTaxonomies(catalog, 'category'),
+          occasion: getPublishedTaxonomies(catalog, 'occasion'),
+          recipient: getPublishedTaxonomies(catalog, 'recipient'),
+        },
+        catalog,
       },
-      catalog,
-    },
-  }));
+    }));
+  });
 }) satisfies GetStaticPaths;
 
 const { product, taxonomies, catalog } = Astro.props;

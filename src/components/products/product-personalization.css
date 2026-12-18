@@ -40,7 +40,7 @@
 
 .product-personalization__description {
   color: var(--color-text-muted);
-  font-size: clamp(0.74rem, 0.78vw, 0.84rem);
+  font-size: 0.9rem;
   line-height: 1.5;
 }
 
@@ -56,20 +56,25 @@
   margin: 0;
   padding-inline-start: 1.35rem;
   color: var(--color-text-muted);
-  font-size: clamp(0.72rem, 0.76vw, 0.82rem);
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
 .product-personalization__options li::before {
   position: absolute;
-  inset-block-start: 0.42em;
+  inset-block-start: 0;
   inset-inline-start: 0;
-  inline-size: 0.65rem;
-  block-size: 0.65rem;
-  border: 1px solid var(--color-accent);
-  border-radius: 50%;
-  background: var(--color-surface);
-  content: '';
+  color: var(--luna-berry);
+  content: '✦';
+}
+
+/* Preserve the editorial price list until the selector is available. */
+.product-detail__article:has(.gift-options:not([hidden]))
+  .product-personalization__options
+  li[data-priced],
+.product-detail__article:has(.gift-options:not([hidden]))
+  .product-personalization__options:not(:has(li:not([data-priced]))) {
+  display: none;
 }
 
 .product-personalization__note {
@@ -102,13 +107,14 @@
 .product-personalization__note p {
   margin-block-start: var(--space-2);
   color: var(--color-text-muted);
-  font-size: clamp(0.68rem, 0.72vw, 0.76rem);
+  font-size: 0.84rem;
   line-height: 1.55;
 }
 
 .product-process {
   grid-column: 1 / -1;
-  border-block-start: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+  border-block-start: 1px solid
+    color-mix(in srgb, var(--color-border) 50%, transparent);
 }
 
 .product-process details {

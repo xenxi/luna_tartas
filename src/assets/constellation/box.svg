@@ -1,0 +1,36 @@
+<svg viewBox="0 0 310 300" role="img" aria-label="Caja regalo con lazo y expresión personalizable">
+<defs><filter id="sh"><feDropShadow dx=".8" dy="2" stdDeviation="1.2" flood-opacity=".35" flood-color="#6b3314"/></filter>
+<linearGradient id="lazo" x2=".28" y2="1"><stop stop-color="var(--box-light)"/><stop offset=".48" stop-color="var(--box-bow)"/><stop offset="1" stop-color="var(--box-shade)"/></linearGradient>
+<linearGradient id="blanco" x2=".18" y2="1"><stop stop-color="var(--box-side)"/><stop offset=".14" stop-color="var(--box-wrap)"/><stop offset=".75" stop-color="var(--box-wrap)"/><stop offset="1" stop-color="var(--box-side)"/></linearGradient>
+<linearGradient id="lado"><stop stop-color="var(--box-side)"/><stop offset="1" stop-color="var(--box-wrap)"/></linearGradient>
+<radialGradient id="punta" cx=".35" cy=".2" r=".75"><stop stop-color="white"/><stop offset=".69" stop-color="var(--box-wrap)"/><stop offset="1" stop-color="var(--box-side)"/></radialGradient>
+<g id="aro"><rect x="-7" y="-10" width="14" height="22" rx="4" fill="none" stroke="var(--box-side)" stroke-width="8"/><rect x="-8" y="-11" width="14" height="22" rx="5" fill="none" stroke="url(#blanco)" stroke-width="7"/></g>
+<g id="enlace"><rect x="-6" y="0" width="11" height="22" rx="5" fill="url(#punta)"/></g>
+<g id="brazo" filter="url(#sh)"><circle r="14" fill="url(#punta)"/><use href="#enlace" y="6"/><use href="#aro" y="28"/><use href="#enlace" y="30"/><ellipse cy="55" rx="16" ry="14" fill="url(#punta)"/></g>
+<g id="pierna" filter="url(#sh)"><circle r="13" fill="url(#punta)"/><use href="#enlace" y="0"/><use href="#aro" y="21"/><use href="#enlace" y="24"/><use href="#aro" y="42"/><use href="#enlace" y="45"/><circle cy="72" r="20" fill="url(#punta)"/><circle cx="-2" cy="79" r="14" fill="url(#lazo)"/></g>
+</defs>
+<g transform="rotate(-4 155 160)">
+<use href="#brazo" transform="translate(255 142) rotate(-23)"/>
+<g filter="url(#sh)">
+<path d="M56 80L90 99V224L59 201Q56 198 56 194Z" fill="url(#lado)"/>
+<rect x="88" y="88" width="166" height="136" rx="7" fill="url(#blanco)"/>
+<path d="M44 60L82 74L82 110L44 92Z" fill="url(#lado)"/>
+<path d="M44 60L214 54L264 74H81Z" fill="var(--box-wrap)"/>
+<rect x="79" y="73" width="185" height="38" rx="5" fill="url(#blanco)"/>
+<path d="M149 74H189V110H149Z M57 64L69 69V104L57 98Z" fill="url(#lazo)"/>
+<path d="M155 57Q83 56 94 13Q106-17 153 38Q206 -11 214 27Q218 59 155 57Z" fill="var(--box-shade)"/>
+<path d="M153 56C120 14 95 3 107 29Q113 46 154 52C190 -8 241 10 203 44Q191 55 153 56Z" fill="none" stroke="url(#lazo)" stroke-width="14" stroke-linejoin="round"/>
+<path d="M153 52L106 62L134 73L154 55L203 72L223 66L157 49Z" fill="url(#lazo)"/>
+<rect x="140" y="37" width="31" height="25" rx="9" fill="url(#lazo)"/>
+</g>
+<use href="#brazo" transform="translate(60 147) rotate(34)"/>
+<use href="#pierna" transform="translate(131 198) rotate(15)"/>
+<use href="#pierna" transform="translate(210 198) rotate(-15)"/>
+<g fill="var(--box-face)" stroke="var(--box-face)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<g data-expression="0"><circle cx="133" cy="144" r="11"/><path d="M206 133L222 144L206 155M158 168Q171 183 184 168" fill="none"/></g>
+<g data-expression="1" style="display:none"><ellipse cx="136" cy="139" rx="4" ry="9"/><circle cx="208" cy="139" r="5"/><path d="M137 165Q160 164 203 153C207 182 151 199 137 165Z"/><rect x="171" y="158" width="15" height="10" rx="2" fill="#fff" stroke="none" transform="rotate(-15 171 158)"/></g>
+<g data-expression="2" style="display:none"><path d="M124 135L149 140Q139 161 124 135M217 135L192 140Q203 161 217 135"/><path d="M117 159Q166 200 225 159" fill="none"/></g>
+<g data-expression="3" style="display:none"><path d="M124 132l16-10m62 0 16 10" fill="none" stroke-width="4"/><ellipse cx="137" cy="148" rx="4.5" ry="8"/><ellipse cx="206" cy="148" rx="4.5" ry="8"/><path d="M149 166Q171 189 192 166Q167 172 149 166Z" stroke-width="5"/></g>
+<g data-expression="4" style="display:none"><path d="M118 131Q134 115 150 129M193 131Q207 115 222 129" stroke-width="5" fill="none"/><path d="M126 146h19M197 146h19" stroke-width="11"/><path d="M152 167Q172 192 191 160Z"/></g>
+<g data-expression="5" style="display:none"><path d="M127 129q10 0 17-7m55 0q7 7 17 7" fill="none" stroke-width="5"/><path d="M119 144h31q-15 24-31 0M192 144h31q-15 24-31 0" stroke-width="4"/><ellipse cx="171" cy="170" rx="7" ry="9"/></g>
+<g data-expression="6" style="display:none"><path d="M118 131q8-11 24-8m54 7h21" stroke-width="5" fill="none"/><ellipse cx="135" cy="149" rx="9" ry="11"/><rect x="196" y="143" width="23" height="7" rx="3"/><path d="M154 177q7-11 16-2q8 9 15-3" fill="none"/></g></g></g></svg>

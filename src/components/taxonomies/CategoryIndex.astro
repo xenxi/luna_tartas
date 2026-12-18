@@ -9,15 +9,15 @@ import type { Catalog } from '../../lib/catalog/domain/model';
 import { categoryIndexContent } from '../../content/category-index';
 import { projectTaxonomyIndex } from './taxonomy-listing';
 import { taxonomyIndexBreadcrumb } from '../../lib/seo/navigation';
-import Breadcrumb from '../navigation/Breadcrumb.astro';
+import SectionHero from '../sky/SectionHero.astro';
 import CustomIdeaCta from '../home/CustomIdeaCta.astro';
 import CategoryCard from './CategoryCard.astro';
 import CategoryBenefits from './CategoryBenefits.astro';
-import MobileHeroWave from '../catalog/MobileHeroWave.astro';
-import ActionLink from '../ui/ActionLink.astro';
+import { withBasePath } from '../../lib/site/urls';
 import { routes } from '../../lib/catalog/domain/routes';
 import './category-index.css';
 import './category-index-desktop.css';
+import './taxonomy-cards.css';
 
 interface Props {
   catalog: Catalog;
@@ -28,87 +28,34 @@ const listing = projectTaxonomyIndex(catalog, 'category', 'productos');
 ---
 
 <div class="category-index-page">
-  <div class="category-index-page__breadcrumb">
-    <Breadcrumb items={taxonomyIndexBreadcrumb('category')} />
-  </div>
-
-  <section class="category-index-hero" aria-labelledby="category-index-title">
+  <SectionHero
+    breadcrumbs={taxonomyIndexBreadcrumb('category')}
+    eyebrow={categoryIndexContent.hero.eyebrow}
+    title={categoryIndexContent.hero.title}
+    claim={categoryIndexContent.hero.claim}
+    description={categoryIndexContent.hero.copy}
+    headingId="category-index-title"
+    position="99% center"
+  >
     <Picture
       src={heroImage}
       alt={categoryIndexContent.hero.imageAlt}
       formats={['avif', 'webp']}
       fallbackFormat="jpg"
       widths={[768, 1024, 1440, 1774]}
-      sizes="(min-width: 48rem) min(100vw, 90rem), 360vw"
+      sizes="(min-width: 48rem) min(76vw, 65rem), 145vw"
       loading="eager"
       decoding="async"
       fetchpriority="high"
-      class="category-index-hero__image"
-      pictureAttributes={{ class: 'category-index-hero__picture' }}
     />
-    <div class="category-index-hero__copy">
-      <p class="category-index-hero__eyebrow">
-        {categoryIndexContent.hero.eyebrow}
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path
-            d="M12 20S4.5 16 4.5 10.7c0-3.4 4.4-4.6 7.5-.9 3.1-3.7 7.5-2.5 7.5.9C19.5 16 12 20 12 20Z"
-          ></path>
-        </svg>
-      </p>
-      <h1 id="category-index-title">{categoryIndexContent.hero.title}</h1>
-      <p class="category-index-hero__claim">
-        {categoryIndexContent.hero.claim}
-        <svg viewBox="0 0 44 32" aria-hidden="true" focusable="false">
-          <path
-            d="M8 15c0-9 12-11 16-3 4-8 16-6 16 3 0 8-16 16-16 16S8 23 8 15Z"
-          ></path>
-        </svg>
-      </p>
-      <p class="category-index-hero__description">
-        {categoryIndexContent.hero.copy}
-      </p>
-      <div class="category-index-hero__action">
-        <ActionLink href={routes.products()} variant="secondary">
-          {categoryIndexContent.hero.actionLabel}
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M5 12h14m-5-5 5 5-5 5"></path>
-          </svg>
-        </ActionLink>
-      </div>
-    </div>
-    <p class="category-index-hero__note" aria-hidden="true">
-      {categoryIndexContent.hero.note}<span>♡</span>
-    </p>
-    <Image
-      src={cloudImage}
-      width={180}
-      format="webp"
-      alt="Nube azul decorativa."
-      aria-hidden="true"
-      class="category-index-hero__cloud"
-    />
-    <svg
-      class="category-index-hero__wave"
-      viewBox="0 0 1000 48"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      focusable="false"
+    <a
+      slot="action"
+      class="luna-button"
+      href={withBasePath(routes.products(), import.meta.env.BASE_URL)}
+      >{categoryIndexContent.hero.actionLabel}
+      <span aria-hidden="true">→</span></a
     >
-      <path
-        d="M0 28Q42 4 85 39Q127 7 171 35Q196 24 224 41Q283-5 341 38Q363 46 384 30Q419 4 455 30Q475 10 503 32Q550 6 591 34Q621 19 652 40Q685 49 714 30Q761 7 810 39Q839 45 861 29Q889 10 914 32Q959-7 1000 7V48H0Z"
-      ></path>
-    </svg>
-    <Image
-      src={moonImage}
-      alt="Luna sobre una nube decorativa."
-      aria-hidden="true"
-      loading="lazy"
-      decoding="async"
-      class="category-index-hero__moon"
-    />
-    <MobileHeroWave />
-  </section>
-
+  </SectionHero>
   {
     listing.items.length > 0 && (
       <section

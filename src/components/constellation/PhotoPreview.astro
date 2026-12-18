@@ -1,0 +1,39 @@
+---
+import { namePhotos, type PhotoKind } from '../../content/name-photos';
+interface Props {
+  photo: PhotoKind;
+}
+const { photo } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/constellation/photos/*.webp',
+  { eager: true },
+);
+const { src, width, height } =
+  images['../../assets/constellation/photos/' + photo + '.webp']!.default;
+const { view, zoom, prints } = namePhotos[photo];
+---
+
+<svg
+  class="print-photo"
+  viewBox={view}
+  data-view={view}
+  data-zoom={zoom}
+  aria-hidden="true"
+>
+  <image width="600" height={(600 * height) / width} data-print-src={src} />
+  {
+    prints.map(({ x, y, angle, width, height, color, style }) => (
+      <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+        <text
+          data-print=""
+          data-ink={style}
+          data-width={width}
+          data-height={height}
+          text-anchor="middle"
+          fill={color}
+          stroke-linejoin="round"
+        />
+      </g>
+    ))
+  }
+</svg>

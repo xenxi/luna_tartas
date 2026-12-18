@@ -1,3 +1,4 @@
+import { isSkyScript } from './sky-scripts.mjs';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
@@ -17,6 +18,22 @@ async function walk(directory) {
 
 function requireMatch(content, pattern, message) {
   if (!pattern.test(content)) failures.push(message);
+}
+
+function isAllowedSky(relative, attributes, source) {
+  if (!attributes.trim())
+    return (
+      source.replace(/\s+/g, '') ===
+      "try{if(localStorage.getItem('luna.sky')==='night')document.documentElement.dataset.sky='night';}catch{}"
+    );
+  const src = attributes.match(/\bsrc="([^"]+)"/i)?.[1];
+  const route =
+    '/' +
+    relative
+      .split(path.sep)
+      .join('/')
+      .replace(/index\.html$/, '');
+  return /\btype="module"/i.test(attributes) && isSkyScript(route, src, source);
 }
 
 function isAllowedAnalyticsModule(attributes) {
@@ -108,6 +125,7 @@ if (htmlFiles.length === 0) {
     )) {
       if (
         !/type="application\/ld\+json"/i.test(script[1]) &&
+        !isAllowedSky(relative, script[1], script[2]) &&
         !isAllowedAnalyticsModule(script[1]) &&
         !isAllowedProductGalleryModule(relative, script[1], script[2]) &&
         !isAllowedSearchModule(relative, script[1]) &&

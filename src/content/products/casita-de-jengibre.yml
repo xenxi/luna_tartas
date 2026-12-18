@@ -1,0 +1,34 @@
+id: casita-de-jengibre
+slug: casita-de-jengibre
+status: draft
+name: Casita de jengibre para montar
+summary: Un kit de Navidad para montar una casita con su nombre en relieve.
+description: |-
+  Separa las piezas de las tarjetas y encaja las paredes y el tejado sobre la base. Elige el formato compacto o grande. Es un adorno decorativo impreso en 3D, no comestible.
+
+  El kit compacto incluye dos tarjetas de 14,58 × 7,76 cm y 14,58 × 5,60 cm, pensadas para un sobre A6. El kit grande viene en una tarjeta de 21,6 × 19,8 cm. Las medidas corresponden a las tarjetas antes del montaje.
+categories:
+  - adornos-y-cajas
+occasions:
+  - navidad
+recipients:
+  - alguien-especial
+price:
+  kind: on_request
+media:
+  cover:
+    src: casita-de-jengibre/cover.webp
+    alt: Simulación de la casita montada con tejado de guirnaldas verdes, puerta roja y base nevada
+    rights:
+      owner: Luna
+      licenseOrPermission: Simulación para revisión interna del borrador.
+      evidence: Imagen generada a partir de las referencias del taller. Pendiente de validar la pieza impresa y su uso en catálogo.
+customization:
+  kind: available
+  options:
+    - Nombre en relieve
+    - Dos tarjetas para A6 o tarjeta grande
+  description: Indica el nombre que quieres en el rótulo y el formato del kit.
+featured: false
+inventory:
+  mode: made-to-order

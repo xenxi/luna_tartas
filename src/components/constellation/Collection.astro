@@ -1,0 +1,62 @@
+---
+import type { Catalog } from '../../lib/catalog/domain/model';
+import { getPublishedProducts } from '../../lib/catalog/domain/queries';
+import { previewFor, photoFocus } from '../../content/constellation';
+import { routes } from '../../lib/catalog/domain/routes';
+import { withBasePath } from '../../lib/site/urls';
+import { Image } from 'astro:assets';
+import { catalogImageMap } from '../catalog/catalog-images';
+import './scene.css';
+import Discover from './Discover.astro';
+interface Props {
+  catalog: Catalog;
+}
+const { catalog } = Astro.props;
+const gifts = getPublishedProducts(catalog).flatMap((product) => {
+  const preview = previewFor(product);
+  return preview && preview.kind !== 'paper' && preview.kind !== 'hanger'
+    ? [{ product, preview }]
+    : [];
+});
+const url = (path: string) => withBasePath(path, import.meta.env.BASE_URL);
+---
+
+{
+  gifts.length > 0 && (
+    <>
+      <>
+        <section class="newrow four" aria-labelledby="gift-collection">
+          <div class="newtop">
+            <>
+              <h2 id="gift-collection">
+                Navidad <em>con nombre</em>
+              </h2>
+              <a href={url(routes.products())}>Ver todos los regalos →</a>
+            </>
+          </div>
+          <div class="newgrid">
+            {gifts.map(({ product, preview }) => (
+              <a class="newtile" href={url(routes.product(product.slug))}>
+                <div
+                  class="planet"
+                  style={{ '--photo-focus': photoFocus[product.id]?.[0] }}
+                >
+                  <Image
+                    src={catalogImageMap[product.media.cover.src]!}
+                    alt={product.media.cover.alt}
+                    widths={[240, 360, 540, 720]}
+                    sizes="(max-width:767px) 46vw, 300px"
+                    loading="lazy"
+                  />
+                </div>
+                <h3>{product.name}</h3>
+                <b>{preview.tag}</b>
+              </a>
+            ))}
+          </div>
+        </section>
+        <Discover />
+      </>
+    </>
+  )
+}

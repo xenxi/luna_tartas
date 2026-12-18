@@ -5,6 +5,7 @@ import {
 } from '../../config/navigation';
 import { routes } from '../../lib/catalog/domain/routes';
 import { withBasePath, withoutBasePath } from '../../lib/site/urls';
+import SkySwitch from '../sky/SkySwitch.astro';
 import SearchTrigger from '../search/SearchTrigger.astro';
 import FavoriteLink from '../favorites/FavoriteLink.astro';
 
@@ -77,6 +78,17 @@ const label =
           </li>
           <li class="primary-navigation__favorites">
             <FavoriteLink currentPath={currentPath} variant="desktop" />
+          </li>
+          <li class="primary-navigation__mood">
+            <SkySwitch />
+          </li>
+          <li class="primary-navigation__contact">
+            <a
+              href={withBasePath(routes.contact(), import.meta.env.BASE_URL)}
+              aria-current={routePath === routes.contact() ? 'page' : undefined}
+            >
+              Contacto
+            </a>
           </li>
           <li class="primary-navigation__preview primary-navigation__cart">
             <a

@@ -2,6 +2,12 @@
 @media (min-width: 48rem) {
   :root {
     --site-header-desktop-height: calc(90 * min(0.109409vw, 1.5755px));
+    --footer-unit: min(0.109409vw, 1.5755px);
+    --footer-wave-height: calc(38 * var(--footer-unit));
+    --footer-overlap: calc(8 * var(--footer-unit));
+    --footer-wave-space: calc(
+      var(--footer-wave-height) + var(--footer-overlap)
+    );
   }
 
   .site-header--home,
@@ -203,12 +209,12 @@
 
   .site-footer--home {
     --site-footer-surface: var(--color-canvas);
-    margin-top: calc(-8 * var(--home-unit));
+    margin-top: calc(-1 * var(--footer-overlap));
     background: linear-gradient(var(--color-canvas) 65%, #fff5f5);
   }
 
   .site-footer--home::before {
-    block-size: calc(38 * var(--home-unit));
+    block-size: var(--footer-wave-height);
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 914 40' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 28Q48-18 96 25Q128-7 163 10Q183 28 199 20Q221 9 240 24Q290-19 338 23Q385-15 430 18Q448 32 470 20Q517-11 560 24Q601-10 642 24Q689-15 730 22Q768-8 804 24Q853-10 914 30V40H0Z'/%3E%3C/svg%3E");
   }
 

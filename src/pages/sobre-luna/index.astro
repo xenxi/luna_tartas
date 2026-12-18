@@ -1,7 +1,6 @@
 ---
 import aboutHeroImage from '../../assets/about/about-hero-background.png';
 import AboutPage from '../../components/about/AboutPage.astro';
-import CustomIdeaCta from '../../components/home/CustomIdeaCta.astro';
 import { siteConfig } from '../../config/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { routes } from '../../lib/catalog/domain/routes';
@@ -18,7 +17,4 @@ import { routes } from '../../lib/catalog/domain/routes';
   }}
 >
   <AboutPage />
-  <div class="about-cta">
-    <CustomIdeaCta sourcePage={routes.about()} />
-  </div>
 </BaseLayout>

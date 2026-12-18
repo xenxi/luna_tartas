@@ -4,12 +4,11 @@ import type {
   Taxonomy,
   TaxonomyKind,
 } from '../../lib/catalog/domain/model';
-import Breadcrumb from '../navigation/Breadcrumb.astro';
+import SectionHero from '../sky/SectionHero.astro';
 import CardList from '../patterns/CardList.astro';
 import ContentSection from '../patterns/ContentSection.astro';
 import ProductCard from '../catalog/ProductCard.astro';
-import CatalogHero from '../catalog/CatalogHero.astro';
-import CatalogWave from '../catalog/CatalogWave.astro';
+import ResponsiveMedia from '../catalog/ResponsiveMedia.astro';
 import CatalogClouds from '../catalog/CatalogClouds.astro';
 import CategoryBenefits from './CategoryBenefits.astro';
 import CustomIdeaCta from '../home/CustomIdeaCta.astro';
@@ -23,6 +22,7 @@ import { catalogPageContent } from '../../content/catalog-pages';
 import { routes } from '../../lib/catalog/domain/routes';
 import './taxonomies.css';
 import './taxonomy-landing-desktop.css';
+import '../catalog/mobile-product-grid.css';
 
 interface Props {
   catalog: Catalog;
@@ -65,18 +65,16 @@ const productsWithMedia: ProductCardProjection[] = await Promise.all(
 ---
 
 <div class="taxonomy-landing">
-  <Breadcrumb items={taxonomyBreadcrumb(kind, taxonomy.name)} />
-  <CatalogHero
+  <SectionHero
+    breadcrumbs={taxonomyBreadcrumb(kind, taxonomy.name)}
     eyebrow={heroContent.eyebrow}
     title={taxonomy.name}
     claim={heroContent.claim}
     description={taxonomy.description ?? taxonomy.summary}
-    media={heroMedia}
-    variant="integrated"
-    objectPosition={taxonomy.heroPosition}
+    position={taxonomy.heroPosition}
   >
-    <CatalogWave slot="decoration" />
-  </CatalogHero>
+    <ResponsiveMedia media={heroMedia} loading="eager" fetchPriority="high" />
+  </SectionHero>
   {
     productsWithMedia.length > 0 && (
       <div class="taxonomy-landing__listing">

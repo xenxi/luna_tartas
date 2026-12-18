@@ -1,0 +1,313 @@
+---
+import {
+  faces,
+  palettes,
+  figures,
+  finishes,
+  previewFor,
+  type Preview,
+} from '../../content/constellation';
+import { hangerArt, originalHanger } from '../../content/hanger-art';
+import { illustration } from './art';
+import { routes } from '../../lib/catalog/domain/routes';
+import { getPublishedProducts } from '../../lib/catalog/domain/queries';
+import { loadCatalog } from '../../lib/catalog/source';
+import { withBasePath } from '../../lib/site/urls';
+import './customizer.css';
+interface Props {
+  preview: Preview;
+  slug: string;
+}
+const { preview, slug } = Astro.props;
+const { kind, label } = preview;
+const designs =
+  preview.kind === 'hanger'
+    ? preview.designs.flatMap((design) => {
+        const [name, size] = design.split(' · ');
+        if (
+          !name ||
+          !size ||
+          (name !== originalHanger && !Object.hasOwn(hangerArt, name))
+        )
+          return [];
+        return [{ design, name, size, art: hangerArt[name] }];
+      })
+    : [];
+const family = kind === 'hat' || kind === 'fine';
+const options =
+  kind === 'box'
+    ? faces
+    : kind === 'fine'
+      ? finishes
+      : kind === 'star'
+        ? figures
+        : [];
+const url = (id: string) =>
+  withBasePath(routes.product(id), import.meta.env.BASE_URL);
+const products = getPublishedProducts(await loadCatalog()).filter((p) =>
+  previewFor(p),
+);
+const other =
+  family &&
+  products.find(
+    (p) => previewFor(p)?.kind === (kind === 'hat' ? 'fine' : 'hat'),
+  );
+const paper = products.filter((p) => previewFor(p)?.kind === 'paper');
+const index = paper.findIndex((p) => p.slug === slug);
+const facePaths = illustration('box', 'icon')
+  .split(/<g data-expression="\d+"[^>]*>/)
+  .slice(1)
+  .map((s) => s.split('</g>')[0]);
+---
+
+{
+  (kind === 'box' || kind === 'star') && (
+    <small class="cover-note">Imagen orientativa generada con IA.</small>
+  )
+}
+<button
+  type="button"
+  class="toggle-photo"
+  data-photo-toggle
+  hidden
+  aria-expanded="false"
+  aria-controls="gift-customizer">Personalizar</button
+>
+<div id="gift-customizer" class="customizer" data-customizer={kind} hidden>
+  {
+    designs.length > 0 && (
+      <div class="choose-art">
+        <div class="liner">
+          <label for="hanger-design">Diseño</label>
+          <small aria-live="polite" data-hanger-size />
+        </div>
+        <div class="hanger-picker">
+          <button type="button" aria-label="Diseño anterior" data-shift="-1">
+            ‹
+          </button>
+          <select id="hanger-design">
+            {designs.map(({ design, name, size, art }) => {
+              return (
+                <option
+                  value={design}
+                  data-size={size}
+                  data-image={art?.image.src}
+                  data-color={art?.color}
+                  data-transform={
+                    art &&
+                    `translate(${art.x} ${art.y}) scale(.34 ${art.scale})`
+                  }
+                >
+                  {name}
+                </option>
+              );
+            })}
+          </select>
+          <button type="button" aria-label="Diseño siguiente" data-shift="1">
+            ›
+          </button>
+        </div>
+      </div>
+    )
+  }
+  {
+    options.length > 0 && (
+      <div class="choose-art">
+        <div class="liner" id="variant-label">
+          {kind === 'box'
+            ? 'Elige la carita'
+            : kind === 'star'
+              ? 'Elige la figura'
+              : 'Acabado'}
+          <small class="vlabel" aria-live="polite">
+            {kind === 'box' ? faces[0] : ''}
+          </small>
+        </div>
+        <div
+          class:list={['choices', { facegrid: kind === 'box' }]}
+          role="group"
+          aria-labelledby="variant-label"
+        >
+          {options.map((title, i) => (
+            <button
+              type="button"
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              data-variant={i}
+              title={title}
+              aria-label={title}
+            >
+              {kind === 'box' ? (
+                <svg viewBox="94 109 155 88" aria-hidden="true">
+                  <g
+                    fill="#60382b"
+                    stroke="#60382b"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    set:html={facePaths[i]}
+                  />
+                </svg>
+              ) : (
+                <>
+                  <Fragment
+                    set:html={illustration(
+                      kind === 'star'
+                        ? (['star', 'pram', 'baby'] as const)[i]!
+                        : 'fine',
+                      'choice' + i,
+                    )}
+                  />
+                  <span>{title}</span>
+                </>
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+  {
+    kind === 'box' && (
+      <div class="choose-art">
+        <>
+          <div id="palette-label" class="liner">
+            Caja y lazo
+            <small aria-live="polite" class="clabel">
+              {palettes[2].name}
+            </small>
+          </div>
+          <div class="swatches" role="group" aria-labelledby="palette-label">
+            {palettes.map(({ name, wrap, bow }, i) => (
+              <button
+                type="button"
+                data-combo={i}
+                aria-pressed={i === 2 ? 'true' : 'false'}
+                aria-label={name}
+                title={name}
+                style={`--base:${wrap};--rib:${bow}`}
+              >
+                <i />
+              </button>
+            ))}
+          </div>
+        </>
+      </div>
+    )
+  }
+  <div class="choose-art">
+    <label class="liner" for="gift-name"
+      ><span data-placement>{label}</span>{
+        kind !== 'paper' && <small>Vista previa</small>
+      }</label
+    >
+    <label class="name-field"
+      >✧<input
+        id="gift-name"
+        maxlength="22"
+        placeholder="Escribe su nombre"
+        autocomplete="off"
+      /><b aria-hidden="true">✎　Editar</b></label
+    >
+  </div>
+  {
+    family && (
+      <>
+        <div class="many">
+          <>
+            <small data-count aria-live="polite">
+              1 adorno
+            </small>
+            <button type="button" data-multi>
+              ＋ Añadir nombres
+            </button>
+          </>
+        </div>
+        <div class="family" hidden />
+        <dialog class="luna-dialog" aria-labelledby="group-title" data-group>
+          <button
+            type="button"
+            data-close
+            class="luna-close"
+            aria-label="Cerrar"
+          >
+            ×
+          </button>
+          <h2 id="group-title">Navidad en familia</h2>
+          <form>
+            <label>
+              Otros nombres, separados por comas
+              <input
+                maxlength="240"
+                placeholder="Leo, Mamá, Papá"
+                autocomplete="off"
+              />
+            </label>
+            <p>
+              El primer nombre se edita en la ficha. Verás hasta cuatro adornos
+              juntos. Deja este campo vacío para quitar los adicionales.
+            </p>
+            <button type="submit" class="luna-button">
+              Ver mis adornos
+            </button>
+          </form>
+        </dialog>
+        {other && (
+          <div class="swapline">
+            Ver también<a href={url(other.slug)}>{other.name} →</a>
+          </div>
+        )}
+      </>
+    )
+  }
+  {
+    kind === 'paper' && (
+      <>
+        <div class="choose-art">
+          <>
+            <label class="liner" for="moreName">
+              Probar en otro regalo
+            </label>
+            <select id="moreName">
+              {paper.map((p) => (
+                <option value={url(p.slug)} selected={slug === p.slug}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </>
+        </div>
+        <div class="stepx">
+          <>
+            <a
+              href={url(paper[(index + paper.length - 1) % paper.length]!.slug)}
+            >
+              ← Anterior
+            </a>
+            <a href={url(paper[(index + 1) % paper.length]!.slug)}>
+              Siguiente →
+            </a>
+          </>
+        </div>
+      </>
+    )
+  }
+  <small class="preview-hint" data-preview-hint
+    >{
+      kind === 'box' || kind === 'star'
+        ? 'Simulación ilustrada. Confirmaremos el acabado contigo.'
+        : kind === 'paper' &&
+            preview.photo &&
+            ['tag', 'invite', 'kit', 'dino', 'card', 'carousel'].includes(
+              preview.photo,
+            )
+          ? 'Vista orientativa del nombre. Los demás datos de la foto son de ejemplo.'
+          : 'Vista orientativa. Confirmaremos el diseño final contigo.'
+    }</small
+  >
+</div>
+<script>
+  import { initCustomizer } from './customizer';
+  document
+    .querySelectorAll<HTMLElement>('[data-customizer]')
+    .forEach(initCustomizer);
+</script>

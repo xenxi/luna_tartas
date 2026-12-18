@@ -1,0 +1,43 @@
+---
+import Sky from './Sky.astro';
+import Breadcrumb from '../navigation/Breadcrumb.astro';
+import type { BreadcrumbItem } from '../../lib/seo/navigation';
+import './section-hero.css';
+
+interface Props {
+  breadcrumbs: readonly BreadcrumbItem[];
+  eyebrow: string;
+  title: string;
+  claim: string;
+  description: string;
+  position?: string;
+  headingId?: string;
+}
+const {
+  breadcrumbs,
+  eyebrow,
+  title,
+  claim,
+  description,
+  position = 'center',
+  headingId = 'section-title',
+} = Astro.props;
+---
+
+<header class="section-hero luna-scene" aria-labelledby={headingId}>
+  <Sky />
+  <div class="section-hero__inner">
+    <Breadcrumb items={breadcrumbs} />
+    <div class="section-hero__copy">
+      <p class="section-hero__eyebrow">{eyebrow}</p>
+      <h1 id={headingId}>{title}</h1>
+      <p class="section-hero__claim">{claim}</p>
+      <p class="section-hero__description">{description}</p>
+      <slot name="action" />
+    </div>
+    <div class="section-hero__frame" style={`--section-position:${position}`}>
+      <span class="section-hero__star" aria-hidden="true"></span>
+      <slot />
+    </div>
+  </div>
+</header>

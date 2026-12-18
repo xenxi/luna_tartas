@@ -5,6 +5,8 @@ interface Props {
     | 'stationery'
     | 'print'
     | 'gift'
+    | 'truck'
+    | 'pen'
     | 'instagram'
     | 'email'
     | 'location'
@@ -22,6 +24,18 @@ const { name, class: className } = Astro.props;
   focusable="false"
   aria-hidden="true"
 >
+  {
+    name === 'truck' && (
+      <>
+        <>
+          <path d="M2 5h12v12H2zM14 9h4l4 4v4h-8" />
+          <circle cx="6" cy="18" r="2" />
+          <circle cx="18" cy="18" r="2" />
+        </>
+      </>
+    )
+  }
+  {name === 'pen' && <path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4M14 21h7" />}
   {
     name === 'cake' && (
       <>

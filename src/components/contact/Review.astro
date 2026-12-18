@@ -1,0 +1,20 @@
+<dialog class="luna-dialog" aria-labelledby="review-title" id="luna-review">
+  <button data-close type="button" class="luna-close" aria-label="Cerrar"
+    >×</button
+  >
+  <h2 id="review-title">Tu mensaje <slot name="recipient">para Luna</slot></h2>
+  <slot />
+  <div class="review-heading">
+    <label for="review-message">Revisa y edita el mensaje</label><slot
+      name="copy"
+    />
+  </div>
+  <textarea id="review-message" rows="7" maxlength="1600" required></textarea>
+  <p>Se abrirá WhatsApp. Tú decides cuándo enviarlo.</p>
+  <div data-send></div>
+</dialog>
+<script>
+  import { initReview } from './postal';
+  const review = document.querySelector<HTMLDialogElement>('#luna-review');
+  if (review) initReview(review);
+</script>

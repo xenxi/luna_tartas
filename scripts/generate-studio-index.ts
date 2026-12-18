@@ -35,8 +35,9 @@ async function records(collection: string) {
       }),
   );
 }
+const productRecords = await records('products');
 const products = await Promise.all(
-  (await records('products')).map(async ({ data: p, ...source }) => ({
+  productRecords.map(async ({ data: p, ...source }) => ({
     ...source,
     id: p.id,
     slug: p.slug,

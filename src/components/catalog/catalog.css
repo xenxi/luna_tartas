@@ -1,3 +1,40 @@
+.catalog-card__media .responsive-media:has(.responsive-media__backdrop) {
+  position: relative;
+  isolation: isolate;
+}
+.catalog-card__media .responsive-media__backdrop {
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  filter: blur(12px);
+}
+.catalog-card__media .responsive-media__backdrop img {
+  height: 100%;
+}
+.catalog-card
+  .catalog-card__media
+  .responsive-media
+  .responsive-media__backdrop
+  + picture
+  img {
+  object-fit: contain;
+  padding-block: 4% 6%;
+}
+.catalog-card .catalog-card__media[data-hanger] .responsive-media img {
+  object-fit: contain;
+  background: #f3ecf5;
+  padding-bottom: 12%;
+}
+.catalog-card__media[data-hanger] .named-preview {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 9%;
+  white-space: nowrap;
+}
+.catalog-card__media .responsive-media img {
+  object-position: center var(--photo-focus, 50%);
+}
+
 .responsive-media {
   overflow: hidden;
   margin: 0;

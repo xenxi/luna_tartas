@@ -22,9 +22,32 @@ export const contactContent = Object.freeze({
   }),
   hero: Object.freeze({
     eyebrow: 'Contacto',
-    title: 'Hablemos',
+    title: 'Correo',
+    signature: 'de Luna',
+    compactIntro: 'Prepara tu mensaje para Luna.',
+    topics: [
+      {
+        label: 'Regalo',
+        icon: 'gift' as const,
+        message:
+          '¡Hola, Luna!\nMe gustaría preparar un regalo personalizado. ¿Me ayudas a elegir?',
+      },
+      {
+        label: 'Encargo',
+        order: true,
+        icon: 'pen' as const,
+        message:
+          '¡Hola, Luna!\nQuería consultar los detalles de un encargo. ¿Podemos hablar?',
+      },
+      {
+        label: 'Envíos',
+        icon: 'truck' as const,
+        message:
+          '¡Hola, Luna!\n¿Me puedes informar sobre los plazos y el coste de envío?',
+      },
+    ],
     intro:
-      '¿Tienes una idea, una duda o quieres preparar algo diferente? Cuéntanoslo y vemos contigo cómo darle forma.',
+      'Elige un tema y escribe tu consulta en la postal. Puedes revisarla antes de continuar.',
   }),
   whatsapp: Object.freeze({
     eyebrow: 'La forma más directa',
@@ -86,7 +109,7 @@ export const contactContent = Object.freeze({
       }),
       Object.freeze({
         icon: 'email',
-        name: 'Email',
+        name: 'Correo',
         label: publicContactConfig.email.label,
         copy: 'Si prefieres contarnos tu consulta con más calma, escríbenos por correo.',
         actionLabel: 'Enviar email',
@@ -95,26 +118,29 @@ export const contactContent = Object.freeze({
     ]),
   }),
   location: Object.freeze({
-    eyebrow: 'Desde aquí',
-    title: 'Estamos en Linares',
+    eyebrow: 'Envíos y entregas',
+    title: 'Desde Linares',
+    signature: 'hasta tus manos',
     location: getConfirmedLocation(),
-    copy: 'LUNA nace y trabaja desde Linares, Jaén. Podemos organizar entregas en mano y también enviar por mensajería.',
+    copy: 'Podemos entregarte el regalo en mano en Linares o enviarlo por mensajería.',
     actionLabel: 'Ver opciones de entrega',
     href: routes.shipping(),
   }),
   faq: Object.freeze({
-    eyebrow: 'Antes de escribirnos',
-    title: 'Preguntas rápidas',
+    eyebrow: 'Antes de escribir',
+    title: '¿Tienes',
+    signature: 'alguna duda?',
+    action: 'Ver todas las preguntas',
     items: Object.freeze([
+      Object.freeze({
+        question: '¿Cómo hago un pedido?',
+        answer:
+          'Cuéntanos por WhatsApp qué te gusta y para cuándo lo necesitas. Te explicaremos cómo hacer el encargo.',
+      }),
       Object.freeze({
         question: '¿Puedo pedir algo personalizado?',
         answer:
           'Sí. Cuéntanos tu idea y veremos contigo qué podemos preparar y cómo adaptarlo.',
-      }),
-      Object.freeze({
-        question: '¿Cómo hago un pedido?',
-        answer:
-          'Escríbenos por WhatsApp, dinos qué te interesa y te explicaremos los siguientes pasos.',
       }),
       Object.freeze({
         question: '¿Hacéis envíos?',
@@ -126,9 +152,11 @@ export const contactContent = Object.freeze({
     ]),
   }),
   closing: Object.freeze({
-    eyebrow: 'Cuando quieras',
-    title: '¿Tienes algo en mente?',
-    copy: 'Muchas ideas empiezan con un mensaje. Cuéntanos la tuya y vemos juntos por dónde empezar.',
+    title: '¿Te ayudamos',
+    signature: 'a elegir?',
+    copy: 'Cuéntanos para quién es el regalo y qué te gustaría celebrar.',
+    returnLabel: 'Volver a mi postal',
+    cakesLabel: 'Ver tartas',
     action: Object.freeze({
       label: 'Escribir por WhatsApp',
       href: publicContactConfig.whatsapp.href,

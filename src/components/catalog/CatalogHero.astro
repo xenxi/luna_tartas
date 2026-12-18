@@ -1,4 +1,5 @@
 ---
+import Sky from '../sky/Sky.astro';
 import type { MediaProjection } from './types';
 import ResponsiveMedia from './ResponsiveMedia.astro';
 import MobileHeroWave from './MobileHeroWave.astro';
@@ -11,7 +12,7 @@ interface Props {
   description: string;
   media?: MediaProjection;
   headingId?: string;
-  variant?: 'split' | 'full-bleed' | 'integrated';
+  variant?: 'sky' | 'split' | 'full-bleed' | 'integrated';
   objectPosition?: string;
   mobileObjectPosition?: string;
 }
@@ -28,6 +29,7 @@ const {
   mobileObjectPosition = '74% center',
 } = Astro.props;
 
+const sky = variant === 'sky';
 const mediaAspect =
   media === undefined ? undefined : media.width / media.height;
 const hasExtremeMedia =
@@ -38,9 +40,9 @@ const hasExtremeMedia =
 
 <header
   class:list={[
-    'catalog-hero',
+    sky ? 'luna-scene shop-intro' : 'catalog-hero',
     {
-      'catalog-hero--without-media': !media,
+      'catalog-hero--without-media': !media && !sky,
       'catalog-hero--full-bleed': variant === 'full-bleed',
       'catalog-hero--integrated': variant === 'integrated',
       'catalog-hero--extreme-media': hasExtremeMedia,
@@ -48,24 +50,55 @@ const hasExtremeMedia =
   ]}
   style={`--catalog-hero-position: ${objectPosition}; --catalog-hero-mobile-position: ${mobileObjectPosition}`}
 >
-  <div class="catalog-hero__copy">
-    <p class="catalog-hero__eyebrow">
-      {eyebrow}
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path
-          d="M12 20S4.5 16 4.5 10.7c0-3.4 4.4-4.6 7.5-.9 3.1-3.7 7.5-2.5 7.5.9C19.5 16 12 20 12 20Z"
-        ></path>
-      </svg>
+  {
+    sky && (
+      <>
+        <>
+          <Sky />
+          <div class="shop-moon" aria-hidden="true" />
+        </>
+      </>
+    )
+  }
+  <div class={sky ? 'shop-copy' : 'catalog-hero__copy'}>
+    {
+      !sky && (
+        <p class="catalog-hero__eyebrow">
+          {eyebrow}
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 20S4.5 16 4.5 10.7c0-3.4 4.4-4.6 7.5-.9 3.1-3.7 7.5-2.5 7.5.9C19.5 16 12 20 12 20Z" />
+          </svg>
+        </p>
+      )
+    }
+    {sky && <p class="shop-kicker">✦　{eyebrow}　✦</p>}
+    <h1 id={headingId}>
+      {title}{
+        sky && (
+          <em data-dedication data-empty={claim}>
+            {' '}
+            {claim}
+          </em>
+        )
+      }
+    </h1>
+    {
+      sky ? (
+        <button class="luna-edit" hidden data-edit-name>
+          ✎
+        </button>
+      ) : (
+        <p class="catalog-hero__claim">
+          {claim}
+          <svg viewBox="0 0 44 32" aria-hidden="true" focusable="false">
+            <path d="M8 15c0-9 12-11 16-3 4-8 16-6 16 3 0 8-16 16-16 16S8 23 8 15Z" />
+          </svg>
+        </p>
+      )
+    }
+    <p class={sky ? 'visually-hidden' : 'catalog-hero__description'}>
+      {description}
     </p>
-    <h1 id={headingId}>{title}</h1>
-    <p class="catalog-hero__claim">
-      {claim}
-      <svg viewBox="0 0 44 32" aria-hidden="true" focusable="false">
-        <path d="M8 15c0-9 12-11 16-3 4-8 16-6 16 3 0 8-16 16-16 16S8 23 8 15Z"
-        ></path>
-      </svg>
-    </p>
-    <p class="catalog-hero__description">{description}</p>
     <slot name="benefits" />
   </div>
 
@@ -80,14 +113,18 @@ const hasExtremeMedia =
     )
   }
 
-  <svg
-    class="catalog-hero__sparkles"
-    viewBox="0 0 120 120"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <path d="M22 8v28M8 22h28M88 70v38M69 89h38M56 50v16M48 58h16"></path>
-  </svg>
+  {
+    !sky && (
+      <svg
+        class="catalog-hero__sparkles"
+        viewBox="0 0 120 120"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M22 8v28M8 22h28M88 70v38M69 89h38M56 50v16M48 58h16" />
+      </svg>
+    )
+  }
   {variant === 'full-bleed' && <MobileHeroWave />}
   <slot name="decoration" />
 </header>

@@ -1,0 +1,98 @@
+---
+import { illustration } from '../constellation/art';
+import { Image } from 'astro:assets';
+import balloon from '../../assets/shipping/shipping-delivery-balloon.png';
+import box from '../../assets/shipping/shipping-hero-gift.png';
+import bag from '../../assets/shipping/shipping-handoff-bag.png';
+import blossom from '../../assets/site/footer-magnolia.png';
+import { getPublishedTaxonomies } from '../../lib/catalog/domain/queries';
+import { routes } from '../../lib/catalog/domain/routes';
+import type { Catalog } from '../../lib/catalog/domain/model';
+import { withBasePath } from '../../lib/site/urls';
+interface Props {
+  catalog: Catalog;
+}
+const { catalog } = Astro.props;
+const images = [balloon, box, bag, blossom];
+const groups = (['occasion', 'recipient', 'category'] as const)
+  .map((kind, index) => ({
+    label: ['Por ocasión', 'Por persona', 'Por producto'][index],
+    items: getPublishedTaxonomies(catalog, kind).map((t) => ({
+      name: t.name,
+      href: withBasePath(
+        routes.taxonomy(kind, t.slug),
+        import.meta.env.BASE_URL,
+      ),
+    })),
+  }))
+  .filter((g) => g.items.length);
+---
+
+{
+  groups.length > 0 && (
+    <section class="luna-occasions" id="elegir">
+      <h2>
+        ¿Qué <em>celebramos?</em>
+      </h2>
+      <div class="luna-tabs" hidden>
+        {groups.map(({ label }, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {groups.map(({ items, label }, idx) => (
+        <div class="luna-cards" aria-label={label} hidden={idx !== 0}>
+          {items.map(({ name, href }, i) => (
+            <a href={href}>
+              <span>
+                {name}
+                <small>Ver ideas →</small>
+              </span>
+              {idx === 0 && i === 0 ? (
+                <span
+                  class="pin"
+                  aria-hidden="true"
+                  set:html={illustration('star', 'occasion')}
+                />
+              ) : (
+                <Image
+                  src={images[i % images.length]!}
+                  width={142}
+                  aria-hidden="true"
+                  alt={
+                    [
+                      'Globo aerostático',
+                      'Regalo con lazo',
+                      'Bolsa de regalo',
+                      'Flor de magnolia',
+                    ][i % images.length]!
+                  }
+                  loading="lazy"
+                  format="webp"
+                />
+              )}
+            </a>
+          ))}
+        </div>
+      ))}
+    </section>
+  )
+}
+<script>
+  const tabs = document.querySelector<HTMLElement>('.luna-tabs');
+  if (tabs) {
+    tabs.hidden = false;
+    const buttons = tabs.querySelectorAll('button');
+    buttons.forEach((button, i) =>
+      button.addEventListener('click', () => {
+        buttons.forEach((b, j) =>
+          b.setAttribute('aria-pressed', String(i === j)),
+        );
+        document
+          .querySelectorAll<HTMLElement>('.luna-cards')
+          .forEach((row, j) => (row.hidden = j !== i));
+      }),
+    );
+  }
+</script>

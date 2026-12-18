@@ -1,4 +1,7 @@
 ---
+import { cakeSpotlight } from '../../content/home/hero';
+import '../constellation/scene.css';
+import { hangerSlug, photoFocus } from '../../content/constellation';
 import ResponsiveMedia from './ResponsiveMedia.astro';
 import type { ProductCardProjection } from './types';
 import { withBasePath } from '../../lib/site/urls';
@@ -12,6 +15,7 @@ interface Props {
 }
 
 const { product, headingLevel = 3 } = Astro.props;
+const preview = product.preview;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 
 if (!product.href.startsWith('/') || product.href.startsWith('//')) {
@@ -21,8 +25,27 @@ if (!product.href.startsWith('/') || product.href.startsWith('//')) {
 
 <article class="catalog-card catalog-card--product">
   <FavoriteButton productId={product.id} productName={product.name} />
-  <div class="catalog-card__media">
-    <ResponsiveMedia media={product.media} />
+  <div
+    class="catalog-card__media"
+    data-hanger={product.id === hangerSlug || undefined}
+    style={{ '--photo-focus': photoFocus[product.id]?.[0] }}
+  >
+    <ResponsiveMedia
+      media={product.media}
+      withBackdrop={product.id === cakeSpotlight.christmas}
+    />
+    {
+      preview && (
+        <span class="named-preview">
+          ✧ {preview.kind === 'paper' ? 'Vista con nombre' : preview.tag}
+        </span>
+      )
+    }
+    {
+      product.formatLabel && (
+        <span class="catalog-card__format">{product.formatLabel}</span>
+      )
+    }
   </div>
   <div class="catalog-card__body">
     {product.eyebrow && <p class="catalog-card__eyebrow">{product.eyebrow}</p>}

@@ -1,0 +1,728 @@
+.luna-scene {
+  --ink: var(--luna-plum);
+  --pen: var(--luna-berry);
+  --cloud: url('../../assets/sky/clouds-day.webp');
+  --sky: url('../../assets/sky/day.webp');
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  background: linear-gradient(170deg, #96d9f9, #ffebdc 59%, #f7c5c6);
+  font-family: var(--font-body);
+}
+:root[data-sky='night'] .luna-scene {
+  --ink: var(--luna-moonlight);
+  --pen: var(--luna-pink);
+  --cloud: url('../../assets/sky/clouds-night.webp');
+  --sky: url('../../assets/sky/night.webp');
+  background: linear-gradient(
+    165deg,
+    #131a43,
+    #30386a 49%,
+    #765499 82%,
+    #c47f9f
+  );
+}
+.luna-sky {
+  display: contents;
+  pointer-events: none;
+}
+.luna-sky:after,
+.luna-sky--home:before,
+.luna-sky__lights,
+.luna-sky__twinkles {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+.luna-sky:after {
+  top: auto;
+  height: min(42%, 11rem);
+  z-index: 2;
+  background: var(--cloud) center bottom/100% auto no-repeat;
+}
+/* Keep the paper behind the stitched edge, even at fractional display scales. */
+:root .moon-home .moon-stage {
+  background: var(--luna-paper);
+}
+.luna-sky--home:before {
+  bottom: 3px;
+  background: var(--sky) center/cover no-repeat;
+  z-index: -1;
+}
+/* The daytime desktop sky has a glitter trail between the two columns.
+   Fade it into the sky behind the cake and keep one small point of light. */
+@media (min-width: 48rem) {
+  :root:not([data-sky='night']) .moon-stage .luna-sky--home:before,
+  :root:not([data-sky='night']) .cake-welcome.luna-scene {
+    background-image:
+      radial-gradient(
+        ellipse 11% 27% at 46% 48%,
+        #fff1e9 10%,
+        #faede9 53%,
+        #f9eaeaeb 72%,
+        transparent 96%
+      ),
+      radial-gradient(ellipse 9% 25% at 3% 68%, #fff3ef85 30%, transparent),
+      radial-gradient(ellipse 16% 19% at 97% 47%, #fff5eb94 30%, transparent),
+      var(--sky);
+  }
+  :root:not([data-sky='night'])
+    :is(.moon-stage, .cake-welcome)
+    .luna-sky__lights:before {
+    content: '✦';
+    position: absolute;
+    left: 47%;
+    top: 45%;
+    line-height: 1;
+    font-size: clamp(14px, 1.6vw, 23px);
+    color: #fffdf3;
+    text-shadow:
+      0 0 3px #f3bb64,
+      0 0 10px #ffcf80;
+  }
+}
+.luna-sky--home:after {
+  bottom: -2px;
+  background-size: cover;
+  height: 67.15%;
+}
+.luna-sky__lights i {
+  position: absolute;
+  background: center/contain no-repeat url('../../assets/sky/glass.webp');
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  filter: drop-shadow(0 1px 5px #8f39462e);
+}
+.luna-sky__lights i:nth-child(-n + 3) {
+  background-image: url('../../assets/sky/star.webp');
+}
+.luna-sky__lights i:is(:nth-child(4), :nth-child(5), :nth-child(13)) {
+  background-image: url('../../assets/sky/pink.webp');
+}
+[data-sky='night'] .luna-sky__lights i {
+  filter: drop-shadow(0 0 7px #ffe78673);
+}
+.luna-sky--home i:nth-child(1) {
+  left: 3.5%;
+  top: 21%;
+  width: 5.5%;
+}
+.luna-sky--home i:nth-child(2) {
+  left: 93.6%;
+  top: 22%;
+  width: 7.3%;
+}
+.luna-sky--home i:nth-child(3) {
+  left: 48%;
+  top: 19%;
+  width: 5.7%;
+}
+.luna-sky--home i:nth-child(4) {
+  left: 3.8%;
+  top: 51%;
+  width: 4.4%;
+}
+.luna-sky--home i:nth-child(5) {
+  left: 40.5%;
+  top: 11.5%;
+  width: 2.4%;
+}
+.luna-sky--home i:nth-child(6) {
+  left: 7%;
+  top: 10%;
+  width: 1.55%;
+}
+.luna-sky--home i:nth-child(7) {
+  left: 1.4%;
+  top: 32%;
+  width: 1.3%;
+}
+.luna-sky--home i:nth-child(8) {
+  left: 4%;
+  top: 38%;
+  width: 1.7%;
+}
+.luna-sky--home i:nth-child(9) {
+  left: 51%;
+  top: 12%;
+  width: 1.8%;
+}
+.luna-sky--home i:nth-child(10) {
+  left: 46%;
+  top: 27%;
+  width: 1%;
+}
+.luna-sky--home i:nth-child(11) {
+  left: 90%;
+  top: 11%;
+  width: 2.7%;
+}
+.luna-sky--home i:nth-child(12) {
+  left: 98%;
+  top: 12%;
+  width: 1.6%;
+}
+.luna-sky--home i:nth-child(13) {
+  left: 97%;
+  top: 33%;
+  width: 2.3%;
+}
+.luna-sky--home i:nth-child(14) {
+  left: 93%;
+  top: 46%;
+  width: 1.4%;
+}
+.luna-sky--home i:nth-child(15) {
+  left: 48%;
+  top: 52%;
+  width: 1.4%;
+}
+.luna-sky--home i:nth-child(16) {
+  left: 1%;
+  top: 45%;
+  width: 1.2%;
+}
+.luna-sky:not(.luna-sky--home) i:nth-child(1) {
+  left: 2.6%;
+  top: 38%;
+  width: 4%;
+}
+.luna-sky:not(.luna-sky--home) i:nth-child(2) {
+  left: 95.6%;
+  top: 34%;
+  width: 5.4%;
+}
+.luna-sky:not(.luna-sky--home) i:nth-child(3) {
+  left: 92%;
+  top: 18%;
+  width: 1.6%;
+  background-image: url('../../assets/sky/glass.webp');
+}
+.luna-sky:not(.luna-sky--home) i:nth-child(4) {
+  display: none;
+}
+.luna-sky__twinkles b,
+.luna-spark {
+  position: absolute;
+  display: block;
+  width: 1.4%;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    closest-side,
+    #fffbe2,
+    #ffcc6677 48%,
+    transparent
+  );
+  border-radius: 100%;
+}
+.luna-sky__twinkles b:before,
+.luna-spark:before {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  background: #fffcea;
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    61% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+}
+.luna-sky__twinkles b:nth-child(1) {
+  left: 5%;
+  top: 12%;
+}
+.luna-sky__twinkles b:nth-child(2) {
+  left: 43%;
+  top: 13%;
+}
+.luna-sky__twinkles b:nth-child(3) {
+  left: 2%;
+  top: 43%;
+}
+.luna-sky__twinkles b:nth-child(4) {
+  left: 42%;
+  top: 57%;
+}
+.luna-sky__twinkles b:nth-child(5) {
+  left: 96%;
+  top: 41%;
+}
+.luna-sky__twinkles b:nth-child(6) {
+  left: 88%;
+  top: 21%;
+}
+.luna-sky__twinkles b:nth-child(7) {
+  left: 49%;
+  top: 68%;
+}
+.luna-sky__twinkles b:nth-child(8) {
+  left: 98%;
+  top: 28%;
+}
+.luna-sky__twinkles b:nth-child(9) {
+  left: 23%;
+  top: 91%;
+}
+.luna-sky__twinkles b:nth-child(10) {
+  left: 4%;
+  top: 29%;
+}
+.luna-wish,
+.luna-spark,
+.luna-glow {
+  position: absolute;
+  pointer-events: none;
+  z-index: 7;
+  translate: -50% -50%;
+}
+.luna-wish {
+  width: clamp(44px, 6vw, 75px);
+  aspect-ratio: 1;
+  background: center/contain no-repeat url('../../assets/sky/star.webp');
+  filter: drop-shadow(0 0 10px #ffd384a0);
+}
+.luna-spark {
+  width: 23px;
+}
+.luna-glow {
+  width: 180px;
+  height: 146px;
+  background: radial-gradient(
+    ellipse,
+    #fff9bdce,
+    #ffbf8b68 33%,
+    transparent 71%
+  );
+}
+.luna-button,
+.luna-scene a.luna-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  color: white;
+  background: linear-gradient(120deg, #bd3163, #9e184b);
+  box-shadow: 0 6px 16px #79284824;
+  border-radius: 4rem;
+  font: 700 clamp(15px, 1.18vw, 17px)/1.2 var(--font-body);
+  min-height: 44px;
+  padding: 1em 1.65em;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+.luna-button:hover {
+  filter: brightness(0.93);
+}
+.luna-button.pale,
+.luna-scene a.luna-button.pale {
+  background: #fffcf7;
+  color: #862040;
+  border: 1px solid #efcdd2;
+}
+.luna-edit,
+.luna-label {
+  cursor: pointer;
+  background: var(--luna-paper);
+  color: #8e214b;
+  border: 1px dashed #cb945d;
+  border-radius: 2rem;
+  padding: 0.65rem 1rem;
+  font: 700 0.94rem var(--font-body);
+  box-shadow: 0 3px 9px #5a37481a;
+}
+.luna-seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: transparent url('../../assets/sky/seal.webp') center/contain
+    no-repeat;
+  filter: drop-shadow(0 2px 6px #61244f52);
+}
+.luna-seal svg {
+  width: 47%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 3px #fff3ab);
+  margin-top: 5%;
+}
+.moon-art .luna-seal svg {
+  filter: drop-shadow(0 0 1.25px #ffe4a6);
+}
+.moon-art .luna-seal polyline {
+  stroke: var(--luna-moonlight);
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.luna-dialog {
+  position: fixed;
+  inset: 0;
+  border: none;
+  border-radius: 30px;
+  background: var(--luna-paper);
+  color: #36243a;
+  width: min(470px, 94vw);
+  max-height: 90dvh;
+  padding: 28px;
+  box-shadow: 0 25px 100px #3213314a;
+  margin: auto;
+  overscroll-behavior: contain;
+}
+.luna-dialog h2 {
+  font: 400 2rem var(--font-display);
+  margin: 0.55em 0;
+  letter-spacing: -0.03em;
+}
+.luna-dialog :is(input, textarea, select) {
+  width: 100%;
+  margin: 6px 0 14px;
+  padding: 0.7rem 1rem;
+  border-radius: 16px;
+  border: 1px solid #9a6f82;
+  background: #fff;
+  color: #302037;
+  font: 500 1rem var(--font-body);
+}
+.luna-dialog .luna-button {
+  width: 100%;
+  margin-top: 10px;
+}
+.luna-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  line-height: 1;
+  background: var(--luna-paper);
+  border-radius: 50%;
+  border: 0;
+  font-size: 26px;
+  color: #862040;
+  cursor: pointer;
+}
+.luna-preview {
+  background: radial-gradient(ellipse at 50% 100%, #b88594, #323561 80%);
+  padding: 16px;
+  border-radius: 20px;
+  text-align: center;
+  color: #fff4d8;
+  font: 650 30px var(--font-script);
+  overflow-wrap: anywhere;
+}
+.luna-preview .luna-seal {
+  width: min(120px, 20dvh);
+  margin: auto;
+}
+.luna-scene :focus-visible {
+  outline: 3px solid #23638d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px white;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 47.99rem) {
+  .luna-scene {
+    --sky: url('../../assets/sky/day-mobile.webp');
+    --cloud: url('../../assets/sky/clouds-day-mobile.webp');
+  }
+  :root[data-sky='night'] .luna-scene {
+    --sky: url('../../assets/sky/night-mobile.webp');
+    --cloud: url('../../assets/sky/clouds-night-mobile.webp');
+  }
+  .luna-sky:after {
+    height: 74px;
+  }
+  .luna-sky--home:after {
+    height: 48.23%;
+  }
+  .luna-sky--home i:nth-child(1) {
+    left: 5%;
+    top: 19%;
+    width: 9.3%;
+  }
+  .luna-sky--home i:nth-child(2) {
+    left: 93.8%;
+    top: 20.5%;
+    width: 10%;
+  }
+  .luna-sky--home i:nth-child(3) {
+    left: 9.75%;
+    top: 51.2%;
+    width: 13.6%;
+  }
+  .luna-sky--home i:nth-child(4) {
+    left: 13%;
+    top: 9%;
+    width: 3.6%;
+  }
+  .luna-sky--home i:nth-child(5) {
+    left: 95%;
+    top: 8%;
+    width: 4%;
+  }
+  .luna-sky--home i:nth-child(6) {
+    left: 19%;
+    top: 45%;
+    width: 5%;
+  }
+  .luna-sky--home i:nth-child(7) {
+    left: 95%;
+    top: 53%;
+    width: 4%;
+  }
+  .luna-sky--home i:nth-child(2) {
+    background-image: url('../../assets/sky/pink.webp');
+  }
+  .luna-sky--home i:is(:nth-child(4), :nth-child(5)) {
+    background-image: url('../../assets/sky/glass.webp');
+  }
+  .luna-sky--home i:nth-child(n + 8) {
+    display: none;
+  }
+  .luna-sky__twinkles b {
+    width: 4.7%;
+  }
+  .luna-sky__twinkles b:nth-child(2) {
+    left: 88%;
+    top: 5%;
+  }
+  .luna-sky__twinkles b:nth-child(4) {
+    left: 4%;
+  }
+  .luna-sky:not(.luna-sky--home) i:nth-child(1) {
+    width: 6%;
+    left: 4%;
+    top: 18%;
+  }
+  .luna-sky:not(.luna-sky--home) i:nth-child(2) {
+    width: 7%;
+    left: 95%;
+    top: 15%;
+  }
+  .luna-sky:not(.luna-sky--home) i:nth-child(3) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .luna-sky__lights i {
+    animation: bobble 5s ease-in-out infinite alternate;
+  }
+  .luna-sky__lights i:nth-child(2n) {
+    animation-delay: -4s;
+    animation-duration: 7s;
+  }
+  .luna-sky__lights i:nth-child(3n) {
+    animation-delay: -2s;
+  }
+  .luna-sky__twinkles b {
+    animation: glow 2.8s ease-in-out infinite alternate;
+  }
+  .luna-sky__twinkles b:nth-child(even) {
+    animation-delay: -2.3s;
+  }
+  .luna-sky--home:after {
+    animation: cloud-drift 9s ease-in-out infinite alternate;
+    transform-origin: center bottom;
+  }
+  @keyframes cloud-drift {
+    from {
+      transform: scale(1.005, 1);
+    }
+    to {
+      transform: scale(1.024, 1.033);
+    }
+  }
+  @keyframes bobble {
+    from {
+      transform: translate(-1px, 4px) rotate(-4deg);
+    }
+    to {
+      transform: translate(2px, -4px) rotate(6deg);
+    }
+  }
+  @keyframes glow {
+    from {
+      opacity: 0.34;
+      scale: 0.76;
+    }
+    to {
+      opacity: 1;
+      scale: 1.1;
+    }
+  }
+}
+.luna-scene:not(.moon-stage) {
+  overflow: clip;
+}
+:root[data-sky='night'] .luna-scene:not(.moon-stage) {
+  background: var(
+    --scene-surface,
+    linear-gradient(155deg, #111936, #333966 60%, #604376)
+  );
+}
+.luna-scene .luna-sky:not(.luna-sky--home) .luna-sky__lights {
+  z-index: -1;
+}
+.luna-scene :is(.breadcrumb, .breadcrumb a, .breadcrumb span, .breadcrumb li) {
+  color: inherit;
+}
+:is(.luna-scene, .products-page) > .breadcrumb {
+  font-size: 0.875rem;
+  line-height: 1.49;
+}
+:is(.luna-scene, .products-page) > .breadcrumb [aria-current='page'] {
+  font-weight: 400;
+}
+:is(.luna-scene, .products-page) > .breadcrumb ol {
+  padding: 0;
+}
+.luna-scene h1 {
+  color: inherit;
+}
+.luna-scene h1 em {
+  font: 650 1.05em/1 var(--font-script);
+  color: var(--pen);
+  letter-spacing: -0.03em;
+}
+.luna-sky__twinkles b {
+  filter: drop-shadow(0 0 3px #ffd579);
+  background: radial-gradient(
+    closest-side,
+    #fffbe2,
+    #ffdc8977 40%,
+    transparent
+  );
+}
+[data-sky='night'] .luna-sky__twinkles b {
+  filter: drop-shadow(0 0 4px #ffd17a);
+}
+.luna-sky__twinkles
+  b:is(:nth-child(1), :nth-child(3), :nth-child(5), :nth-child(10)):before {
+  inset: -14%;
+  background: linear-gradient(
+    120deg,
+    #ffbb5c,
+    #fffde8 40%,
+    #fffdf2 60%,
+    #efac4b
+  );
+  clip-path: polygon(
+    50% 0,
+    56% 32%,
+    63% 41%,
+    100% 50%,
+    63% 57%,
+    56% 67%,
+    50% 100%,
+    44% 67%,
+    37% 57%,
+    0% 50%,
+    37% 41%,
+    44% 32%
+  );
+}
+.luna-sky__twinkles b:is(:nth-child(3), :nth-child(5)):after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  top: -40%;
+  left: 105%;
+  background: #fffce2;
+  box-shadow:
+    0.48rem -0.65rem 0 -0.3px #ffe4a6,
+    1.3rem -0.55rem #fffadb;
+}
+.luna-sky__twinkles b:nth-child(5):after {
+  left: -5%;
+  transform: scaleX(-1);
+}
+@media (min-width: 48rem) and (max-width: 65rem) {
+  .luna-sky--home i:nth-child(4) {
+    left: 3%;
+    top: 58%;
+  }
+  .luna-sky--home .luna-sky__lights i:nth-child(5) {
+    left: 44%;
+    top: 8%;
+  }
+  .luna-sky--home .luna-sky__twinkles b:nth-child(4) {
+    left: 2%;
+    top: 68%;
+  }
+}
+.luna-sky__twinkles b:nth-child(3n) {
+  width: 1.9%;
+}
+@media (max-width: 47.99rem) {
+  .luna-sky--home .luna-sky__lights:after {
+    content: '';
+    position: absolute;
+    inset: auto auto 2% 0;
+    width: min(36%, 152px);
+    aspect-ratio: 152/137;
+    background: bottom left/contain no-repeat
+      url('../../assets/sky/village-day.webp');
+    z-index: 3;
+    mask-image: linear-gradient(to bottom, black 62%, transparent 86%);
+  }
+  [data-sky='night'] .luna-sky--home .luna-sky__lights:after {
+    background-image: url('../../assets/sky/village-night.webp');
+  }
+  .luna-sky__twinkles b:nth-child(1) {
+    left: 9%;
+    top: 6%;
+  }
+  .luna-sky__twinkles b:nth-child(3) {
+    width: 4%;
+    left: 3%;
+    top: 25%;
+  }
+  .luna-sky__twinkles b:nth-child(4) {
+    left: 8%;
+    top: 30%;
+  }
+  .luna-sky__twinkles b:nth-child(5) {
+    left: 93%;
+    top: 27%;
+  }
+  .luna-sky__twinkles b:nth-child(6) {
+    width: 4%;
+    left: 96%;
+    top: 14%;
+  }
+  .luna-sky__twinkles b:nth-child(7) {
+    left: 1%;
+    top: 26%;
+    width: 2.5%;
+  }
+  .luna-sky__twinkles b:nth-child(8) {
+    left: 89%;
+    top: 32%;
+    width: 3%;
+  }
+  .luna-sky__twinkles b:nth-child(9) {
+    width: 5%;
+    left: 88%;
+    top: 82%;
+  }
+  .luna-sky__twinkles b:nth-child(10) {
+    left: 9%;
+    top: 36%;
+    width: 2.4%;
+  }
+}

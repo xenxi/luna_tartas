@@ -4,7 +4,6 @@ import TaxonomyIndex from '../../components/taxonomies/TaxonomyIndex.astro';
 import { buildMediaProjection } from '../../components/catalog/media-projection';
 import { loadCatalog } from '../../lib/catalog/source';
 import { routes } from '../../lib/catalog/domain/routes';
-import giftsHeroImage from '../../assets/gifts/gifts-hero.png';
 import desktopHeroImage from '../../assets/gifts/gifts-hero-v2.png';
 import { Image } from 'astro:assets';
 import cloudImage from '../../assets/home/custom-idea/nube-azul.png';
@@ -15,34 +14,14 @@ import '../../components/taxonomies/taxonomy-index-desktop.css';
 import '../../components/taxonomies/gift-index-desktop.css';
 
 const catalog = await loadCatalog();
-const giftsHeroMedia = await buildMediaProjection(
-  giftsHeroImage,
-  content.imageAlt,
-  {
-    widths: [480, 768, 1024, 1440, 1920],
-    sizes: '(max-width: 47.99rem) 460vw, min(100vw, 93.75rem)',
-  },
-);
-const desktopHeroMedia = await buildMediaProjection(
+const heroMedia = await buildMediaProjection(
   desktopHeroImage,
   content.desktopImageAlt,
-  { widths: [768, 1024, 1440, 1796], sizes: 'min(100vw, 90rem)' },
+  {
+    widths: [768, 1024, 1440, 1796],
+    sizes: '(min-width: 48rem) min(78vw, 65rem), 150vw',
+  },
 );
-const heroMedia = {
-  ...giftsHeroMedia,
-  sources: [
-    ...(desktopHeroMedia.sources ?? []).map((source) => ({
-      ...source,
-      media: '(min-width: 48rem)',
-    })),
-    {
-      srcSet: desktopHeroMedia.srcSet ?? desktopHeroMedia.src,
-      type: 'image/jpeg',
-      media: '(min-width: 48rem)',
-    },
-    ...(giftsHeroMedia.sources ?? []),
-  ],
-};
 ---
 
 <BaseLayout
@@ -61,42 +40,7 @@ const heroMedia = {
     cardActionLabel={content.listing.actionLabel}
     itemLabel="ideas"
     heroMedia={heroMedia}
-    heroVariant="full-bleed"
-    heroMobileObjectPosition="74% center"
   >
-    <div
-      slot="hero-decoration"
-      class="taxonomy-index-decoration"
-      aria-hidden="true"
-    >
-      <p class="taxonomy-index-hero-note">{content.note}<span>♡</span></p>
-      <Image
-        src={cloudImage}
-        alt="Nube azul decorativa."
-        width={220}
-        format="webp"
-        class="gifts-hero-cloud"
-      />
-      <Image
-        src={moonImage}
-        alt="Luna sobre una nube decorativa."
-        width={190}
-        format="webp"
-        class="gifts-hero-moon"
-      />
-      <span class="gifts-hero-heart">♡</span>
-      <span class="gifts-hero-sparkle">✦</span>
-      <svg
-        class="taxonomy-index-hero-wave"
-        viewBox="0 0 1000 48"
-        preserveAspectRatio="none"
-        focusable="false"
-      >
-        <path
-          d="M0 28Q42 4 85 39Q127 7 171 35Q196 24 224 41Q283-5 341 38Q363 46 384 30Q419 4 455 30Q475 10 503 32Q550 6 591 34Q621 19 652 40Q685 49 714 30Q761 7 810 39Q839 45 861 29Q889 10 914 32Q959-7 1000 7V48H0Z"
-        ></path>
-      </svg>
-    </div>
     <div
       slot="listing-decoration"
       class="taxonomy-index-decoration"

@@ -1,0 +1,136 @@
+.stationery {
+  --berry: var(--luna-berry);
+  --accent: var(--luna-wine);
+  color: var(--luna-plum);
+  font: 400 17px/1.53 var(--font-body);
+  background: var(--luna-paper);
+  padding: 0 0 64px;
+  overflow: hidden;
+}
+.stationery :is(h2, h3, p, figure, summary, details) {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  color: inherit;
+}
+.stationery h2,
+.stationery h3 {
+  font:
+    400 clamp(38px, 3.15vw, 54px)/1.07 'Times New Roman',
+    serif;
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+}
+.stationery em {
+  font: 650 1.07em/0.98 var(--font-script);
+  color: var(--accent);
+  white-space: normal;
+  letter-spacing: -0.025em;
+}
+.stationery .paper-label {
+  color: var(--accent);
+  font: 750 12px/1.4 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+.stationery .paper-inner {
+  width: min(86%, 1160px);
+  margin: auto;
+}
+.stationery a {
+  color: var(--berry);
+  text-decoration: none;
+  font-weight: 700;
+}
+.stationery .paper-link {
+  display: inline-block;
+  font-size: 16px;
+  border-bottom: 1px solid currentColor;
+  margin-top: 18px;
+  padding-block: 4px;
+}
+.stationery .paper-art {
+  position: absolute;
+  pointer-events: none;
+  aspect-ratio: 241/196;
+  background: center/contain no-repeat url('../../assets/sky/plane.webp');
+}
+.stationery .album .paper-art {
+  aspect-ratio: 1;
+  background-image: url('../../assets/sky/star.webp');
+}
+.stationery .paper-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(130deg, #bf3865, #951741);
+  border-radius: 40px;
+  padding: 13px 22px;
+  color: white;
+  font: 700 16px/1.35 var(--font-body);
+  box-shadow: 0 6px 16px #82164023;
+}
+[data-sky='night'] .stationery :is(.travel, .postscript, .album) {
+  --accent: #ffd2dc;
+  --berry: #ffe7c0;
+  color: #fff9ed;
+  background:
+    radial-gradient(ellipse at 75% 100%, #b26489, transparent 58%),
+    linear-gradient(150deg, #151e44, #443969 77%, #89608a);
+}
+[data-sky='night'] .stationery .paper-button {
+  background: #ffdae4;
+  color: #76163c;
+}
+[data-sky='night'] .stationery .travel:after,
+[data-sky='night'] .stationery .album:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(#ffeebe 1px, transparent 1.6px) 1px 5px/113px 97px,
+    radial-gradient(#fff 1px, transparent 1.6px) 18px 22px/163px 127px;
+  opacity: 0.5;
+  z-index: -4;
+}
+.stationery a:where(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.stationery :is(a, summary):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.stationery .paper-button:focus-visible {
+  outline-color: var(--berry);
+}
+.stationery .paper-label,
+.stationery p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 47.99rem) {
+  .stationery {
+    font-size: 15px;
+    padding-bottom: 38px;
+  }
+  .stationery .paper-inner {
+    width: 90%;
+  }
+  .stationery .paper-label {
+    font-size: 10px;
+    margin-bottom: 9px;
+  }
+  .stationery h2 {
+    font-size: 34px;
+  }
+  .stationery .paper-link {
+    font-size: 14px;
+    margin-top: 11px;
+  }
+  .stationery .paper-button {
+    font-size: 14px;
+  }
+}

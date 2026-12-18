@@ -6,6 +6,9 @@ añade un envelope de integración; no cambia URLs ni contratos públicos existe
 `npm run studio:generate` valida fuentes con Zod y genera
 `schemas/store-catalog.json` y `catalog/index.json`. Ejecutarlo después de editar
 contenido o schema. `npm run verify:studio`, tests y prebuild rechazan deriva.
+Astro genera durante su configuración el listado de imágenes a partir de los
+YAML. Las fotos exclusivas de borradores y archivados se excluyen del build y
+las compartidas con productos publicados permanecen disponibles.
 El índice lleva identidad, estado, precio/inventario, taxonomías, portada/orden,
 SHA Git de documentos/assets y generatedAt. Es interno: incluye drafts/archived
 para el editor y no se sirve desde public ni dist.

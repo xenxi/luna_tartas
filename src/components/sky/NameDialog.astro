@@ -1,0 +1,27 @@
+<dialog class="luna-dialog" id="luna-name" aria-labelledby="name-title">
+  <form method="dialog">
+    <button type="button" class="luna-close" aria-label="Cerrar" data-close
+      >×</button
+    >
+    <div class="luna-preview">
+      <span class="luna-seal" aria-hidden="true"></span><span data-preview
+      ></span>
+    </div>
+    <h2 id="name-title">¿Para quién es?</h2>
+    <label
+      >Nombre o apodo<input
+        autocomplete="off"
+        maxlength="22"
+        placeholder="Ej. Lucía"
+      /></label
+    >
+    <p>
+      Su inicial se dibuja en las estrellas. Guardaremos el nombre en esta
+      pestaña para preparar tu consulta.
+    </p>
+    <button type="submit" class="luna-button">Guardar nombre</button>
+    <button type="button" class="luna-button pale" data-clear
+      >Dejar sin nombre</button
+    >
+  </form>
+</dialog>

@@ -1,0 +1,1351 @@
+/* La bienvenida de Luna */
+.cake-welcome.luna-scene {
+  --scene-surface: var(--sky) center/cover no-repeat;
+  padding: clamp(55px, 4.1vw, 64px) 5% 72px;
+  background-image: var(--sky);
+  background-size: cover;
+  background-position: center;
+  z-index: 6;
+}
+.cake-welcome .luna-sky:after {
+  background-image: url('../../assets/sky/detail-day.webp');
+  height: 14%;
+  z-index: -1;
+}
+[data-sky='night'] .cake-welcome .luna-sky:after {
+  background-image: url('../../assets/sky/detail-night.webp');
+}
+.cake-welcome > .breadcrumb {
+  position: absolute;
+  top: 31px;
+  left: 8%;
+  font-size: 12px;
+}
+.cake-welcome .luna-sky__lights i:nth-child(1) {
+  left: 3.4%;
+  top: 20%;
+  width: 5.5%;
+}
+.cake-welcome .luna-sky__lights i:nth-child(2) {
+  left: 95%;
+  top: 25%;
+  width: 7%;
+}
+.cake-welcome .luna-sky__lights i:nth-child(3) {
+  left: 47%;
+  top: 23%;
+  width: 5%;
+}
+.cake-welcome .luna-sky__lights i:nth-child(4) {
+  left: 4%;
+  top: 52%;
+  width: 4.5%;
+}
+.cake-grid {
+  overflow-anchor: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: 45% 47%;
+  column-gap: 8%;
+  row-gap: 14px;
+  max-width: 1180px;
+  margin: auto;
+  grid-template-rows: auto 1fr;
+}
+.cake-heading {
+  grid-column: 2;
+  position: relative;
+  min-width: 0;
+}
+.cake-heading p {
+  letter-spacing: 0.14em;
+  color: var(--pen);
+  font-weight: 800;
+  font-size: clamp(11px, 0.93vw, 14px);
+  text-transform: uppercase;
+  margin: 0;
+}
+.cake-welcome .cake-heading h1 {
+  font:
+    400 clamp(32px, 3.96vw, 57px)/1.04 'Times New Roman',
+    serif;
+  color: inherit;
+  letter-spacing: -0.055em;
+  margin: 6px 0 0;
+  padding-right: 42px;
+}
+.cake-heading [data-edit-name] {
+  display: block;
+  background: none;
+  border: 0;
+  color: var(--pen);
+  cursor: pointer;
+  font: 600 clamp(35px, 3.6vw, 52px)/1 var(--font-script);
+  letter-spacing: -0.04em;
+  padding: 0;
+  transform: rotate(-3deg);
+  overflow-wrap: anywhere;
+  max-width: 90%;
+}
+.cake-heading [data-long],
+.welcome-note [data-long] {
+  font-size: 0.76em;
+}
+.cake-heading .favorite-button {
+  position: absolute;
+  right: 0;
+  top: 23%;
+}
+.cake-album {
+  grid-area: 1/1/3/2;
+  min-width: 0;
+  align-self: start;
+}
+.cake-welcome .product-gallery {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 16px;
+}
+.cake-album .photo-tag,
+.product-detail .cake-album .product-gallery__thumbnail[data-detail] {
+  display: none;
+}
+.product-detail .cake-album .product-gallery__stage {
+  container-type: inline-size;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  width: min(86%, max(300px, 57svh));
+  margin: auto;
+  border-radius: 49% 49% 34px 34px;
+}
+.product-detail .cake-album .product-gallery__slides {
+  width: 100%;
+  max-height: none;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: inherit;
+  border: 5px solid #fff9ee;
+  box-shadow:
+    0 0 0 1px #e6bd8b,
+    0 12px 30px #4c27452e;
+}
+.cake-album .product-gallery__slide picture {
+  display: block;
+}
+.product-detail .cake-album .product-gallery__slide .responsive-media img {
+  object-fit: cover;
+  object-position: center 88%;
+  height: 100%;
+}
+.cake-album .product-gallery__arrow--previous {
+  left: -22px;
+}
+.cake-album .product-gallery__arrow--next {
+  right: -22px;
+}
+.cake-album .product-gallery__zoom-label {
+  padding: 8px;
+  gap: 0;
+  background: #fff9ee;
+  font-size: 0;
+  min-block-size: 0;
+}
+.cake-album .photo-count {
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.cake-album .photo-count[data-theme]:before {
+  content: attr(data-theme) ' · ';
+}
+@media (min-width: 48rem) {
+  @container (max-width: 320px) {
+    .cake-album .photo-count[data-theme]:before {
+      content: none;
+    }
+  }
+}
+.product-detail .cake-album .product-gallery__alternatives {
+  display: flex;
+  justify-content: center;
+  gap: 1.7%;
+  overflow: visible;
+  flex-wrap: wrap;
+}
+.product-detail .cake-album .product-gallery__thumbnail {
+  flex: 0 0 14.5%;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  max-width: 78px;
+  background: transparent;
+  border: none;
+  opacity: 1;
+  overflow: visible;
+  aspect-ratio: auto;
+  height: auto;
+}
+.cake-album .product-gallery__thumbnail .responsive-media {
+  border: 3px solid #fff9ee;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.product-detail .cake-album .product-gallery__thumbnail img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.cake-album .product-gallery__thumbnail span {
+  text-align: center;
+  background: var(--luna-paper);
+  color: var(--luna-plum);
+  border-radius: 11px;
+  font-size: 12px;
+  line-height: 1.05;
+  font-weight: 700;
+  display: grid;
+  align-items: center;
+  min-height: 32px;
+}
+.cake-album .product-gallery__thumbnail[aria-current] span {
+  background: var(--luna-berry);
+  color: #fff;
+}
+.cake-album .product-gallery__thumbnail[aria-current] figure {
+  outline: 2px solid var(--pen);
+}
+.cake-panel,
+.welcome-note {
+  background: var(--luna-paper);
+  color: var(--luna-plum);
+  border-radius: 32px;
+  padding: 12px clamp(15px, 1.8vw, 26px) 22px;
+  box-shadow: 0 7px 38px #5620391a;
+  align-self: start;
+  min-width: 0;
+}
+.cake-panel button:not(.luna-button) {
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  font: inherit;
+}
+.cake-row {
+  border-bottom: 1px solid #ead9d8;
+  padding: 11px 0;
+}
+.cake-panel .cake-step[aria-expanded] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font-size: 18px;
+  font-weight: 680;
+  line-height: 1.2;
+}
+.cake-step i {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-style: normal;
+  background: #f6e8e7;
+  color: #8a3853;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex: none;
+}
+.cake-step span {
+  margin-left: auto;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  font-weight: 550;
+}
+.cake-step span:not(:empty):after {
+  content: ' ✎';
+  color: var(--luna-berry);
+}
+.cake-step small {
+  display: none;
+}
+.cake-panel .cake-step[aria-expanded='true'] {
+  color: var(--luna-berry);
+}
+.cake-step[aria-expanded='true'] i {
+  background: var(--luna-berry);
+  color: white;
+}
+.cake-themes,
+.cake-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 5px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.cake-panel .cake-themes button,
+.cake-panel .cake-fields button,
+.cake-plans span {
+  border: 1px solid #e6c8cf;
+  background: white;
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 670;
+  line-height: 1.15;
+  border-radius: 32px;
+  padding: 5px;
+  min-height: 44px;
+}
+.cake-welcome[data-step] .cake-album .product-gallery__alternatives {
+  display: none;
+}
+.cake-panel .cake-themes button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 9px;
+  text-align: left;
+}
+.cake-themes .responsive-media,
+.cake-return img {
+  flex: none;
+  width: clamp(36px, 4vw, 58px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0;
+}
+.cake-themes .responsive-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cake-panel .cake-themes [aria-pressed='true']:after {
+  content: '✓';
+  position: absolute;
+  right: -3px;
+  top: -5px;
+  border-radius: 50%;
+  background: var(--luna-berry);
+  color: white;
+  font-size: 11px;
+  width: 17px;
+  line-height: 17px;
+  text-align: center;
+}
+.cake-alternative {
+  width: min(94%, 450px);
+  margin: 12px auto 0;
+  padding: 10px 12px;
+  background: var(--luna-paper);
+  color: var(--luna-plum);
+  border-radius: 22px;
+  box-shadow: 0 4px 14px #4c27451a;
+  text-align: center;
+  font: 600 14px/1.35 var(--font-body);
+}
+.cake-alternative p {
+  margin: 0 0 6px;
+}
+.cake-alternative button {
+  min-height: 44px;
+  font-size: 14px;
+  padding: 6px 12px;
+}
+.cake-alternative [data-restore] {
+  background: transparent;
+  border: 0;
+  color: var(--luna-berry);
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (min-width: 48rem) {
+  .cake-welcome:has(.cake-return:not([hidden])) .cake-links {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid #fff9ee99;
+    width: fit-content;
+  }
+}
+.cake-return,
+.cake-panel .cake-fields button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.cake-return {
+  margin: 16px auto 0;
+  background: var(--luna-paper);
+  color: var(--luna-berry);
+  border: 1px solid #e6c8cf;
+  border-radius: 30px;
+  padding: 5px 16px 5px 5px;
+  font: 700 14px var(--font-body);
+  cursor: pointer;
+}
+.cake-return img {
+  width: 34px;
+  object-fit: cover;
+}
+.cake-welcome #luna-review::backdrop {
+  background: var(--luna-review-day);
+}
+[data-sky='night'] .cake-welcome #luna-review::backdrop {
+  background: var(--luna-review-night);
+}
+.cake-welcome #luna-review .luna-close {
+  width: 44px;
+  height: 44px;
+  background: #fae8ec;
+}
+.cake-welcome:has(#luna-review[open]) .cake-buy,
+body:has(.cake-welcome #luna-review[open]) .mobile-navigation {
+  visibility: hidden;
+}
+.cake-plans {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cake-guide:empty {
+  display: none;
+}
+.cake-guide {
+  margin: 8px 0 0;
+  color: var(--luna-berry);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.cake-guide::before,
+.cake-panel .cake-themes [data-compatible]::after {
+  content: '✦' / '';
+  color: var(--luna-star-ink);
+}
+.cake-guide::before {
+  margin-right: 5px;
+}
+.cake-panel .cake-themes [data-compatible] {
+  border-color: var(--luna-star-border);
+  background: var(--luna-star-wash);
+}
+.cake-panel .cake-themes [data-compatible]::after {
+  position: absolute;
+  right: 0;
+  top: -6px;
+  background: var(--luna-star-wash);
+  border-radius: 50%;
+  width: 16px;
+  line-height: 16px;
+  text-align: center;
+}
+.cake-plan label,
+.cake-panel .cake-compatible {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+.cake-plan label:has(input:disabled),
+.cake-plan label:not(:has(input:disabled)) + .cake-compatible {
+  display: none;
+}
+.cake-plans label {
+  position: relative;
+  cursor: pointer;
+}
+.cake-plans input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.cake-plans span {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 14px;
+  height: 100%;
+}
+.cake-plans small {
+  grid-column: 1/-1;
+  font-weight: 500;
+}
+.cake-plans strong,
+.cake-warning {
+  color: var(--luna-berry);
+}
+.cake-plans .cake-compatible span {
+  background: #f4eeeb;
+  color: #645460;
+  border-style: dashed;
+}
+.cake-compatible span small {
+  color: var(--luna-berry);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cake-plans :focus-visible + span {
+  outline: 3px solid #46719f;
+  outline-offset: 2px;
+}
+.cake-panel .cake-themes [aria-pressed='true'],
+.cake-plans :checked + span {
+  background: #ffedf1;
+  border-color: #ad2c57;
+  box-shadow: inset 0 0 0 1px #ad2c57;
+  color: var(--luna-berry);
+}
+.cake-fields {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin: 12px 0 5px;
+}
+.cake-fields label {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  flex: 1;
+}
+.cake-fields input {
+  display: block;
+  width: 100%;
+  background: white;
+  color: inherit;
+  padding: 9px 12px;
+  margin-top: 4px;
+  font: 500 16px var(--font-body);
+  border: 1px solid #cfabb9;
+  border-radius: 12px;
+}
+.cake-panel .cake-fields button {
+  padding-inline: 14px;
+  color: var(--luna-berry);
+}
+.cake-summary,
+.cake-warning {
+  margin: 8px 0;
+  font-size: 15px;
+}
+.cake-warning:empty {
+  display: none;
+}
+.cake-buy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+}
+.cake-buy strong,
+.cake-buy small {
+  display: block;
+}
+.cake-buy [data-picked-theme]:not([hidden]) + [data-brand] {
+  display: none;
+}
+.cake-buy [data-picked-theme] {
+  color: var(--luna-berry);
+  font-weight: 700;
+}
+.cake-buy strong {
+  font: 400 clamp(22px, 2vw, 29px)/1.1 Georgia;
+  color: var(--luna-berry);
+  letter-spacing: -0.05em;
+}
+.cake-buy .luna-button {
+  min-width: 59%;
+  padding-inline: 16px;
+  min-height: 52px;
+  font-size: clamp(14px, 1.12vw, 16px);
+}
+.cake-buy svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+}
+.cake-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin: 16px auto 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+.cake-links a {
+  color: inherit;
+}
+.welcome-note {
+  margin: 13% auto 5%;
+  width: 78%;
+  text-align: center;
+  transform: rotate(-4deg);
+  position: relative;
+  padding: 8% 5%;
+  background: linear-gradient(155deg, #fffcf4 40%, #ffe4e4);
+}
+.welcome-note:after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed #d2957888;
+  border-radius: 24px;
+}
+.welcome-note .note-moon {
+  aspect-ratio: 1;
+  background: url('../../assets/sky/catalog-moon.webp') center/contain no-repeat;
+  display: block;
+  width: 39%;
+  margin: auto;
+}
+.welcome-note em {
+  display: block;
+  color: var(--luna-berry);
+  font: 600 clamp(32px, 3.3vw, 49px)/1 var(--font-script);
+  overflow-wrap: anywhere;
+  margin: 12px auto;
+}
+.welcome-note small {
+  letter-spacing: 0.2em;
+  color: var(--luna-berry);
+  font-size: 11px;
+}
+.welcome-note p {
+  font: 400 clamp(18px, 1.55vw, 22px)/1.3 Georgia;
+  max-width: 22ch;
+  margin: 12px auto;
+}
+.welcome-note > span {
+  color: #b27643;
+}
+.cake-pair:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14% auto 6%;
+}
+.cake-pair > img {
+  flex: none;
+  width: 52%;
+  height: auto;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center 85%;
+  transform: rotate(-5deg);
+  border: 5px solid #fff9ee;
+  border-radius: 48% 48% 20px 20px / 34% 34% 20px 20px;
+  box-shadow: 0 10px 24px #45233830;
+}
+.cake-welcome .cake-pair .welcome-note {
+  width: 56%;
+  flex: none;
+  margin: 10% 0 0 -12%;
+  padding: 5% 4%;
+  transform: rotate(4deg);
+  align-self: center;
+}
+.cake-pair .welcome-note em {
+  font-size: clamp(24px, 2.8vw, 42px);
+}
+@media (max-width: 47.99rem) {
+  .cake-pair:not([hidden]) {
+    width: min(100%, 390px);
+    margin: 8px auto 14px;
+  }
+  .cake-pair > img {
+    width: 45%;
+    border-width: 3px;
+  }
+  .cake-welcome .cake-pair .welcome-note {
+    width: 59%;
+    margin: 4% 0 0 -8%;
+    padding: 12px;
+  }
+  .cake-pair .welcome-note small {
+    letter-spacing: 0.1em;
+  }
+  .cake-pair .welcome-note em {
+    font-size: 25px;
+  }
+}
+.cake-welcome .luna-dialog {
+  width: min(94vw, 560px);
+}
+.cake-recap {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.cake-recap img {
+  object-fit: contain;
+  width: 30%;
+  border-radius: 65px 65px 14px 14px;
+  height: auto;
+}
+.cake-recap > div {
+  flex: 1;
+  min-width: 0;
+}
+.cake-recap h3 {
+  margin: 0;
+  font:
+    400 25px 'Times New Roman',
+    serif;
+}
+.cake-recap dl {
+  margin: 6px 0 0;
+}
+.cake-recap dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.cake-recap dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.cake-recap dl div:last-child {
+  color: var(--luna-berry);
+}
+.cake-welcome .luna-dialog textarea {
+  min-height: 0;
+  line-height: 1.35;
+  padding: 10px 12px;
+  resize: vertical;
+}
+@media (max-width: 47.99rem) {
+  .cake-welcome.luna-scene {
+    padding: 26px 0 64px;
+  }
+  .cake-welcome > .breadcrumb {
+    display: none;
+  }
+  .cake-welcome .luna-sky:after {
+    background-image: url('../../assets/sky/detail-day-mobile.webp');
+  }
+  [data-sky='night'] .cake-welcome .luna-sky:after {
+    background-image: url('../../assets/sky/detail-night-mobile.webp');
+  }
+  .cake-welcome .luna-sky__lights i:nth-child(1) {
+    left: 7%;
+    width: 9%;
+  }
+  .cake-welcome .luna-sky__lights i:nth-child(2) {
+    left: 94%;
+    width: 10%;
+  }
+  .cake-welcome .luna-sky__lights i:nth-child(3) {
+    display: none;
+  }
+  .cake-welcome .luna-sky__lights i:nth-child(4) {
+    left: 9%;
+    top: 46%;
+    width: 10%;
+  }
+  .cake-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: min(93%, 510px);
+  }
+  .cake-heading {
+    width: 100%;
+    text-align: center;
+  }
+  .cake-heading p {
+    font-size: 10px;
+  }
+  .cake-welcome .cake-heading h1 {
+    padding: 0;
+    font-size: clamp(25px, 8.2vw, 40px);
+    margin-top: 4px;
+  }
+  .cake-heading [data-edit-name] {
+    margin: auto;
+    font-size: 34px;
+  }
+  .cake-heading .favorite-button {
+    width: 34px;
+    height: 34px;
+    top: 15px;
+  }
+  .cake-album {
+    width: 100%;
+  }
+  .cake-welcome .product-gallery {
+    gap: 7px;
+  }
+  .product-detail .cake-album .product-gallery__stage {
+    /* Scale portrait photos with the space above the fixed action bar. */
+    --album-width: clamp(130px, 60svh - 276px, 276px);
+    width: min(60%, var(--album-width));
+    border-radius: 49% 49% 20px 20px;
+  }
+  .product-detail .cake-album .product-gallery__slides {
+    border-width: 3px;
+  }
+  .cake-album .product-gallery__arrow {
+    width: 38px;
+    height: 38px;
+  }
+  .cake-album .product-gallery__arrow--previous {
+    left: -51px;
+  }
+  .cake-album .product-gallery__arrow--next {
+    right: -51px;
+  }
+  .cake-album .photo-count {
+    padding: 4px 8px;
+    bottom: 9px;
+    font-size: 11px;
+    left: calc(50% - 14px);
+  }
+  @container (max-width: 239px) {
+    .cake-album .photo-count {
+      left: calc(50% - 15px);
+    }
+    .cake-album .photo-count[data-theme]:before {
+      content: none;
+    }
+  }
+  .product-detail .cake-album .product-gallery__zoom-label {
+    display: flex;
+    width: 30px;
+    height: 30px;
+    min-width: 0;
+    min-height: 0;
+    bottom: 7px;
+    right: 7px;
+    padding: 5px;
+  }
+  .product-detail .cake-album .product-gallery__zoom-label svg {
+    width: 17px;
+  }
+  .product-detail .cake-album .product-gallery__thumbnail {
+    max-width: 56px;
+  }
+  .product-detail .cake-album .product-gallery__thumbnail figure {
+    border-width: 2px;
+    border-radius: 12px;
+  }
+  .product-detail .cake-album .product-gallery__thumbnail span,
+  .cake-welcome[data-step='3'] .product-gallery__alternatives {
+    display: none;
+  }
+  .cake-panel {
+    width: 100%;
+    border-radius: 21px;
+    padding: 4px 13px 8px;
+  }
+  .cake-row {
+    padding: 6px 0;
+  }
+  .cake-row.later {
+    display: none;
+  }
+  .cake-row:has([aria-expanded='true']) {
+    border: none;
+    padding-bottom: 0;
+  }
+  .cake-panel .cake-step[aria-expanded] {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .cake-step[aria-expanded='true'] small {
+    display: inline;
+  }
+  .cake-step span {
+    font-size: 13px;
+  }
+  .cake-step i {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  .cake-themes,
+  .cake-plans {
+    gap: 6px;
+    margin: 7px auto 2px;
+  }
+  .cake-panel .cake-themes button {
+    font-size: 12px;
+    min-height: 44px;
+    padding: 3px 4px;
+    gap: 4px;
+    text-wrap: balance;
+  }
+  .cake-themes .responsive-media {
+    width: clamp(26px, 8vw, 40px);
+  }
+  .cake-plans span {
+    padding: 6px 7px;
+    font-size: clamp(11px, 3.1vw, 14px);
+    border-radius: 11px;
+    gap: 2px;
+    min-height: 44px;
+  }
+  .cake-plans small {
+    font-size: 12px;
+  }
+  .cake-plans .cake-compatible small {
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .cake-step span {
+    text-align: right;
+    max-width: 65%;
+  }
+  @container (max-width:160px) {
+    .cake-album .photo-count {
+      padding: 3px 4px;
+      left: calc(50% - 15px);
+    }
+  }
+  .cake-fields {
+    gap: 8px;
+    margin: 6px 0 3px;
+  }
+  .cake-fields label {
+    font-size: 12px;
+  }
+  .cake-fields input {
+    margin-top: 2px;
+    padding: 6px 10px;
+  }
+  .cake-panel .cake-fields button {
+    font-size: 12px;
+    padding: 0 10px;
+    min-height: 38px;
+  }
+  .cake-fields + small {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 11px;
+  }
+  .cake-summary,
+  .cake-warning {
+    font-size: 13px;
+    margin: 5px auto;
+  }
+  .cake-buy {
+    margin: 8px auto 0;
+  }
+  .cake-welcome[data-step] .cake-buy {
+    position: fixed;
+    inset: auto 0 calc(68px + env(safe-area-inset-bottom));
+    z-index: 6;
+    background: var(--luna-paper);
+    padding: 10px 4% 21px;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -4px 18px #3a172512;
+  }
+  html:has(.cake-welcome) {
+    scroll-padding-bottom: calc(165px + env(safe-area-inset-bottom));
+  }
+  body:has(.cake-welcome) {
+    padding-bottom: calc(165px + env(safe-area-inset-bottom));
+  }
+  .cake-buy strong {
+    font-size: 22px;
+  }
+  .cake-buy small {
+    font-size: 11px;
+  }
+  .cake-buy .luna-button {
+    min-height: 45px;
+    padding: 8px 11px;
+    font-size: clamp(12px, 3.58vw, 15px);
+  }
+  .cake-links {
+    font-size: 12px;
+  }
+  .welcome-note {
+    margin: 10px auto;
+    width: 68%;
+    padding: 12px 8px;
+    border-radius: 22px;
+  }
+  .welcome-note .note-moon {
+    width: min(33%, 8svh);
+  }
+  .welcome-note small {
+    font-size: 8px;
+  }
+  .welcome-note em {
+    font-size: 29px;
+    margin: 5px auto;
+  }
+  .welcome-note p {
+    font-size: 15px;
+    margin: 6px auto;
+  }
+  .cake-welcome .luna-dialog {
+    padding: 20px 16px;
+  }
+  .cake-recap {
+    gap: 11px;
+  }
+  .cake-recap dl div {
+    font-size: 12px;
+  }
+  .cake-recap h3 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 23.99rem) {
+  .cake-plans .cake-plan:has(.cake-compatible),
+  .cake-plans
+    .cake-plan:has(.cake-compatible)
+    ~ .cake-plan:last-child:nth-child(even) {
+    grid-column: 1/-1;
+  }
+}
+.cake-welcome .review-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.cake-welcome .cake-copy {
+  padding: 5px 3px;
+  border: 0;
+  background: transparent;
+  color: var(--luna-berry);
+  font: 700 14px var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (max-width: 22rem) {
+  .cake-plans .cake-plan:not(:has(.cake-compatible)):not(:last-child) span {
+    grid-template-columns: 1fr;
+  }
+  .cake-panel .cake-themes button {
+    font-size: 11px;
+    gap: 2px;
+  }
+  .cake-panel .cake-fields button {
+    padding: 0 7px;
+  }
+  .cake-buy strong {
+    font-size: 18px;
+  }
+}
+.cake-welcome .cake-grid {
+  z-index: 3;
+}
+.cake-welcome .cake-links {
+  position: relative;
+  z-index: 1;
+}
+.cake-welcome .cake-links a {
+  color: var(--luna-berry);
+  background: var(--luna-paper);
+  border-radius: 24px;
+  padding: 7px 13px;
+}
+.cake-welcome .breadcrumb :is(a, li, span) {
+  color: var(--ink);
+}
+.cake-welcome .cake-step[aria-expanded='true'] {
+  cursor: default;
+}
+.cake-welcome .cake-row .cake-themes [aria-pressed='true'] {
+  border: 2px solid #ad2c57;
+}
+@media (max-width: 47.99rem) {
+  .cake-welcome .cake-grid {
+    gap: 7px;
+  }
+  .cake-welcome .cake-row {
+    padding-block: 5px;
+  }
+  .cake-welcome .cake-plans span {
+    padding: 5px 6px;
+  }
+  .cake-welcome .cake-plans small {
+    line-height: 1.15;
+  }
+  .cake-welcome .cake-panel {
+    padding-bottom: 5px;
+  }
+  .cake-welcome .cake-album .product-gallery {
+    gap: 5px;
+  }
+  .cake-welcome .cake-album .product-gallery__thumbnail {
+    margin: 0;
+  }
+  .cake-welcome .cake-buy .luna-button {
+    gap: 5px;
+  }
+
+  .cake-welcome .cake-panel .cake-buy small {
+    font-weight: 600;
+    max-width: 14ch;
+    line-height: 1.1;
+  }
+  .cake-welcome .cake-links {
+    margin-top: max(86px, calc(100svh - 685px));
+  }
+  .cake-welcome .cake-links a {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  .cake-welcome .cake-buy .luna-button {
+    min-width: 55%;
+  }
+  .cake-welcome .cake-buy strong {
+    font-size: clamp(18px, 5.85vw, 24px);
+  }
+  .cake-welcome .cake-buy strong:first-line {
+    line-height: 1.04;
+  }
+  .cake-welcome .cake-panel small[data-brand] {
+    font-size: 11px;
+  }
+  .cake-welcome .cake-album .product-gallery__stage {
+    overflow: visible;
+  }
+  .cake-grid .cake-panel .cake-buy [data-total] {
+    max-width: none;
+    white-space: nowrap;
+  }
+  .cake-welcome .cake-plans span {
+    padding: 5px;
+  }
+  .cake-welcome .cake-links {
+    gap: 7px;
+  }
+  .cake-welcome .cake-summary {
+    margin: 8px 0;
+  }
+  .cake-welcome[data-step='3'] .cake-album .product-gallery__alternatives {
+    display: none;
+  }
+}
+.cake-welcome .luna-dialog h2 {
+  font:
+    400 clamp(29px, 3vw, 42px)/1.07 'Times New Roman',
+    serif;
+  letter-spacing: -0.05em;
+  text-align: center;
+  margin: 0 auto 18px;
+  text-wrap: balance;
+}
+.cake-welcome #luna-review {
+  width: min(94vw, 520px);
+  max-width: 94vw;
+  max-height: 94dvh;
+  overflow: auto;
+}
+.cake-welcome #review-title {
+  font-size: clamp(25px, 7vw, 36px);
+  padding-inline: 38px;
+}
+.cake-recap dl div:last-child {
+  align-items: center;
+  border-top: 1px solid #ecd7d8;
+  margin-top: 6px;
+  padding-top: 5px;
+}
+.cake-recap dl div:last-child dd {
+  font:
+    500 clamp(23px, 5vw, 29px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.cake-welcome #luna-review textarea {
+  display: block;
+}
+.cake-welcome #luna-review p {
+  margin: 6px 0;
+  line-height: 1.3;
+}
+@media (max-width: 47.99rem) {
+  .cake-welcome #review-title {
+    font-size: clamp(23px, 6.65vw, 31px);
+  }
+  .cake-welcome #luna-review {
+    padding: 18px 14px;
+  }
+  .cake-welcome .cake-alternative {
+    font-size: 13px;
+  }
+  .cake-alternative button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+}
+@media (max-height: 660px) {
+  .cake-welcome #luna-review {
+    padding: 14px 12px;
+  }
+  .cake-welcome #review-title {
+    margin: 4px auto 12px;
+    padding-inline: 0 42px;
+  }
+  .cake-welcome #luna-review textarea {
+    line-height: 1.24;
+    padding: 8px;
+  }
+  .cake-welcome .cake-recap {
+    margin-bottom: 8px;
+  }
+  .cake-welcome #luna-review p {
+    font-size: 12px;
+  }
+  .cake-welcome #luna-review .action-link {
+    margin-top: 4px;
+  }
+}
+.cake-welcome .luna-dialog h2 em {
+  font: 600 1.18em/1 var(--font-script);
+  color: var(--luna-berry);
+}
+.cake-welcome .luna-dialog p {
+  font-size: 14px;
+}
+.cake-welcome .luna-dialog .action-link {
+  font: 700 16px var(--font-body);
+}
+.cake-welcome .luna-dialog textarea {
+  margin-bottom: 4px;
+}
+.cake-welcome .cake-buy svg {
+  fill: none;
+  stroke: currentColor;
+}
+.cake-welcome .cake-heading [data-edit-name] {
+  min-height: 36px;
+}
+@media (min-width: 48rem) and (max-width: 62rem) {
+  .cake-grid {
+    column-gap: 5%;
+    grid-template-columns: 43% 52%;
+  }
+  .cake-welcome .cake-buy .luna-button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .cake-welcome .cake-themes button {
+    font-size: 12px;
+    gap: 4px;
+    padding: 4px;
+  }
+  .cake-welcome .cake-plans span {
+    padding: 6px;
+    grid-template-columns: auto;
+    gap: 3px;
+  }
+}
+.cake-welcome .cake-themes:has([data-pick]:nth-child(8)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.cake-welcome .cake-themes:has([data-pick]:nth-child(8)) button {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 5px 1px;
+  border-radius: 20px;
+}
+@media (max-width: 47.99rem) {
+  .product-detail .cake-welcome[data-step='0'] .product-gallery__stage {
+    width: min(70%, clamp(135px, 68svh - 343px, 290px));
+  }
+  .cake-welcome .cake-themes:has([data-pick]:nth-child(8)) button {
+    justify-content: flex-start;
+    font-size: clamp(11px, 3vw, 13px);
+    padding: 2px 0;
+    gap: 2px;
+    border-radius: 14px;
+  }
+  .cake-welcome .cake-themes .responsive-media {
+    width: 27px;
+  }
+}
+@media (max-width: 47.99rem) and (max-height: 680px) {
+  .cake-welcome .cake-themes:has([data-pick]:nth-child(8)) button {
+    justify-content: center;
+  }
+  .cake-welcome .cake-themes .responsive-media {
+    display: none;
+  }
+  .product-detail .cake-welcome[data-step='0'] .product-gallery__stage {
+    width: min(60%, clamp(122px, 65svh - 232px, 190px));
+  }
+}
+@media (max-width: 47.99rem) and (max-height: 700px) {
+  body:has(.cake-welcome[data-step]) .mobile-navigation {
+    display: none;
+  }
+  .cake-welcome[data-step] .cake-buy {
+    bottom: 0;
+    padding: 8px 4% calc(8px + env(safe-area-inset-bottom));
+  }
+  .cake-welcome.luna-scene {
+    padding-top: 16px;
+  }
+  .product-detail .cake-album .product-gallery__stage {
+    --album-width: max(115px, 60svh - 238px);
+  }
+  .cake-welcome .cake-links {
+    margin-top: 24px;
+  }
+}
+@media (min-width: 48rem) and (max-width: 55rem) {
+  .cake-welcome .cake-themes {
+    gap: 6px;
+  }
+  .cake-welcome .cake-themes button {
+    flex-direction: column;
+    text-align: center;
+    border-radius: 20px;
+  }
+}
+@media (max-width: 47.99rem) and (max-height: 800px) {
+  .cake-welcome .welcome-note {
+    padding: 10px;
+    margin-block: 4px;
+  }
+  .cake-welcome .welcome-note .note-moon {
+    width: 45px;
+  }
+  .cake-welcome .cake-return {
+    margin-top: 10px;
+  }
+  .cake-welcome .welcome-note em {
+    margin: 3px auto;
+    font-size: 26px;
+  }
+}
+@media (max-width: 47.99rem) and (max-height: 800px) {
+  .cake-welcome .welcome-note {
+    line-height: 1.15;
+  }
+  .cake-welcome .welcome-note p {
+    margin: 4px auto;
+  }
+  .cake-welcome .welcome-note > span {
+    display: none;
+  }
+}

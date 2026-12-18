@@ -24,1227 +24,398 @@
   stroke: none;
 }
 
-/* Hero */
-.contact-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 12% 25%,
-      color-mix(in srgb, var(--color-decoration-blue) 28%, transparent),
-      transparent 18rem
-    ),
-    radial-gradient(
-      circle at 87% 72%,
-      color-mix(in srgb, var(--color-decoration-blush) 45%, transparent),
-      transparent 20rem
-    ),
-    linear-gradient(125deg, var(--color-surface), var(--color-surface-soft));
-}
-
-.contact-hero::after {
-  position: absolute;
-  z-index: -1;
-  inset: auto 9% -7rem auto;
-  inline-size: 17rem;
-  block-size: 17rem;
-  border: 1px solid color-mix(in srgb, var(--color-action) 12%, transparent);
-  border-radius: 50%;
-  content: '';
-}
-
-.contact-hero__breadcrumb {
-  padding-block-start: var(--space-3);
-}
-
-.contact-hero__inner {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: var(--space-3);
-  padding-block: clamp(3.5rem, 7vw, 6.5rem) clamp(4rem, 8vw, 7rem);
-  text-align: center;
-}
-
-.contact-hero__inner h1 {
-  max-inline-size: 10ch;
-  font-size: clamp(3.5rem, 7vw, 6rem);
-  letter-spacing: -0.045em;
-  line-height: 0.92;
-}
-
-.contact-hero__inner > p:last-of-type {
-  max-inline-size: 51ch;
-  color: var(--color-text-muted);
-  font-size: clamp(1rem, 0.75vw + 0.78rem, 1.2rem);
-  line-height: 1.7;
-  text-wrap: pretty;
-}
-
-.contact-hero__sparkle {
-  position: absolute;
-  inset-block-start: 28%;
-  inset-inline-start: 9%;
-  inline-size: 2.15rem;
-}
-
-.contact-hero__heart-trail {
-  position: absolute;
-  inset: auto 1% 14% auto;
-  inline-size: clamp(7rem, 14vw, 11rem);
-  opacity: 0.7;
-}
-
-/* Primary contact panel */
-.contact-whatsapp {
-  padding-block: clamp(var(--space-10), 5vw, var(--space-16));
-  background: var(--color-surface);
-}
-
-.contact-whatsapp__panel {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  min-block-size: clamp(29rem, 42vw, 36rem);
-  grid-template-areas: 'copy art';
-  grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+.stationery .postmarks {
+  display: flex;
   align-items: center;
-  gap: clamp(var(--space-8), 5vw, var(--space-20));
-  overflow: hidden;
-  padding: clamp(var(--space-8), 5vw, var(--space-16));
-  border: 1px solid color-mix(in srgb, var(--color-action) 18%, transparent);
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
-  background:
-    radial-gradient(
-      circle at 84% 24%,
-      color-mix(in srgb, var(--color-surface) 80%, transparent),
-      transparent 16rem
-    ),
-    linear-gradient(
-      125deg,
-      var(--color-surface-warm),
-      var(--color-surface-calm)
-    );
-  box-shadow: 0 1.5rem 4rem rgb(57 39 35 / 9%);
+  justify-content: space-evenly;
+  padding: 34px 0;
+  border-bottom: 1px dashed #dbb8b2;
 }
-
-.contact-whatsapp__panel::before {
-  position: absolute;
-  z-index: 0;
-  inset: var(--space-5);
-  border: 1px solid color-mix(in srgb, var(--color-surface) 70%, transparent);
-  border-radius: calc(clamp(1.5rem, 3vw, 2.5rem) - 0.55rem);
+.stationery .postmarks a {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  color: inherit;
+  font:
+    400 25px/1.15 'Times New Roman',
+    serif;
+}
+.stationery .postmarks small {
+  display: block;
+  color: var(--berry);
+  font: 600 16px/1.5 var(--font-body);
+  margin-top: 4px;
+}
+.stationery .postage {
+  background: #ffdbdd;
+  width: 60px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  transform: rotate(-7deg);
+  color: var(--berry);
+  mask:
+    radial-gradient(circle at 0 0, transparent 2.4px, black 2.6px) 0 0 / 10px
+      100%,
+    radial-gradient(circle at 0 0, transparent 2.4px, black 2.6px) 0 0 / 100%
+      11.33px;
+  mask-composite: intersect;
+}
+.stationery .postage:before {
   content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #fff;
+}
+.stationery .postage svg {
+  width: 30px;
+  height: 30px;
+}
+.stationery .postmarks a + a {
+  padding-left: 12%;
+  border-left: 1px dashed #dfb9a8;
+}
+.stationery .postmarks a + a i {
+  transform: rotate(6deg);
+  color: #365379;
+  background: #d5e9f8;
+}
+.stationery .answers {
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  gap: 7%;
+  align-items: center;
+  padding: 56px 0 62px;
+}
+.stationery .travel {
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  padding: 42px 38px 136px;
+  box-shadow:
+    0 8px 26px #61344216,
+    0 0 0 1px #60433315;
+  background: linear-gradient(160deg, #c1e9fa, #ffefdf 56%, #f8bfc5);
+  transform: rotate(-1.6deg);
+}
+.stationery .travel:before,
+.stationery .postscript:before {
+  position: absolute;
+  content: '';
+  inset: 9px;
+  border-radius: 17px;
+  border: 1px dashed #b97f69a6;
   pointer-events: none;
 }
-
-.contact-whatsapp__copy {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  grid-area: copy;
-  justify-items: start;
-  min-inline-size: 0;
-  max-inline-size: 36rem;
+.stationery .travel h2 em {
+  display: block;
 }
-
-.contact-whatsapp__copy h2 {
-  max-inline-size: 12ch;
-  margin-block-start: var(--space-2);
-  font-size: clamp(2.5rem, 4vw, 4rem);
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+.stationery .travel p:not(.paper-label) {
+  margin-top: 17px;
+  max-width: 79%;
 }
-
-.contact-whatsapp__copy > p:not(.eyebrow, .contact-whatsapp__note) {
-  max-inline-size: 51ch;
-  margin-block-start: var(--space-5);
-  color: var(--color-text-muted);
-  line-height: 1.7;
-  text-wrap: pretty;
-}
-
-.contact-whatsapp__benefits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: var(--space-5) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.contact-whatsapp__benefits li {
-  display: inline-flex;
-  min-block-size: 2rem;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid color-mix(in srgb, var(--color-action) 18%, transparent);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-surface) 62%, transparent);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.25;
-}
-
-.contact-whatsapp__benefits li::before {
-  inline-size: 0.42rem;
-  block-size: 0.42rem;
-  border-radius: 50%;
-  background: var(--color-action);
-  content: '';
-}
-
-.contact-whatsapp__copy .action-link {
-  min-inline-size: 16rem;
-  margin-block-start: var(--space-6);
-  border-radius: var(--radius-pill);
-  box-shadow: 0 0.7rem 1.4rem rgb(173 56 79 / 16%);
-}
-
-.contact-whatsapp__copy .contact-icon,
-.contact-closing__copy .contact-icon {
-  inline-size: 1.2rem;
-  block-size: 1.2rem;
-}
-
-.contact-whatsapp__note {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-block-start: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
-}
-
-.contact-whatsapp__note span {
-  color: var(--color-action);
-  font-weight: var(--font-weight-semibold);
-}
-
-.contact-whatsapp__art {
-  position: relative;
-  z-index: 2;
-  grid-area: art;
-  inline-size: min(100%, 28rem);
-  aspect-ratio: 1;
-  justify-self: center;
-}
-
-.contact-whatsapp__halo {
+.travel .ball,
+.travel .post {
   position: absolute;
-  inset: 5%;
-  border: 1px solid color-mix(in srgb, var(--color-action) 14%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-surface) 42%, transparent);
-  box-shadow: inset 0 0 0 1rem
-    color-mix(in srgb, var(--color-surface) 16%, transparent);
+  pointer-events: none;
+  height: auto;
 }
-
-.contact-whatsapp__image {
+.travel .ball {
+  aspect-ratio: 261/334;
+  background: center/contain no-repeat url('../../assets/sky/balloon.webp');
+  width: 23%;
+  right: 5%;
+  bottom: 12%;
+  transform: rotate(9deg);
+}
+.travel .post {
+  aspect-ratio: 128/122;
+  width: 16%;
+  right: 7%;
+  top: 8%;
+  transform: rotate(14deg);
+}
+.travel .route {
   position: absolute;
-  inset: 6% 4% auto auto;
-  inline-size: 90%;
-  filter: drop-shadow(0 1.25rem 1.5rem rgb(57 39 35 / 9%));
+  bottom: 10%;
+  width: 54%;
+  right: 17%;
+  color: #a76c56;
+  z-index: -2;
 }
-
-.contact-whatsapp__bubble {
-  position: absolute;
-  z-index: 3;
-  display: grid;
-  min-block-size: 2.75rem;
-  place-items: center;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-xl) var(--radius-xl) var(--radius-sm)
-    var(--radius-xl);
-  background: color-mix(in srgb, var(--color-surface) 91%, transparent);
-  box-shadow: 0 0.75rem 2rem rgb(57 39 35 / 10%);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  white-space: nowrap;
+.stationery .questions h2 {
+  margin-bottom: 20px;
 }
-
-.contact-whatsapp__bubble--one {
-  inset: 3% auto auto -3%;
+.stationery details {
+  border-bottom: 1px dashed #dfc5be;
 }
-
-.contact-whatsapp__bubble--two {
-  inset: auto -1% 8% auto;
-  border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl)
-    var(--radius-sm);
-  color: var(--color-action);
-}
-
-.contact-whatsapp__wash {
-  position: absolute;
-  z-index: 0;
-  inset: auto -5rem -5rem auto;
-  inline-size: 31rem;
-  opacity: 0.38;
-}
-
-.contact-whatsapp__hearts {
-  position: absolute;
-  z-index: 1;
-  inset: 8% 3% auto auto;
-  inline-size: 5rem;
-}
-
-/* Shared section headings */
-.contact-heading {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-2);
-  text-align: center;
-}
-
-.contact-heading h2 {
-  max-inline-size: 20ch;
-  font-size: clamp(2.25rem, 3.4vw, 3.5rem);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.contact-heading > p:last-child:not(.eyebrow) {
-  max-inline-size: var(--measure-copy);
-  color: var(--color-text-muted);
-  line-height: 1.65;
-  text-wrap: pretty;
-}
-
-/* Topics */
-.contact-topics {
-  padding-block: clamp(var(--space-12), 6vw, var(--space-20));
-  background:
-    radial-gradient(
-      circle at 3% 60%,
-      color-mix(in srgb, var(--color-decoration-blush) 27%, transparent),
-      transparent 17rem
-    ),
-    var(--color-canvas);
-}
-
-.contact-topics__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--card-gap);
-  margin-block: clamp(var(--space-8), 4vw, var(--space-12)) 0;
-  padding: 0;
-  list-style: none;
-}
-
-.contact-topics__grid li {
-  min-inline-size: 0;
-  margin: 0;
-}
-
-.contact-topic {
-  display: grid;
-  min-block-size: 18rem;
-  block-size: 100%;
-  grid-template-rows: auto 1fr auto;
-  justify-items: start;
-  gap: var(--space-5);
-  padding: clamp(var(--space-5), 2.2vw, var(--space-8));
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
-  box-shadow: 0 0.7rem 2.2rem rgb(57 39 35 / 5%);
-  color: var(--color-text);
-  text-decoration: none;
-  transition:
-    border-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard),
-    transform var(--duration-normal) var(--ease-standard);
-}
-
-.contact-topic--1,
-.contact-topic--4 {
-  background: linear-gradient(
-    150deg,
-    var(--color-surface),
-    var(--color-surface-warm)
-  );
-}
-
-.contact-topic--2,
-.contact-topic--3 {
-  background: linear-gradient(
-    150deg,
-    var(--color-surface),
-    var(--color-surface-calm)
-  );
-}
-
-.contact-topic__icon {
-  display: grid;
-  inline-size: 4.25rem;
-  block-size: 4.25rem;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--color-action) 12%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
-  color: var(--color-action);
-  box-shadow: var(--shadow-soft);
-}
-
-.contact-topic__icon .contact-icon {
-  inline-size: 1.9rem;
-  block-size: 1.9rem;
-}
-
-.contact-topic--2 .contact-topic__icon,
-.contact-topic--3 .contact-topic__icon {
-  color: var(--color-focus);
-}
-
-.contact-topic__body h3 {
-  font-size: clamp(1.3rem, 1.7vw, 1.65rem);
-  line-height: 1.08;
-}
-
-.contact-topic__body p {
-  margin-block-start: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.contact-topic__arrow {
-  display: grid;
-  inline-size: 2.4rem;
-  block-size: 2.4rem;
-  place-items: center;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-surface) 65%, transparent);
-  color: var(--color-action);
-  transition: transform var(--duration-normal) var(--ease-standard);
-}
-
-/* Secondary channels */
-.contact-channels {
-  padding-block: clamp(var(--space-12), 5.5vw, var(--space-20));
-  background: var(--color-surface);
-}
-
-.contact-channels__inner {
-  display: grid;
-  gap: clamp(var(--space-8), 4vw, var(--space-12));
-}
-
-.contact-channels__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(var(--space-5), 3vw, var(--space-8));
-}
-
-.contact-channel {
-  display: grid;
-  min-inline-size: 0;
-  min-block-size: 18rem;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  gap: var(--space-5) var(--space-6);
-  padding: clamp(var(--space-6), 3vw, var(--space-10));
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-xl);
-  box-shadow: 0 0.75rem 2.5rem rgb(57 39 35 / 5%);
-}
-
-.contact-channel--instagram {
-  background: linear-gradient(
-    132deg,
-    var(--color-surface-warm),
-    var(--color-surface)
-  );
-}
-
-.contact-channel--email {
-  background: linear-gradient(
-    132deg,
-    var(--color-surface-calm),
-    var(--color-surface)
-  );
-}
-
-.contact-channel__icon {
-  display: grid;
-  inline-size: 4.25rem;
-  block-size: 4.25rem;
-  place-items: center;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-surface) 84%, transparent);
-  color: var(--color-action);
-  box-shadow: var(--shadow-soft);
-}
-
-.contact-channel--email .contact-channel__icon {
-  color: var(--color-focus);
-}
-
-.contact-channel__icon .contact-icon {
-  inline-size: 2rem;
-  block-size: 2rem;
-}
-
-.contact-channel__copy {
-  min-inline-size: 0;
-}
-
-.contact-channel__name {
-  color: var(--color-action);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.contact-channel__copy h3 {
-  overflow-wrap: anywhere;
-  margin-block-start: var(--space-1);
-  font-size: clamp(1.45rem, 2vw, 2rem);
-}
-
-.contact-channel__copy > p:last-child {
-  max-inline-size: 38ch;
-  margin-block-start: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  line-height: 1.6;
-}
-
-.contact-channel > .action-link {
-  grid-column: 2;
-  inline-size: fit-content;
-  border-radius: var(--radius-pill);
-}
-
-/* Location */
-.contact-location {
-  padding-block: clamp(var(--space-10), 5vw, var(--space-16));
-  background: var(--color-canvas);
-}
-
-.contact-location__panel {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(var(--space-5), 3vw, var(--space-10));
-  overflow: hidden;
-  padding: clamp(var(--space-6), 3.5vw, var(--space-12));
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-xl);
-  background: linear-gradient(
-    110deg,
-    var(--color-surface-soft),
-    var(--color-surface-calm)
-  );
-  box-shadow: var(--shadow-soft);
-}
-
-.contact-location__icon {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  inline-size: clamp(4.5rem, 7vw, 6rem);
-  block-size: clamp(4.5rem, 7vw, 6rem);
-  place-items: center;
-  border-radius: 50%;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-soft);
-  color: var(--color-action);
-}
-
-.contact-location__icon .contact-icon {
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
-}
-
-.contact-location__copy {
-  position: relative;
-  z-index: 2;
-  min-inline-size: 0;
-}
-
-.contact-location__copy h2 {
-  margin-block-start: var(--space-1);
-  font-size: clamp(1.75rem, 2.7vw, 2.6rem);
-}
-
-.contact-location__place {
-  margin-block-start: var(--space-2);
-  color: var(--color-action);
-  font-weight: var(--font-weight-semibold);
-}
-
-.contact-location__copy > p:last-child {
-  max-inline-size: 54ch;
-  margin-block-start: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.contact-location__panel > .action-link {
-  position: relative;
-  z-index: 2;
-  border-radius: var(--radius-pill);
-  white-space: nowrap;
-}
-
-.contact-location__route {
-  position: absolute;
-  z-index: 0;
-  inset: auto 10% -1.1rem auto;
-  inline-size: 16rem;
-  opacity: 0.5;
-}
-
-/* FAQ */
-.contact-faq {
-  padding-block: clamp(var(--space-12), 5.5vw, var(--space-20));
-  background: var(--color-surface);
-}
-
-.contact-faq__inner {
-  display: grid;
-  grid-template-columns: minmax(15rem, 0.75fr) minmax(0, 1.25fr);
-  gap: clamp(var(--space-8), 7vw, var(--space-24));
-  align-items: start;
-}
-
-.contact-faq .contact-heading {
-  justify-items: start;
-  text-align: start;
-}
-
-.contact-faq__list {
-  border-block-start: 1px solid var(--color-border-subtle);
-}
-
-.contact-faq__item {
-  border-block-end: 1px solid var(--color-border-subtle);
-}
-
-.contact-faq__item summary {
-  display: flex;
-  min-block-size: 4.75rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding-block: var(--space-4);
-  color: var(--color-text);
+.stationery summary {
   cursor: pointer;
-  list-style: none;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 0;
+  font: 650 18px/1.3 var(--font-body);
 }
-
-.contact-faq__item summary::-webkit-details-marker {
-  display: none;
-}
-
-.contact-faq__item summary > span:first-child {
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
-  line-height: 1.25;
-}
-
-.contact-faq__toggle {
+.stationery summary:after {
+  content: '+' / '';
   display: grid;
-  flex: 0 0 auto;
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
   place-items: center;
+  flex: none;
   border-radius: 50%;
-  background: var(--color-surface-warm);
-  color: var(--color-action);
-  font-size: 1.45rem;
-  line-height: 1;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    transform var(--duration-normal) var(--ease-standard);
+  width: 32px;
+  height: 32px;
+  background: #fae4e6;
+  color: var(--berry);
+  font-size: 21px;
+  font-weight: 500;
 }
-
-.contact-faq__item[open] .contact-faq__toggle {
-  background: var(--color-action);
-  color: var(--color-on-action);
-  transform: rotate(45deg);
+.stationery details[open] summary:after {
+  content: '−' / '';
+  background: var(--berry);
+  color: #fff;
 }
-
-.contact-faq__answer {
-  display: grid;
-  gap: var(--space-3);
-  padding: 0 var(--space-12) var(--space-5) 0;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  line-height: 1.65;
+.stationery details p {
+  font-size: 16px;
+  padding: 0 38px 20px 0;
+  color: #624f5b;
 }
-
-.contact-faq__answer a {
-  inline-size: fit-content;
-  font-weight: var(--font-weight-semibold);
-}
-
-/* Closing CTA */
-.contact-closing {
-  padding-block: clamp(var(--space-10), 5vw, var(--space-16))
-    clamp(var(--space-12), 6vw, var(--space-20));
-  background: var(--color-surface);
-}
-
-.contact-closing__panel {
+.stationery .postscript {
   position: relative;
   isolation: isolate;
-  display: grid;
-  min-block-size: clamp(24rem, 34vw, 29rem);
-  grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.92fr);
+  display: flex;
   align-items: center;
-  gap: clamp(var(--space-6), 4vw, var(--space-12));
-  overflow: hidden;
-  padding: clamp(var(--space-8), 4vw, var(--space-16));
-  border: 1px solid color-mix(in srgb, var(--color-action) 15%, transparent);
-  border-radius: clamp(1.5rem, 3vw, 2.5rem);
+  justify-content: center;
+  gap: 6%;
+  padding: 28px 5%;
+  border-radius: 26px;
+  background: linear-gradient(105deg, #ffdfdf, #fff2e9 55%, #e0ebfc);
+}
+.stationery .postscript h2 {
+  font-size: clamp(34px, 2.7vw, 46px);
+}
+.stationery .postscript-photo {
+  height: 185px;
+  width: 160px;
+  border-radius: 50% 50% 16px 16px / 43% 43% 16px 16px;
+  border: 5px solid white;
+  box-shadow: 0 4px 16px #62324830;
+  object-fit: cover;
+  transform: rotate(-5deg);
+}
+.stationery .postscript .paper-art {
+  right: 4%;
+  bottom: 19%;
+  width: 13%;
+  z-index: -1;
+}
+.stationery .postscript p {
+  margin: 8px 0 15px;
+}
+[data-sky='night'] .stationery .route {
+  color: #ffdc85;
+}
+[data-sky='night'] .stationery :is(.travel, .postscript):before {
+  border-color: #ffe8b896;
+}
+.stationery .postscript .paper-link {
+  margin: 0 0 0 22px;
+}
+
+.stationery .travel {
+  --town: url('../../assets/sky/village-day.webp');
+  --clouds: url('../../assets/sky/clouds-day-mobile.webp');
+}
+[data-sky='night'] .stationery .travel {
+  --town: url('../../assets/sky/village-night.webp');
+  --clouds: url('../../assets/sky/clouds-night-mobile.webp');
+}
+.travel .postcard-landscape {
+  mask-image: linear-gradient(transparent 46%, black 79%);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -3;
   background:
-    radial-gradient(
-      circle at 81% 21%,
-      color-mix(in srgb, var(--color-surface) 72%, transparent),
-      transparent 15rem
-    ),
-    linear-gradient(
-      118deg,
-      var(--color-surface-warm),
-      var(--color-surface-calm)
-    );
-  box-shadow: var(--shadow-editorial);
+    var(--clouds) center bottom -38px/104% auto no-repeat,
+    var(--town) left -12px bottom / 70% auto no-repeat;
 }
-
-.contact-closing__copy {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  justify-items: start;
-  min-inline-size: 0;
-  max-inline-size: 39rem;
+.stationery .questions details a {
+  text-decoration: underline;
 }
-
-.contact-closing__copy h2 {
-  max-inline-size: 12ch;
-  margin-block-start: var(--space-2);
-  font-size: clamp(2.4rem, 4vw, 4rem);
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+.stationery .questions summary::-webkit-details-marker {
+  display: none;
 }
-
-.contact-closing__copy > p:not(.eyebrow) {
-  max-inline-size: 43ch;
-  margin-block-start: var(--space-4);
-  color: var(--color-text-muted);
-  line-height: 1.65;
-  text-wrap: pretty;
+.contact-page:not(:has([data-letter]:not([hidden]))) .postscript .paper-button,
+.contact-page:has([data-letter]:not([hidden])) .postscript .action-link {
+  display: none;
 }
-
-.contact-closing__copy .action-link {
-  min-inline-size: 15rem;
-  margin-block-start: var(--space-6);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+.contact-page .postscript .action-link {
+  background: var(--luna-paper);
+  color: var(--luna-berry);
 }
-
-.contact-closing__art {
-  position: relative;
-  z-index: 2;
-  inline-size: min(100%, 25rem);
-  aspect-ratio: 1;
-  justify-self: center;
+#postal-message {
+  scroll-margin-block: 110px;
 }
-
-.contact-closing__halo {
-  position: absolute;
-  inset: 7%;
-  border: 1px solid color-mix(in srgb, var(--color-action) 13%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-surface-calm) 54%, transparent);
-  box-shadow: inset 0 0 0 1rem
-    color-mix(in srgb, var(--color-surface) 14%, transparent);
-}
-
-.contact-closing__moon {
-  position: absolute;
-  z-index: 2;
-  inset: -3% 2% auto auto;
-  inline-size: 96%;
-  filter: drop-shadow(0 1.25rem 1.5rem rgb(57 39 35 / 9%));
-}
-
-.contact-closing__sparkle {
-  position: absolute;
-  z-index: 3;
-  inset: 11% 0 auto auto;
-  inline-size: 2rem;
-}
-
-@media (hover: hover) {
-  .contact-topic:hover,
-  .contact-topic:focus-visible {
-    border-color: color-mix(in srgb, var(--color-action) 35%, transparent);
-    box-shadow: 0 1.25rem 3rem rgb(57 39 35 / 10%);
-    color: var(--color-text);
-    transform: translateY(-0.3rem);
-  }
-
-  .contact-topic:hover .contact-topic__arrow,
-  .contact-topic:focus-visible .contact-topic__arrow {
-    transform: translateX(0.2rem);
-  }
-}
-
 @media (max-width: 63.99rem) {
-  .contact-whatsapp__panel {
-    grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.8fr);
-    gap: var(--space-8);
+  .stationery .answers {
+    grid-template-columns: 47% 1fr;
+    gap: 5%;
   }
-
-  .contact-topics__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .stationery .travel {
+    padding: 32px 22px 110px;
   }
-
-  .contact-topic {
-    min-block-size: 13rem;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-rows: 1fr;
-    align-items: center;
+  .stationery .postscript .paper-art {
+    display: none;
   }
-
-  .contact-channel {
-    min-block-size: 0;
-    grid-template-columns: 1fr;
+  .stationery .travel .post {
+    width: 13%;
+    right: 5%;
   }
-
-  .contact-channel > .action-link {
-    grid-column: 1;
+  .stationery .postscript-photo {
+    flex-shrink: 0;
   }
-
-  .contact-location__panel {
-    grid-template-columns: auto minmax(0, 1fr);
+  .stationery .travel h2 {
+    font-size: 33px;
   }
-
-  .contact-location__panel > .action-link {
-    grid-column: 2;
-    justify-self: start;
-  }
-
-  .contact-closing__panel {
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.75fr);
+  .stationery .postmarks a + a {
+    padding-left: 6%;
   }
 }
 
 @media (max-width: 47.99rem) {
-  .contact-hero {
-    clip-path: url('#mobile-hero-wave-clip');
+  .stationery .postmarks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 16px 0 23px;
+    gap: 8px;
   }
-
-  .contact-hero__breadcrumb {
-    padding-block-start: var(--space-2);
-  }
-
-  .contact-hero__inner {
-    gap: var(--space-2);
-    padding-block: var(--space-10) var(--space-12);
-  }
-
-  .contact-hero__inner h1 {
-    font-size: clamp(3.1rem, 15vw, 4.25rem);
-  }
-
-  .contact-hero__inner > p:last-of-type {
-    max-inline-size: 34ch;
-    font-size: var(--font-size-sm);
-    line-height: 1.6;
-  }
-
-  .contact-hero__sparkle {
-    inset-block-start: 30%;
-    inset-inline-start: 2%;
-    inline-size: 1.35rem;
-  }
-
-  .contact-hero__heart-trail {
-    display: none;
-  }
-
-  .contact-whatsapp {
-    padding-block: var(--space-6) var(--space-10);
-  }
-
-  .contact-whatsapp__panel {
-    min-block-size: 0;
-    grid-template-areas:
-      'copy'
-      'art';
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-8);
-    padding: var(--space-8) var(--space-5) var(--space-5);
-    border-radius: var(--radius-xl);
-  }
-
-  .contact-whatsapp__panel::before {
-    inset: var(--space-3);
-    border-radius: calc(var(--radius-xl) - 0.35rem);
-  }
-
-  .contact-whatsapp__copy {
-    justify-items: center;
-    max-inline-size: none;
+  .stationery .postmarks a {
+    flex-direction: column;
+    font-size: 20px;
+    gap: 9px;
     text-align: center;
   }
-
-  .contact-whatsapp__copy h2 {
-    max-inline-size: 11ch;
-    font-size: clamp(2.15rem, 10vw, 3rem);
+  .stationery .postmarks a + a {
+    padding: 0;
   }
-
-  .contact-whatsapp__copy > p:not(.eyebrow, .contact-whatsapp__note) {
-    margin-block-start: var(--space-4);
-    font-size: var(--font-size-sm);
-    line-height: 1.6;
+  .stationery .postage {
+    width: 47px;
+    height: 54px;
   }
-
-  .contact-whatsapp__benefits {
-    justify-content: center;
-    margin-block-start: var(--space-4);
+  .stationery .postage svg {
+    width: 23px;
+    height: 23px;
   }
-
-  .contact-whatsapp__benefits li {
-    min-block-size: 1.9rem;
-    padding-inline: var(--space-2);
-    font-size: 0.78rem;
+  .stationery .postmarks small {
+    font-size: clamp(11px, 3.22vw, 14px);
   }
-
-  .contact-whatsapp__copy .action-link {
-    inline-size: 100%;
-    min-inline-size: 0;
-    margin-block-start: var(--space-5);
+  .stationery .answers {
+    display: flex;
+    flex-direction: column;
+    gap: 33px;
+    padding: 31px 0 34px;
   }
-
-  .contact-whatsapp__note {
-    justify-content: center;
-    margin-block-start: var(--space-3);
-    font-size: 0.78rem;
+  .stationery .questions {
+    order: -1;
+    width: 100%;
   }
-
-  .contact-whatsapp__art {
-    inline-size: min(100%, 17rem);
+  .stationery .questions h2 {
+    margin-bottom: 12px;
   }
-
-  .contact-whatsapp__image {
-    inset: 5% 5% auto auto;
-    inline-size: 90%;
+  .stationery summary {
+    font-size: 16px;
+    padding: 13px 0;
   }
-
-  .contact-whatsapp__bubble {
-    min-block-size: 2.5rem;
-    padding: var(--space-1) var(--space-3);
-    font-size: 0.78rem;
+  .stationery details p {
+    font-size: 15px;
+    padding: 0 16px 16px 0;
   }
-
-  .contact-whatsapp__bubble--one {
-    inset: 2% auto auto -2%;
+  .stationery .travel {
+    width: 98%;
+    padding: 26px 23px 105px;
   }
-
-  .contact-whatsapp__bubble--two {
-    inset: auto -1% 6% auto;
+  .stationery .travel p:not(.paper-label) {
+    max-width: 80%;
+    margin-top: 13px;
   }
-
-  .contact-whatsapp__wash {
-    inline-size: 21rem;
+  .stationery .travel .ball {
+    width: 22%;
+    bottom: 11%;
+    right: 4%;
   }
-
-  .contact-whatsapp__hearts {
-    display: none;
-  }
-
-  .contact-heading {
-    gap: var(--space-1);
-  }
-
-  .contact-heading h2 {
-    font-size: clamp(2rem, 10vw, 2.75rem);
-  }
-
-  .contact-heading > p:last-child:not(.eyebrow) {
-    font-size: var(--font-size-sm);
-  }
-
-  .contact-topics {
-    padding-block: var(--space-10) var(--space-12);
-  }
-
-  .contact-topics__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
-    margin-block-start: var(--space-8);
-  }
-
-  .contact-topic {
-    min-block-size: 0;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-rows: 1fr;
-    gap: var(--space-4);
-    padding: var(--space-4);
-    border-radius: var(--radius-lg);
-  }
-
-  .contact-topic__icon {
-    inline-size: 3.6rem;
-    block-size: 3.6rem;
-  }
-
-  .contact-topic__icon .contact-icon {
-    inline-size: 1.6rem;
-    block-size: 1.6rem;
-  }
-
-  .contact-topic__body h3 {
-    font-size: 1.22rem;
-  }
-
-  .contact-topic__body p {
-    margin-block-start: var(--space-1);
-    font-size: 0.82rem;
-    line-height: 1.5;
-  }
-
-  .contact-topic__arrow {
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
-  }
-
-  .contact-channels {
-    padding-block: var(--space-10) var(--space-12);
-  }
-
-  .contact-channels__inner {
-    gap: var(--space-8);
-  }
-
-  .contact-channels__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-
-  .contact-channel {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    gap: var(--space-4);
-    padding: var(--space-5);
-    border-radius: var(--radius-lg);
-  }
-
-  .contact-channel__icon {
-    inline-size: 3.75rem;
-    block-size: 3.75rem;
-  }
-
-  .contact-channel__icon .contact-icon {
-    inline-size: 1.7rem;
-    block-size: 1.7rem;
-  }
-
-  .contact-channel__copy h3 {
-    font-size: 1.35rem;
-  }
-
-  .contact-channel__copy > p:last-child {
-    margin-block-start: var(--space-2);
-    font-size: 0.82rem;
-  }
-
-  .contact-channel > .action-link {
-    grid-column: 1 / -1;
-    inline-size: 100%;
-  }
-
-  .contact-location {
-    padding-block: var(--space-8);
-  }
-
-  .contact-location__panel {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--space-4);
-    padding: var(--space-5);
-    border-radius: var(--radius-lg);
-  }
-
-  .contact-location__icon {
-    inline-size: 3.75rem;
-    block-size: 3.75rem;
-  }
-
-  .contact-location__icon .contact-icon {
-    inline-size: 1.7rem;
-    block-size: 1.7rem;
-  }
-
-  .contact-location__copy h2 {
-    font-size: 1.65rem;
-  }
-
-  .contact-location__place,
-  .contact-location__copy > p:last-child {
-    font-size: 0.82rem;
-  }
-
-  .contact-location__panel > .action-link {
-    grid-column: 1 / -1;
-    inline-size: 100%;
-    justify-content: center;
-    white-space: normal;
-  }
-
-  .contact-location__route {
-    display: none;
-  }
-
-  .contact-faq {
-    padding-block: var(--space-10) var(--space-12);
-  }
-
-  .contact-faq__inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-8);
-  }
-
-  .contact-faq .contact-heading {
-    justify-items: center;
+  .stationery .postscript {
+    display: block;
+    padding: 28px 22px;
     text-align: center;
   }
-
-  .contact-faq__item summary {
-    min-block-size: 4.5rem;
-    padding-block: var(--space-3);
+  .stationery .postscript .paper-art {
+    display: block;
+    width: 24%;
+    right: 7%;
+    top: 5%;
   }
-
-  .contact-faq__item summary > span:first-child {
-    font-size: 1.1rem;
+  .stationery .postscript-photo {
+    height: 123px;
+    width: 110px;
+    margin: 0 auto 14px;
+    display: block;
   }
-
-  .contact-faq__answer {
-    padding: 0 var(--space-8) var(--space-5) 0;
-    font-size: 0.86rem;
+  .stationery .postscript .paper-link {
+    margin: 15px auto 0;
+    display: table;
   }
-
-  .contact-closing {
-    padding-block: var(--space-8) var(--space-12);
+  .stationery .postscript h2 em {
+    display: block;
   }
-
-  .contact-closing__panel {
-    min-block-size: 0;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
-    padding: var(--space-8) var(--space-5) var(--space-4);
-    border-radius: var(--radius-xl);
-  }
-
-  .contact-closing__copy {
-    justify-items: center;
-    max-inline-size: none;
-    text-align: center;
-  }
-
-  .contact-closing__copy h2 {
-    max-inline-size: 11ch;
-    font-size: clamp(2.15rem, 10vw, 3rem);
-  }
-
-  .contact-closing__copy > p:not(.eyebrow) {
-    max-inline-size: 36ch;
-    font-size: var(--font-size-sm);
-    line-height: 1.6;
-  }
-
-  .contact-closing__copy .action-link {
+  .stationery .travel {
     inline-size: 100%;
-    min-inline-size: 0;
-    margin-block-start: var(--space-5);
+    max-width: 460px;
   }
-
-  .contact-closing__art {
-    inline-size: min(100%, 16rem);
+  .stationery .travel .postcard-landscape {
+    background-position:
+      center bottom -28px,
+      left bottom;
   }
-
-  .contact-closing__moon {
-    inset: -2% 2% auto auto;
-    inline-size: 96%;
+  .stationery .postmarks a {
+    min-width: 0;
   }
-
-  .contact-closing__sparkle {
-    inset: 9% 0 auto auto;
-    inline-size: 1.5rem;
+  .stationery .postmarks small {
+    overflow-wrap: anywhere;
+  }
+  .stationery .postscript-photo {
+    margin-inline: auto;
   }
 }
-
 @media (max-width: 23.99rem) {
-  .contact-whatsapp__panel,
-  .contact-closing__panel {
-    padding-inline: var(--space-4);
+  .stationery .postmarks {
+    grid-template-columns: 1fr;
+    padding: 6px 0;
   }
-
-  .contact-whatsapp__benefits li:last-child {
-    inline-size: 100%;
-    justify-content: center;
+  .stationery .postmarks a {
+    flex-direction: row;
+    text-align: left;
+    gap: 15px;
+    padding: 8px 0;
+    width: 100%;
   }
-
-  .contact-topic {
-    gap: var(--space-3);
+  .stationery .postmarks a + a {
+    padding: 8px 0;
+    border: none;
   }
-
-  .contact-topic__icon,
-  .contact-channel__icon,
-  .contact-location__icon {
-    inline-size: 3.25rem;
-    block-size: 3.25rem;
+  .stationery .postmarks small {
+    font-size: 14px;
   }
-
-  .contact-topic__body p {
-    font-size: 0.78rem;
+  .stationery .travel h2 {
+    font-size: 29px;
   }
-
-  .contact-channel {
-    grid-template-columns: minmax(0, 1fr);
+  .stationery .travel .paper-label {
+    letter-spacing: 0.07em;
   }
-
-  .contact-location__panel {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .contact-location__icon {
-    justify-self: center;
-  }
-
-  .contact-location__copy {
-    text-align: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contact-topic,
-  .contact-topic__arrow,
-  .contact-faq__toggle {
-    transition: none;
-  }
-
-  .contact-topic:hover,
-  .contact-topic:focus-visible,
-  .contact-topic:hover .contact-topic__arrow,
-  .contact-topic:focus-visible .contact-topic__arrow,
-  .contact-faq__item[open] .contact-faq__toggle {
-    transform: none;
+  .stationery .travel .post {
+    top: 5%;
   }
 }

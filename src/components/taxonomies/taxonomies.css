@@ -3,20 +3,13 @@
   display: grid;
   gap: 0;
   overflow: clip;
-  padding-block: var(--space-2) 0;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.taxonomies-page
-  > :is(.breadcrumb, .catalog-hero, .content-section, .category-benefits),
-.taxonomy-landing
-  > :is(.breadcrumb, .catalog-hero, .content-section, .category-benefits) {
+.taxonomies-page > :is(.content-section, .category-benefits),
+.taxonomy-landing > :is(.content-section, .category-benefits) {
   inline-size: min(calc(100% - (2 * var(--gutter))), var(--container-visual));
   margin-inline: auto;
-}
-
-.taxonomies-page > .breadcrumb ol,
-.taxonomy-landing > .breadcrumb ol {
-  padding-block: 0 var(--space-3);
 }
 
 .taxonomies-page .content-section,
@@ -55,11 +48,4 @@
 .taxonomies-page > .custom-idea,
 .taxonomy-landing > .custom-idea {
   margin-block-start: var(--space-3);
-}
-
-@media (max-width: 47.99rem) {
-  :is(.taxonomies-page, .taxonomy-landing) > .catalog-hero {
-    inline-size: 100%;
-    margin-inline: 0;
-  }
 }
