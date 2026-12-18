@@ -335,13 +335,6 @@ body.product-reference .product-detail {
     scroll-margin-block: 90px;
   }
 }
-.product-detail__hero .luna-sky:after {
-  background-image: url('../../assets/sky/detail-day.webp');
-  height: clamp(90px, 8.6vw, 158px);
-}
-[data-sky='night'] .product-detail__hero .luna-sky:after {
-  background-image: url('../../assets/sky/detail-night.webp');
-}
 .product-detail__hero .product-detail__eyebrow {
   text-transform: uppercase;
 }
@@ -452,25 +445,64 @@ body.product-reference .product-detail {
   stroke-width: 1.65;
 }
 @media (min-width: 48rem) {
-  :root[data-sky='night'] .product-detail__hero {
-    --scene-surface: var(--luna-dusk);
+  .product-detail__article > .luna-scene {
+    --paper-edge: linear-gradient(0deg, var(--luna-paper) 4px, transparent 4px);
+    --scene-surface: var(--paper-edge), var(--luna-dusk);
+    background: var(--paper-edge), var(--luna-detail-day);
+    padding-block: 68px max(115px, 9.1vw);
   }
-  .product-detail__hero .product-gallery__stage:before {
+  /* Keep the full stitched base of the shared day/night clouds. Fade only the sky. */
+  .product-detail .luna-sky::after {
+    height: 16vw;
+    mask-image:
+      linear-gradient(transparent 47%, #0002 50%, #000d 59%, black 69%),
+      radial-gradient(ellipse 24% 72% at 0% 85%, black 8%, transparent 99%),
+      radial-gradient(ellipse 24% 72% at 100% 85%, black 8%, transparent 99%);
+  }
+  .product-detail .luna-sky__lights i {
+    max-width: 62px;
+  }
+  .product-detail .luna-sky__lights i:nth-child(3) {
+    max-width: 22px;
+  }
+  .product-detail__visual > .luna-seal::before {
+    height: 210px;
+  }
+  .product-detail__hero .product-gallery__stage {
+    border-width: 7px;
+    background-color: #fff9ee;
+    box-shadow: var(--luna-detail-shadow);
+  }
+  .product-detail .product-gallery__stage::after {
+    border-bottom-color: transparent;
+  }
+  /* The cake album clips the slides, leaving its navigation outside the frame. */
+  .cake-album .product-gallery__slides {
+    position: relative;
+  }
+  .product-detail__hero .product-gallery__stage::before,
+  .cake-album .product-gallery__slides::before {
     content: '';
     position: absolute;
-    inset: auto -1% -2px;
+    inset: auto -2px -3px;
     z-index: 1;
-    height: clamp(16px, 1.75vw, 28px);
+    aspect-ratio: 560 / 42;
     pointer-events: none;
-    background: url('../../assets/sky/trim-mobile.webp') center / 50% 100%
-      repeat-x;
-    transform: scaleY(-1);
+    background: url('../../assets/sky/gallery-trim.svg') center bottom / 100%
+      auto no-repeat;
+    filter: drop-shadow(0 -3px 4px #57344b17);
   }
   .product-detail__hero .product-detail__visual {
     padding-inline: 1.9%;
   }
-  .product-detail__hero .product-gallery__stage {
-    border-width: 7px;
+  .product-detail__hero .product-gallery__alternatives {
+    justify-content: safe center;
+  }
+  .product-detail .product-gallery__zoom-label {
+    bottom: 8%;
+  }
+  .cake-album .product-gallery__stage .photo-count {
+    bottom: 8%;
   }
   .product-detail__hero .product-detail__title .ornament {
     color: var(--pen);
@@ -643,7 +675,7 @@ body.product-reference .product-detail {
   }
   .photo-count {
     left: 7%;
-    bottom: 8%;
+    bottom: 10%;
     padding: 6px 16px;
   }
   .product-detail__hero .product-detail__header {

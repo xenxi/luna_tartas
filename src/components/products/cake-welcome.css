@@ -1,19 +1,10 @@
 /* La bienvenida de Luna */
 .cake-welcome.luna-scene {
-  --scene-surface: var(--sky) center/cover no-repeat;
-  padding: clamp(55px, 4.1vw, 64px) 5% 72px;
-  background-image: var(--sky);
-  background-size: cover;
-  background-position: center;
+  padding-inline: 5%;
   z-index: 6;
 }
 .cake-welcome .luna-sky:after {
-  background-image: url('../../assets/sky/detail-day.webp');
-  height: 14%;
   z-index: -1;
-}
-[data-sky='night'] .cake-welcome .luna-sky:after {
-  background-image: url('../../assets/sky/detail-night.webp');
 }
 .cake-welcome > .breadcrumb {
   position: absolute;
@@ -734,12 +725,15 @@ body:has(.cake-welcome #luna-review[open]) .mobile-navigation {
 }
 @media (max-width: 47.99rem) {
   .cake-welcome.luna-scene {
+    --scene-surface: var(--sky) center/cover no-repeat;
+    background: var(--scene-surface);
     padding: 26px 0 64px;
   }
   .cake-welcome > .breadcrumb {
     display: none;
   }
   .cake-welcome .luna-sky:after {
+    height: 14%;
     background-image: url('../../assets/sky/detail-day-mobile.webp');
   }
   [data-sky='night'] .cake-welcome .luna-sky:after {

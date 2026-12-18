@@ -258,6 +258,11 @@
   );
   --luna-label-shadow: 0 2px 6px #38203626;
   --luna-stitch: #ca9568;
+  --luna-detail-day:
+    radial-gradient(ellipse 52% 64% at 75% 45%, #fff7eac4, transparent),
+    radial-gradient(ellipse 63% 55% at 0% 50%, #dbecf2ba, transparent),
+    linear-gradient(165deg, #a1dbfa 2%, #c6e8f6 22%, #ffecdf 57%, #ffd1d6 89%);
+  --luna-detail-shadow: 0 10px 24px #7f485017;
   --luna-catalog-day:
     radial-gradient(ellipse at 34% 72%, #fff5eb 1%, transparent 58%),
     linear-gradient(165deg, #88dbf9 6%, #bbeaf1 29%, #fff0dc 61%, #ffcdbd 94%);

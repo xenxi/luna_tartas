@@ -55,8 +55,7 @@
 /* The daytime desktop sky has a glitter trail between the two columns.
    Fade it into the sky behind the cake and keep one small point of light. */
 @media (min-width: 48rem) {
-  :root:not([data-sky='night']) .moon-stage .luna-sky--home:before,
-  :root:not([data-sky='night']) .cake-welcome.luna-scene {
+  :root:not([data-sky='night']) .moon-stage .luna-sky--home:before {
     background-image:
       radial-gradient(
         ellipse 11% 27% at 46% 48%,

@@ -13,19 +13,16 @@
   display: none;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 48rem) {
   body.product-reference {
-    background:
-      radial-gradient(
-        ellipse at 90% 20%,
-        color-mix(in srgb, var(--color-surface-warm) 50%, transparent),
-        transparent 50%
-      ),
-      var(--color-canvas);
+    background: var(--luna-paper);
   }
   .product-reference .decorative-backdrop {
-    opacity: 0.3;
+    display: none;
   }
+}
+
+@media (min-width: 64rem) {
   .product-reference .site-header {
     background: transparent;
   }
