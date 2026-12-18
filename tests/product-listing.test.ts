@@ -1,3 +1,5 @@
+import { cakePhotos } from '../src/components/home/cake-photos';
+import { cakeSpotlight } from '../src/content/home/hero';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type {
@@ -52,6 +54,95 @@ const emptyCatalog: Catalog = {
 };
 
 describe('product index listing', () => {
+  it('prioritizes the welcome cake and companion gifts before seasonal products', () => {
+    const { items } = projectProductListing({
+      ...emptyCatalog,
+      products: [
+        product('season', 1, { occasions: ['navidad'] }),
+        product('other', 2),
+        product(cakeSpotlight.companions[0], 3),
+        product(cakeSpotlight.christmas, 5, { occasions: ['navidad'] }),
+        product(cakeSpotlight.slug, 4),
+      ],
+    });
+    expect(items.map((i) => i.id)).toEqual([
+      cakeSpotlight.slug,
+      cakeSpotlight.christmas,
+      cakeSpotlight.companions[0],
+      'other',
+      'season',
+    ]);
+    expect(
+      items.filter((item) => item.seasonal).map((item) => item.id),
+    ).toEqual(['season']);
+  });
+  it('keeps old photo numbers when merging duplicates and leading with Dumbo', () => {
+    const cake = product(cakeSpotlight.slug, 1);
+    const photo = (file: string) => ({
+      ...cake.media.cover,
+      src: 'cakes/' + file,
+    });
+    const photos = cakePhotos({
+      ...cake,
+      media: {
+        cover: photo('cover-343c74deb89a.jpg'),
+        gallery: [
+          photo('gallery-343c74deb89a.jpg'),
+          photo('gallery-d4bb7f374f0e.jpg'),
+          photo('new.jpg'),
+        ],
+      },
+    });
+    expect(photos.map((p) => p.numbers)).toEqual([[3], [1, 2], [4]]);
+    expect(photos[0]?.label).toBe('Dumbo');
+  });
+  it('only previews names on supported products that offer personalization', () => {
+    const customization = {
+      kind: 'available' as const,
+      options: ['Nombre'],
+      description: 'Nombre',
+    };
+    const { items } = projectProductListing({
+      ...emptyCatalog,
+      products: [
+        product('galleta-fina-con-nombre', 1, { customization }),
+        product('caja-regalo-articulada', 2, { customization }),
+        product('dinosaurio-articulado-3d', 3, { customization }),
+        product('libreta-personalizada-a5', 4),
+        product('otro-producto', 5, { customization }),
+      ],
+    });
+    expect(items.map((item) => item.preview?.kind)).toEqual([
+      'fine',
+      'box',
+      'paper',
+      undefined,
+      undefined,
+    ]);
+    expect(items[2]?.preview?.label).toBe('Nombre en la tarjeta');
+  });
+
+  it('marks printable downloads only when the listing explicitly offers them', () => {
+    const descriptions = [
+      'Para descarga digital en PDF lista para imprimir.',
+      'Se envía en formato PDF, descargable listo para imprimir.',
+      'Lámina impresa y enmarcada. Incluye una guía en PDF.',
+      'Se envía una prueba digital antes de imprimir.',
+    ];
+    const { items } = projectProductListing({
+      ...emptyCatalog,
+      products: descriptions.map((description, i) =>
+        product('card-' + i, i, { description }),
+      ),
+    });
+    expect(items.map((item) => item.formatLabel)).toEqual([
+      'PDF para imprimir',
+      'PDF para imprimir',
+      undefined,
+      undefined,
+    ]);
+  });
+
   it('only offers published occasions with published products and exposes sortable amounts', () => {
     const occasions = ['visible', 'empty', 'draft-only', 'hidden'].map(
       (id, order) => ({

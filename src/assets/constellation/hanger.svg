@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="hanger-photo" viewBox="0 0 1477 1065" aria-hidden="true">
+  <defs>
+    <linearGradient id="blush" x2="0" y2="1">
+      <stop stop-color="#ffacb4"/>
+      <stop offset=".46" stop-color="#ff909a"/>
+      <stop offset="1" stop-color="#ff8490"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(739 751)" class="hanger-relief">
+    <text data-print="" class="hanger-name" text-anchor="middle" font-size="160" fill="url(#blush)" stroke-linejoin="round">Nombre</text>
+  </g>
+</svg>

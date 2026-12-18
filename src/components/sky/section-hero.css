@@ -1,0 +1,234 @@
+/* One continuous sky from the navigation trim to the listing. */
+.section-hero {
+  --scene-surface: var(--luna-horizon);
+  --hero-edge: clamp(2.6rem, 3.75vw, 3.5rem);
+}
+.section-hero__inner {
+  width: min(87.5%, 1260px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  column-gap: 5%;
+  margin-inline: auto;
+  align-items: center;
+  padding-top: var(--hero-edge);
+}
+.section-hero .breadcrumb {
+  grid-column: 1;
+  font-size: 0.875rem;
+  z-index: 3;
+}
+.section-hero .breadcrumb ol {
+  padding: 0;
+}
+.section-hero .breadcrumb a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.section-hero__copy {
+  position: relative;
+  grid-column: 1;
+  z-index: 3;
+  padding-block: clamp(1.25rem, 2.1vw, 2rem) clamp(5rem, 7.8vw, 7.5rem);
+  font-family: var(--font-body);
+}
+.section-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  font-size: clamp(0.72rem, 0.93vw, 0.875rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.section-hero__eyebrow::before,
+.section-hero__eyebrow::after {
+  content: '✦';
+  color: var(--pen);
+}
+.section-hero .section-hero__copy h1 {
+  font: 400 clamp(2.45rem, 4.7vw, 4.5rem)/1.01 var(--font-display);
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+  margin: 0.28em 0 0;
+  overflow-wrap: anywhere;
+}
+.section-hero__claim {
+  color: var(--pen);
+  font: 630 clamp(1.9rem, 3.2vw, 3rem)/1.03 var(--font-script);
+  letter-spacing: -0.025em;
+  margin-top: 0.22em;
+  text-wrap: balance;
+}
+.section-hero__description {
+  font-size: clamp(0.95rem, 1.23vw, 1.125rem);
+  line-height: 1.5;
+  margin-top: 1em;
+  max-width: 42ch;
+  text-wrap: pretty;
+}
+.section-hero .luna-button {
+  text-decoration: none;
+  margin-top: 1.25rem;
+}
+.section-hero__frame {
+  grid-area: 1/2/3/3;
+  align-self: end;
+  position: relative;
+  width: 94%;
+  justify-self: center;
+  aspect-ratio: 1.31;
+  border: clamp(5px, 0.55vw, 8px) solid var(--luna-moonlight);
+  border-bottom: none;
+  border-radius: 50% 50% 0 0/61% 61% 0 0;
+  background: var(--luna-blush-soft);
+  box-shadow:
+    0 0 0 1px var(--luna-stitch),
+    var(--shadow-soft);
+}
+.section-hero__frame :is(figure, picture, img) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: var(--section-position);
+  aspect-ratio: auto;
+  margin: 0;
+}
+.section-hero__frame::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed var(--luna-moonlight);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+}
+.section-hero__star {
+  position: absolute;
+  right: 4%;
+  top: -5%;
+  width: 18%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 0.35rem #ffdf97aa);
+  transform: rotate(10deg);
+  z-index: 1;
+}
+.section-hero__star::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Suppress the rectangular glow baked into the image before casting the halo. */
+  --seal: url('../../assets/sky/seal.webp') center/contain no-repeat;
+  background: var(--seal);
+  mask: var(--seal);
+}
+.section-hero .luna-sky::after {
+  /* Crop the bottom of the full cloud bank without flattening the bubbles. */
+  height: clamp(104px, 14vw, 200px);
+  bottom: -2px;
+  background-position: center bottom -2.35vw;
+  mask-image: linear-gradient(transparent, black 45%);
+}
+.section-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 3.64vw;
+  z-index: 2;
+  background: url('../../assets/sky/trim.webp') center top/100% auto no-repeat;
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+.section-hero .luna-sky__lights i {
+  max-width: 5rem;
+}
+@media (min-width: 48rem) {
+  .category-index-page .section-hero__frame {
+    aspect-ratio: 1.16;
+  }
+}
+@media (min-width: 48rem) and (max-width: 64rem) {
+  .section-hero__frame {
+    aspect-ratio: 1.1;
+  }
+  .category-index-page .section-hero__frame {
+    aspect-ratio: 0.96;
+  }
+}
+@media (max-width: 47.99rem) {
+  .section-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(92%, 34rem);
+    padding-top: 1.9rem;
+  }
+  .section-hero .breadcrumb {
+    font-size: 0.77rem;
+    justify-self: center;
+  }
+  .section-hero .breadcrumb ol {
+    justify-content: center;
+    gap: 5px;
+  }
+  .section-hero__copy {
+    padding: 0.95rem 0 1.15rem;
+    text-align: center;
+  }
+  .section-hero__eyebrow {
+    font-size: clamp(0.62rem, 2.7vw, 0.74rem);
+    justify-content: center;
+    letter-spacing: 0.11em;
+  }
+  .section-hero .section-hero__copy h1 {
+    font-size: clamp(2.1rem, 9.3vw, 3rem);
+    line-height: 1.04;
+  }
+  .section-hero__claim {
+    font-size: clamp(1.65rem, 7.2vw, 2.35rem);
+  }
+  .section-hero__description {
+    margin: 0.75rem auto 0;
+    max-width: 35ch;
+    font-size: 0.94rem;
+    text-wrap: balance;
+  }
+  .section-hero .luna-button {
+    margin-top: 0.85rem;
+    padding: 0.7rem 1.15rem;
+    font-size: 0.9rem;
+  }
+  .section-hero__frame {
+    grid-area: auto;
+    width: min(81%, 21rem);
+    aspect-ratio: 1.32;
+  }
+  .section-hero__star {
+    right: -1%;
+  }
+  .section-hero .luna-sky::after {
+    height: clamp(78px, 21vw, 106px);
+    background-position: center bottom;
+    mask-image: linear-gradient(transparent 4%, black 73%);
+  }
+  .section-hero::after {
+    /* The mobile artwork already includes the scalloped edge. */
+    display: none;
+  }
+  .section-hero .luna-sky:not(.luna-sky--home) i:nth-child(1) {
+    top: 63%;
+    left: 6%;
+    width: 10%;
+  }
+  .section-hero .luna-sky:not(.luna-sky--home) i:nth-child(2) {
+    top: 77%;
+    left: 95%;
+    width: 9%;
+  }
+  .section-hero .luna-sky:not(.luna-sky--home) i:nth-child(3) {
+    top: 13%;
+    left: 95%;
+    width: 4%;
+  }
+}
+body.bounded-content > main:has(.section-hero) {
+  max-inline-size: none;
+}

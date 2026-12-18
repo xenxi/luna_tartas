@@ -1,0 +1,17 @@
+<svg viewBox="0 0 300 300" role="img" aria-label="Estrella personalizada">
+<defs>
+<linearGradient id="sun" x2=".28" y2="1"><stop stop-color="#fff5c3"/><stop offset=".47" stop-color="#ffdf83"/><stop offset="1" stop-color="#f8b25c"/></linearGradient>
+<linearGradient id="rib" x2=".24" y2="1"><stop stop-color="#ffced5"/><stop offset=".5" stop-color="#ff90ab"/><stop offset="1" stop-color="#d9436b"/></linearGradient>
+<filter id="sh"><feDropShadow dx=".8" dy="2" stdDeviation="1.5" flood-opacity=".35" flood-color="#6b3314"/></filter>
+<path id="st" d="M133 36Q149 2 167 36L201 97L268 106Q306 111 279 142L231 191L244 258Q249 289 216 275L150 242L84 275Q49 289 56 258L69 191L21 142Q-5 110 32 106L99 97Z"/>
+</defs>
+<g stroke="#b16746" stroke-linejoin="round" stroke-width="7" filter="url(#sh)"><circle cx="150" cy="21" r="13" fill="none"/><use href="#st" y="4" fill="#b16746"/><use href="#st" fill="url(#sun)"/></g>
+<g filter="url(#sh)" fill="url(#rib)" stroke="#d86779" stroke-width="2">
+<path d="M150 59L122 103L108 92L91 95L136 52L165 52L209 95L191 92L179 103Z"/>
+<path d="M150 52Q76-7 78 46Q77 90 150 56Q226 91 222 42Q220-7 150 52" stroke="#ad604b" stroke-width="5"/>
+<path d="M140 53Q86 18 93 47Q95 66 140 53M160 53Q217 19 207 48Q200 67 160 53" fill="#c85963"/>
+<rect x="139" y="42" width="22" height="22" rx="8" fill="#ffb5bb"/>
+</g>
+<g filter="url(#sh)"><path d="M96 143q11-20 23 0m62 0q11-20 23 0m-64 8q10 16 20 0" fill="none" stroke="#714231" stroke-width="6" stroke-linecap="round"/>
+<g fill="#f69787"><circle cx="90" cy="159" r="12"/><circle cx="210" cy="159" r="12"/></g>
+<text x="150" y="221" font-family="Caveat" font-size="63" text-anchor="middle" fill="#fffdf3" font-weight="700" data-print="">Luna</text></g></svg>

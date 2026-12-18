@@ -3,6 +3,8 @@ import type { Catalog } from '../../lib/catalog/domain/model';
 import CardList from '../patterns/CardList.astro';
 import ContentSection from '../patterns/ContentSection.astro';
 import ProductCard from '../catalog/ProductCard.astro';
+import CakeFeature from './CakeFeature.astro';
+import { cakeSelection } from '../home/cake-selection';
 import {
   indexPublishedProductsByListingHref,
   projectProductListing,
@@ -10,9 +12,12 @@ import {
 } from './product-listing';
 import { catalogImageMap } from '../catalog/catalog-images';
 import { buildMediaProjection } from '../catalog/media-projection';
-import { getPublishedProducts } from '../../lib/catalog/domain/queries';
+import {
+  getPublishedProducts,
+  getPublishedTaxonomies,
+} from '../../lib/catalog/domain/queries';
 import './product-listing.css';
-import CatalogClouds from '../catalog/CatalogClouds.astro';
+import Discover from '../constellation/Discover.astro';
 import ProductsIdeaCta from './ProductsIdeaCta.astro';
 import { productsIndexContent } from '../../content/products-index';
 import { routes } from '../../lib/catalog/domain/routes';
@@ -24,6 +29,7 @@ interface Props {
 
 const { catalog } = Astro.props;
 const listing = projectProductListing(catalog);
+const cakes = cakeSelection(catalog);
 const domainProducts = getPublishedProducts(catalog);
 const productsByListingHref =
   indexPublishedProductsByListingHref(domainProducts);
@@ -48,41 +54,15 @@ const itemsWithMedia: ProductListingItemProjection[] = await Promise.all(
 {
   itemsWithMedia.length > 0 && (
     <div class="product-listing" data-product-listing>
-      <CatalogClouds />
       <ContentSection
         id="product-list"
         title={listing.title}
         intro={listing.intro}
       >
         <div class="product-listing__tools">
-          <form
-            class="product-listing__search"
-            role="search"
-            action={withBasePath(routes.search(), import.meta.env.BASE_URL)}
-            data-listing-search
-          >
-            <label class="visually-hidden" for="listing-search">
-              {productsIndexContent.searchLabel}
-            </label>
-            <button type="submit" aria-label={productsIndexContent.searchLabel}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <>
-                  <circle cx="10" cy="10" r="6.5" />
-                  <path d="m15 15 5 5" />
-                </>
-              </svg>
-            </button>
-            <input
-              id="listing-search"
-              name="q"
-              type="search"
-              placeholder={productsIndexContent.searchPlaceholder}
-              maxlength="120"
-            />
-          </form>
           <nav
             class="product-listing__filters"
-            aria-label="Filtrar productos por ocasión"
+            aria-label="Filtrar por ocasión o personalización"
           >
             <a
               href={withBasePath(routes.products(), import.meta.env.BASE_URL)}
@@ -91,57 +71,220 @@ const itemsWithMedia: ProductListingItemProjection[] = await Promise.all(
             >
               {productsIndexContent.allLabel}
             </a>
-            {listing.filters.map((filter) => (
+
+            {listing.filters.slice(0, 2).map((filter) => (
               <a
                 href={withBasePath(filter.href, import.meta.env.BASE_URL)}
+                data-snow={filter.id === 'navidad' ? '' : undefined}
                 data-listing-filter={filter.id}
               >
+                {filter.id === 'navidad' ? '✦ ' : ''}
                 {filter.label}
               </a>
             ))}
           </nav>
-          <div class="product-listing__sort" data-listing-sort-control hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <button
+            type="button"
+            class="shop-filters"
+            hidden
+            aria-controls="listing-options"
+            aria-expanded="false"
+            aria-label="Filtros, búsqueda y orden"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6" />
             </svg>
-            <label class="visually-hidden" for="listing-sort">
-              {productsIndexContent.sortLabel}
-            </label>
-            <select id="listing-sort" data-listing-sort>
-              {productsIndexContent.sortOptions.map((option) => (
-                <option value={option.value}>{option.label}</option>
+            Filtros
+          </button>
+          <button
+            type="button"
+            class="shop-search"
+            hidden
+            aria-controls="listing-options"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <>
+                <circle cx="10" cy="10" r="6.5" />
+                <path d="m15 15 5 5" />
+              </>
+            </svg>
+            Buscar
+          </button>
+          <div class="listing-row">
+            <p role="status" aria-live="polite" data-listing-status>
+              {itemsWithMedia.length} productos
+            </p>
+            <a
+              data-choose
+              href={withBasePath(
+                routes.taxonomyIndex('category'),
+                import.meta.env.BASE_URL,
+              )}
+            >
+              ✧ Ayúdame a elegir
+            </a>
+          </div>
+          <div id="listing-options">
+            <form
+              class="product-listing__search"
+              role="search"
+              action={withBasePath(routes.search(), import.meta.env.BASE_URL)}
+              data-listing-search
+            >
+              <label class="visually-hidden" for="listing-search">
+                {productsIndexContent.searchLabel}
+              </label>
+              <button
+                type="submit"
+                aria-label={productsIndexContent.searchLabel}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <>
+                    <circle cx="10" cy="10" r="6.5" />
+                    <path d="m15 15 5 5" />
+                  </>
+                </svg>
+              </button>
+              <input
+                id="listing-search"
+                name="q"
+                type="search"
+                placeholder={productsIndexContent.searchPlaceholder}
+                maxlength="120"
+              />
+            </form>
+
+            <div class="product-listing__sort" data-listing-sort-control hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6" />
+              </svg>
+              <label class="visually-hidden" for="listing-sort">
+                {productsIndexContent.sortLabel}
+              </label>
+              <select id="listing-sort" data-listing-sort>
+                {productsIndexContent.sortOptions.map((option) => (
+                  <option value={option.value}>{option.label}</option>
+                ))}
+              </select>
+            </div>
+            <div class="listing-refine" hidden>
+              <select data-budget aria-label="Precio máximo">
+                <option value="">Precio</option>
+                {productsIndexContent.budgets.map((value) => (
+                  <option value={value}>Hasta {value} €</option>
+                ))}
+              </select>
+              <select data-category aria-label="Categoría">
+                <option value="">Categoría</option>
+                {getPublishedTaxonomies(catalog, 'category').map((item) => (
+                  <option value={item.id}>{item.name}</option>
+                ))}
+              </select>
+            </div>
+
+            <nav
+              class="product-listing__filters"
+              aria-label="Otras ocasiones y personalización"
+            >
+              <a
+                data-named-filter
+                hidden
+                href={
+                  withBasePath(routes.products(), import.meta.env.BASE_URL) +
+                  '?ocasion=con-nombre'
+                }
+                data-listing-filter="con-nombre"
+              >
+                Con nombre
+              </a>
+
+              {listing.filters.slice(2).map((filter) => (
+                <a
+                  href={withBasePath(filter.href, import.meta.env.BASE_URL)}
+                  data-snow={filter.id === 'navidad' ? '' : undefined}
+                  data-listing-filter={filter.id}
+                >
+                  {filter.id === 'navidad' ? '✦ ' : ''}
+                  {filter.label}
+                </a>
               ))}
-            </select>
+            </nav>
+          </div>
+          <div class="listing-active" role="group" aria-label="Filtros activos">
+            <button
+              type="button"
+              data-clear-occasion
+              aria-label="Quitar ocasión"
+              hidden
+            />
+            <button
+              type="button"
+              data-clear-search
+              aria-label="Borrar búsqueda"
+              hidden
+            />
+            <button
+              type="button"
+              data-clear-sort
+              aria-label="Restablecer orden"
+              hidden
+            />
+            <button
+              type="button"
+              data-remove="hasta"
+              aria-label="Quitar filtro de precio"
+              hidden
+            />
+            <button
+              type="button"
+              data-remove="categoria"
+              aria-label="Quitar filtro de categoría"
+              hidden
+            />
           </div>
         </div>
-        <p
-          class="visually-hidden"
-          role="status"
-          aria-live="polite"
-          data-listing-status
-        />
         <p class="product-listing__empty" data-listing-empty hidden>
           {productsIndexContent.empty}
         </p>
-        <CardList count={itemsWithMedia.length + 1} columns={4}>
-          {itemsWithMedia.map((product) => (
-            <li
-              data-listing-item
-              data-name={product.name}
-              data-search={`${product.name} ${product.summary}`}
-              data-occasions={product.occasionIds.join(' ')}
-              data-price={product.priceAmountMinor ?? ''}
-            >
-              <ProductCard product={product} />
-            </li>
+        <CardList count={itemsWithMedia.length} columns={4}>
+          {itemsWithMedia.map((product, index) => (
+            <>
+              {product.seasonal && !itemsWithMedia[index - 1]?.seasonal && (
+                <li class="season-title" data-season-title>
+                  <h2>
+                    Navidad <em>con nombre</em>
+                  </h2>
+                </li>
+              )}
+              <li
+                data-listing-item
+                data-seasonal={product.seasonal || undefined}
+                class:list={{
+                  'cake-listing':
+                    cakes?.slug === product.id && cakes.photos.length > 0,
+                }}
+                data-customizable={product.preview ? '' : undefined}
+                data-name={product.name}
+                data-search={`${product.name} ${product.summary} ${product.formatLabel ?? ''}`}
+                data-occasions={product.occasionIds.join(' ')}
+                data-categories={product.categoryIds.join(' ')}
+                data-price={product.priceAmountMinor ?? ''}
+              >
+                {cakes &&
+                cakes.slug === product.id &&
+                cakes.photos.length > 0 ? (
+                  <CakeFeature cakes={cakes} product={product} />
+                ) : (
+                  <ProductCard product={product} />
+                )}
+              </li>
+            </>
           ))}
-          <li
-            class="product-listing__idea"
-            style={`--idea-columns: ${4 - (itemsWithMedia.length % 4)}`}
-          >
-            <ProductsIdeaCta />
-          </li>
         </CardList>
+        <>
+          <Discover />
+          <ProductsIdeaCta />
+        </>
       </ContentSection>
     </div>
   )

@@ -1,11 +1,21 @@
 id: galleta-de-jengibre-personalizada
 slug: galleta-de-jengibre-personalizada
 status: published
-name: Adorno galleta de jengibre personalizada
-summary: "Adorno para colgar personalizado con firma de galleta de jengibre, incluye presentación en papel celofán, tarjeta y cuerda. \nDescuento por cantidad a partir de 2 unidades.\n1 unidad 4,90€\n2 unid. 7€\n3 unid. 12€\n4 unid. 15€\n5 unid. 20€"
-description: Galleta de jengibre Personalizada con el nombre
+name: Galleta de jengibre personalizada
+summary: Adorno con nombre en el gorro. Incluye tarjeta, cuerda y envoltorio de celofán.
+description: |-
+  Una galleta de jengibre para colgar en el árbol, con gorro rojo, flor de Pascua y lazo blanco. Es un adorno decorativo, no comestible.
+
+  Puedes elegir un nombre para cada galleta y añadir una fecha. Cada una viene presentada en celofán con una tarjeta de Navidad y cuerda para colgarla.
+
+  Mide aproximadamente 8,47 × 10,85 cm, con un grosor máximo de 6 mm incluido el relieve.
+
+  Precios por cantidad (importe total) · 1 unidad 4,90 € · 2 unidades 7 € · 3 unidades 12 € · 4 unidades 15 € · 5 unidades 20 €.
 categories:
+  - adornos-y-cajas
   - packs-personalizados
+occasions:
+  - navidad
 recipients:
   - ninos
   - alguien-especial
@@ -15,33 +25,27 @@ price:
   currency: EUR
 media:
   cover:
-    src: galleta-de-jengibre-personalizada/cover-ab45864c755a.jpg
-    alt: "Colgante con forma de galleta de jengibre, se personaliza con el nombre que quieras en cada galleta. Incluye presentación con envoltorio en papel celofán, tarjeta y cuerda."
+    src: galleta-de-jengibre-personalizada/cover-5ba36a4b3c27.jpg
+    alt: 'Colgante con forma de galleta de jengibre, se personaliza con el nombre que quieras en cada galleta. Incluye presentación con envoltorio en papel celofán, tarjeta y cuerda.'
     rights:
       owner: Luna
       licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
-      evidence: Catálogo propio de Luna; autorización de la titular.
+      evidence: Catálogo propio de Luna; autorización de la titular. Retoque localizado de la pata del adorno de fondo.
   gallery:
     - src: galleta-de-jengibre-personalizada/gallery-3ce373d762f1.jpg
-      alt: Adorno galleta de jengibre personalizada
+      alt: Galleta de Emma con su tarjeta de Navidad y cordón
       rights:
         owner: Luna
         licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
         evidence: Catálogo propio de Luna; autorización de la titular.
     - src: galleta-de-jengibre-personalizada/gallery-5f9680f22892.jpg
-      alt: Adorno galleta de jengibre personalizada
+      alt: Detalle del gorro con el nombre de Raúl y la flor roja
       rights:
         owner: Luna
         licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
         evidence: Catálogo propio de Luna; autorización de la titular.
     - src: galleta-de-jengibre-personalizada/gallery-c1147c8aaa23.jpg
-      alt: Adorno galleta de jengibre personalizada
-      rights:
-        owner: Luna
-        licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
-        evidence: Catálogo propio de Luna; autorización de la titular.
-    - src: galleta-de-jengibre-personalizada/gallery-ab45864c755a.jpg
-      alt: Adorno galleta de jengibre personalizada
+      alt: Galleta de Carlos con el año bajo el lazo blanco
       rights:
         owner: Luna
         licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
@@ -50,7 +54,8 @@ customization:
   kind: available
   options:
     - Indica el nombre que quieres en cada galleta
-  description: opcional fecha
+  description: Indica el nombre de cada persona. Si quieres incluir una fecha, escríbela en el mensaje al hacer la consulta.
+order: 3
 featured: false
 approval:
   source: Revisión del producto en Luna Studio

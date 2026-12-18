@@ -65,7 +65,11 @@ describe('contact page', () => {
     expect(styles).toContain('@media (max-width: 47.99rem)');
     expect(styles).toContain('@media (max-width: 23.99rem)');
     expect(styles).toContain('@media (max-width: 63.99rem)');
-    expect(styles).toContain("grid-template-areas:\n      'copy'\n      'art'");
+    const postal = readFileSync('src/components/contact/postal.css', 'utf8');
+    expect(postal).toContain('grid-area: 2/2/4/3');
+    expect(postal).toContain('grid-area: auto');
+    expect(component).toContain('data-postal');
+    expect(component).toContain('<Review />');
     expect(styles).toContain('inline-size: 100%');
   });
 });

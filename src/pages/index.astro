@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import logo from '../assets/brand/logo-luna-tartas.png';
+import Occasions from '../components/home/Occasions.astro';
+import Collection from '../components/constellation/Collection.astro';
 import Hero from '../components/home/Hero.astro';
+import CakeGifts from '../components/home/CakeGifts.astro';
+import CakeSelection from '../components/home/CakeSelection.astro';
 import TaxonomyDiscovery from '../components/home/TaxonomyDiscovery.astro';
 import FeaturedProducts from '../components/home/FeaturedProducts.astro';
 import TrustAndWork from '../components/home/TrustAndWork.astro';
@@ -30,6 +34,10 @@ const siteIdentity = createApprovedSiteIdentityJsonLd(
   <JsonLd data={siteIdentity.website} />
   <div class="home-composition">
     <Hero />
+    <CakeSelection catalog={catalog} />
+    <CakeGifts catalog={catalog} />
+    <Collection catalog={catalog} />
+    <Occasions catalog={catalog} />
     <TaxonomyDiscovery catalog={catalog} />
     <TrustAndWork />
     <FeaturedProducts catalog={catalog} />

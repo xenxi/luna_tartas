@@ -8,6 +8,8 @@ import {
   type MetadataRobots,
   type SocialImage,
 } from '../lib/seo/metadata';
+import Chooser from '../components/sky/Chooser.astro';
+import NameDialog from '../components/sky/NameDialog.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import MobileNavigation from '../components/site/MobileNavigation.astro';
@@ -20,6 +22,7 @@ import '../components/site/site.css';
 import '../styles/global.css';
 import '../styles/editorial.css';
 import '../components/site/home-shell.css';
+import '../components/sky/shell.css';
 
 interface Props {
   title: string;
@@ -68,6 +71,12 @@ const metadata = createPageMetadata({
 <html lang={siteConfig.language}>
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('luna.sky') === 'night')
+          document.documentElement.dataset.sky = 'night';
+      } catch {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/png" href={brandLogo.src} />
@@ -99,6 +108,8 @@ const metadata = createPageMetadata({
     <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
     <SiteHeader currentPath={Astro.url.pathname} />
     <SearchOverlay />
+    <NameDialog />
+    <Chooser />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>

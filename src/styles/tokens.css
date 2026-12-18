@@ -235,3 +235,39 @@
   --ornament-opacity: 0.78;
   --backdrop-opacity: 0.72;
 }
+:root {
+  --luna-paper: #fffcf8;
+  --luna-moonlight: #fff9ed;
+  --luna-berry: #9e1d4b;
+  --luna-wine: #93204d;
+  --luna-plum: #36253a;
+  --luna-pink: #ffc6da;
+  --luna-horizon: linear-gradient(
+    175deg,
+    #121935 10%,
+    #303665 48%,
+    #805687 83%,
+    #e694ac
+  );
+  --luna-dusk: linear-gradient(
+    164deg,
+    #121a3d 15%,
+    #333868 52%,
+    #624581 83%,
+    #a26793
+  );
+  --luna-label-shadow: 0 2px 6px #38203626;
+  --luna-stitch: #ca9568;
+  --luna-catalog-day:
+    radial-gradient(ellipse at 34% 72%, #fff5eb 1%, transparent 58%),
+    linear-gradient(165deg, #88dbf9 6%, #bbeaf1 29%, #fff0dc 61%, #ffcdbd 94%);
+  --luna-catalog-night:
+    radial-gradient(ellipse at 72% 112%, #da889f88, transparent 62%),
+    linear-gradient(168deg, #151b40, #303863 56%, #714f7c);
+  --luna-starlight: #fff9ce;
+  --luna-star-ink: #97570d;
+  --luna-star-border: #b87224;
+  --luna-star-wash: #fff5d9;
+  --luna-review-day: rgb(26 15 45 / 57%);
+  --luna-review-night: rgb(26 15 45 / 72%);
+}

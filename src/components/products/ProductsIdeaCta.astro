@@ -12,7 +12,10 @@ import { routes } from '../../lib/catalog/domain/routes';
 const content = productsIndexContent.customIdea;
 ---
 
-<section class="products-idea" aria-labelledby="products-idea-title">
+<section
+  class="products-idea gift-banner"
+  aria-labelledby="products-idea-title"
+>
   <Picture
     src={background}
     alt="Fondo de acuarela rosa."
@@ -57,13 +60,10 @@ const content = productsIndexContent.customIdea;
     formats={['avif', 'webp']}
     fallbackFormat="jpg"
     widths={[480, 768, 1200]}
-    sizes="(min-width: 48rem) 45vw, 90vw"
+    sizes="(min-width: 48rem) 60vw, 90vw"
     class="products-idea__art"
     loading="lazy"
   />
-  <p class="products-idea__note" aria-hidden="true">
-    Las mejores<br />historias también<br />se regalan <span>♡</span>
-  </p>
   <Image
     src={flowers}
     alt="Flores rosas decorativas."

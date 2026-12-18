@@ -2,11 +2,10 @@ import type { TaxonomyKind } from '../lib/catalog/domain/model';
 
 export const catalogPageContent = Object.freeze({
   products: Object.freeze({
-    eyebrow: 'DETALLES QUE CUENTAN HISTORIAS',
-    title: 'Regalos personalizados',
-    claim: 'Diseños que emocionan',
-    intro:
-      'Productos únicos, creados a mano y personalizados para hacer de cada ocasión un momento especial. Cuéntanos tu idea y lo hacemos realidad.',
+    eyebrow: 'Colección de Luna',
+    title: 'Regalos',
+    claim: 'para ti',
+    intro: 'Tartas de pañales, papelería y detalles personalizados.',
     imageAlt:
       'Colección de regalos personalizados, tartas de pañales y papelería decorada en tonos rosas.',
   }),

@@ -16,12 +16,14 @@ export interface MediaProjection {
 }
 
 export interface ProductCardProjection {
+  readonly preview?: import('../../content/constellation').Preview;
   readonly id: string;
   readonly href: string;
   readonly name: string;
   readonly summary: string;
   readonly priceLabel: string;
   readonly eyebrow?: string;
+  readonly formatLabel?: string;
   readonly media?: MediaProjection;
 }
 

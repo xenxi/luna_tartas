@@ -1,0 +1,206 @@
+---
+import { Image } from 'astro:assets';
+import type { cakeSelection } from '../home/cake-selection';
+import { cakeSpotlight } from '../../content/home/hero';
+import type { ProductListingItemProjection } from './product-listing';
+import FavoriteButton from '../favorites/FavoriteButton.astro';
+interface Props {
+  cakes: NonNullable<ReturnType<typeof cakeSelection>>;
+  product: ProductListingItemProjection;
+}
+const { cakes, product } = Astro.props;
+const first = cakes.photos[0]!;
+const entryThemes = cakes.themes.filter(
+  (t) => t.minor === product.priceAmountMinor,
+);
+const coverPrice = first.price
+  ? first.label + ' desde ' + first.price
+  : product.priceLabel;
+const minimum = entryThemes[0]?.price;
+const hint =
+  minimum && first.minor !== product.priceAmountMinor
+    ? new Intl.ListFormat('es').format(entryThemes.map((t) => t.label)) +
+      ' desde ' +
+      minimum
+    : '';
+---
+
+<article class="cake-feature">
+  <FavoriteButton productId={product.id} productName={product.name} />
+  {
+    cakes.themes.map(({ href, image, alt, label, minor, price }, index) => (
+      <a
+        class="cake-cover"
+        href={href}
+        data-design={label}
+        data-minor={minor}
+        data-from={price && label + ' desde ' + price}
+        hidden={index !== 0}
+        aria-label={'Ver tarta de ' + label}
+      >
+        <Image
+          src={image}
+          width={100}
+          alt={alt}
+          aria-hidden="true"
+          format="webp"
+        />
+        <Image
+          src={image}
+          widths={[240, 360, 600]}
+          sizes="(max-width:767px) 42vw, 21vw"
+          alt={alt}
+          format="webp"
+          loading={index === 0 ? 'eager' : 'lazy'}
+        />
+      </a>
+    ))
+  }
+  <div class="cake-options">
+    <p>✦　Para dar la bienvenida</p>
+    <h3><a data-cake-link href={first.href}>{cakeSpotlight.cardTitle}</a></h3>
+    <button hidden data-edit-name><span data-dedication>para ti</span></button>
+    <strong data-cake-price={coverPrice}>{coverPrice}</strong>
+    <small data-cake-hint hidden={!hint}>{hint}</small>
+    <div>
+      {
+        cakes.themes.map(({ image, href, label }, i) => (
+          <a
+            data-design-thumb
+            hidden={i === 0 || i > 3}
+            href={href}
+            aria-label={'Ver tarta de ' + label}
+          >
+            <Image src={image} alt={label} width={128} format="webp" />
+          </a>
+        ))
+      }
+    </div>
+    <a class="luna-button" data-cake-link href={first.href}>Elegir mi tarta →</a
+    >
+  </div>
+</article>
+<style>
+  .cake-feature {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 47% minmax(0, 1fr);
+    align-items: center;
+    gap: 4%;
+    position: relative;
+    background: radial-gradient(ellipse at 74% 21%, #fff8ef, #ffe5e5);
+    border: 1px solid #efcebe;
+    box-shadow: 0 4px 18px #8e342912;
+    border-radius: 28px;
+    padding: clamp(10px, 1vw, 16px);
+    color: var(--luna-plum);
+  }
+  .cake-feature:before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px dashed #d2957888;
+    border-radius: 23px;
+    pointer-events: none;
+  }
+  .cake-feature :global(.favorite-button) {
+    left: 16px;
+    right: auto;
+    top: 17px;
+  }
+  .cake-cover {
+    position: relative;
+    height: 100%;
+    border: 3px solid white;
+    overflow: hidden;
+    border-radius: 180px 180px 18px 18px;
+  }
+  .cake-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .cake-cover img:first-child {
+    object-fit: cover;
+    filter: blur(19px);
+    scale: 1.16;
+  }
+  .cake-options {
+    padding: 10px 0;
+    display: grid;
+    gap: clamp(5px, 0.55vw, 10px);
+    justify-items: start;
+    container-type: inline-size;
+  }
+  .cake-options p {
+    font-size: clamp(9px, 4cqw, 13px);
+    letter-spacing: 0.07em;
+    color: #91264f;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .cake-options h3 {
+    font:
+      400 min(14cqw, 39px)/1.02 'Times New Roman',
+      serif;
+    letter-spacing: -0.05em;
+    margin: 0;
+  }
+  .cake-options h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .cake-options button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: var(--luna-berry);
+    font: 600 min(18cqw, 44px)/1 var(--font-script);
+    letter-spacing: -0.04em;
+  }
+  .cake-options button:has([data-long]) {
+    font-size: min(11cqw, 30px);
+  }
+  .cake-options strong,
+  .cake-options small {
+    font: 700 clamp(13px, 6.6cqw, 17px)/1.26 var(--font-body);
+    text-wrap: balance;
+  }
+  .cake-options small {
+    color: var(--luna-wine);
+    font-weight: 600;
+  }
+  .cake-options > div {
+    display: flex;
+    gap: 4cqw;
+    margin: 4px 0;
+  }
+  .cake-options img {
+    width: min(24cqw, 55px);
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #d9b7a9;
+    border-radius: 50%;
+  }
+  .cake-options .luna-button {
+    font-size: clamp(12px, 7.8cqw, 16px);
+    padding: 0.8em 1.1em;
+  }
+  @media (max-width: 47.99rem) and (max-height: 630px) {
+    .cake-options {
+      padding: 3px 0;
+      gap: 4px;
+    }
+    .cake-options p {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import { productsIndexContent } from '../../content/products-index';
+import { loadCatalog } from '../../lib/catalog/source';
+import {
+  getPublishedTaxonomies,
+  getPublishedProducts,
+} from '../../lib/catalog/domain/queries';
+import { withBasePath } from '../../lib/site/urls';
+import { routes } from '../../lib/catalog/domain/routes';
+const catalog = await loadCatalog();
+const products = getPublishedProducts(catalog);
+const occasions = getPublishedTaxonomies(catalog, 'occasion').filter((item) =>
+  products.some((product) => product.occasions?.includes(item.id)),
+);
+const categories = getPublishedTaxonomies(catalog, 'category').filter((item) =>
+  products.some((product) => product.categories.includes(item.id)),
+);
+---
+
+<dialog class="luna-dialog" id="luna-choose" aria-labelledby="choose-title">
+  <button type="button" class="luna-close" aria-label="Cerrar" data-close
+    >×</button
+  >
+  <h2 id="choose-title">Encuentra un regalo</h2>
+  <form action={withBasePath(routes.products(), import.meta.env.BASE_URL)}>
+    <label
+      >Ocasión<select name="ocasion"
+        ><option value="">Todas las ocasiones</option>{
+          occasions.map((item) => <option value={item.id}>{item.name}</option>)
+        }</select
+      ></label
+    >
+    <label
+      >Categoría<select name="categoria"
+        ><option value="">Todas las categorías</option>{
+          categories.map((item) => <option value={item.id}>{item.name}</option>)
+        }</select
+      ></label
+    >
+    <label
+      >Presupuesto<select name="hasta"
+        ><option value="">Sin límite</option>{
+          productsIndexContent.budgets.map((price) => (
+            <option value={price}>Hasta {price} €</option>
+          ))
+        }</select
+      ></label
+    >
+    <button class="luna-button" type="submit">Ver regalos →</button>
+  </form>
+</dialog>

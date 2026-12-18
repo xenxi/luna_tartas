@@ -1,0 +1,71 @@
+@media (max-width: 47.99rem) {
+  :is(.product-related, .taxonomy-landing__listing) .content-section {
+    gap: 1.4rem;
+    padding-block: 2rem 1rem;
+  }
+  :is(.product-related, .taxonomy-landing__listing) .card-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.8rem;
+  }
+  :is(.product-related, .taxonomy-landing__listing) .catalog-card {
+    min-block-size: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    border-radius: 0;
+  }
+  :is(.product-related, .taxonomy-landing__listing) .catalog-card__media {
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50% 50% 0 0 / 43% 43% 0 0;
+  }
+  :is(.product-related, .taxonomy-landing__listing)
+    .catalog-card__media::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 5px;
+    border-radius: inherit;
+    border: 1px dashed var(--luna-moonlight);
+    pointer-events: none;
+  }
+  :is(.product-related, .taxonomy-landing__listing)
+    .catalog-card__media::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 22px;
+    background: center/100% 100% url('../../assets/sky/trim-mobile.webp');
+    transform: scaleY(-1);
+    pointer-events: none;
+  }
+  :is(.product-related, .taxonomy-landing__listing)
+    .catalog-card__media
+    .responsive-media
+    img {
+    object-fit: cover;
+    aspect-ratio: 1;
+  }
+  :is(.product-related, .taxonomy-landing__listing) .catalog-card__body {
+    padding: 0.65rem 0.1rem 0;
+    gap: 0.35rem;
+  }
+  :is(.product-related, .taxonomy-landing__listing)
+    :is(.catalog-card__summary, .catalog-card__eyebrow, .catalog-card__action) {
+    display: none;
+  }
+  :is(.product-related, .taxonomy-landing__listing) .catalog-card__title {
+    font: 400 clamp(1rem, 4.65vw, 1.35rem)/1.12 var(--font-display);
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+  :is(.product-related, .taxonomy-landing__listing) .catalog-card__meta {
+    color: var(--luna-wine);
+    margin-top: auto;
+  }
+  :is(.product-related, .taxonomy-landing__listing) .favorite-button--card {
+    inset: 9% 3% auto auto;
+    color: var(--luna-berry);
+  }
+}

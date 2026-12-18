@@ -1,0 +1,77 @@
+---
+import { Picture } from 'astro:assets';
+import type { Catalog } from '../../lib/catalog/domain/model';
+import { findPublishedProductBySlug } from '../../lib/catalog/domain/queries';
+import { cakeSpotlight } from '../../content/home/hero';
+import { catalogImageMap } from '../catalog/catalog-images';
+import { formatPriceLabel } from '../catalog/price';
+import { routes } from '../../lib/catalog/domain/routes';
+import { withBasePath } from '../../lib/site/urls';
+interface Props {
+  catalog: Catalog;
+}
+const gifts = cakeSpotlight.companions.flatMap((slug) => {
+  const product = findPublishedProductBySlug(Astro.props.catalog, slug);
+  if (!product) return [];
+  const image = catalogImageMap[product.media.cover.src];
+  return image ? [{ product, image }] : [];
+});
+const url = (path: string) => withBasePath(path, import.meta.env.BASE_URL);
+---
+
+{
+  gifts.length > 0 && (
+    <section class="newrow four companions" aria-labelledby="companion-title">
+      <div class="newtop">
+        <>
+          <h2 id="companion-title">
+            Un detalle <em>para acompañar</em>
+          </h2>
+          <a href={url(routes.products())}>Más regalos →</a>
+        </>
+      </div>
+      <div class="newgrid">
+        {gifts.map(({ product, image }) => (
+          <a class="newtile" href={url(routes.product(product.slug))}>
+            <div class="planet">
+              <Picture
+                src={image}
+                alt={product.media.cover.alt}
+                formats={['avif', 'webp']}
+                fallbackFormat="jpg"
+                loading="lazy"
+                widths={[240, 360, 480, 640]}
+                sizes="(max-width:767px) 44vw, 21vw"
+              />
+            </div>
+            <h3>{product.name}</h3>
+            <span>{formatPriceLabel(product.price)}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+<style>
+  .companions .planet {
+    overflow: hidden;
+  }
+  .companions .planet :global(img),
+  .companions .planet :global(picture) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .companions .newtile span {
+    color: var(--rx);
+    font-weight: 700;
+  }
+  .companions h2 {
+    color: var(--inkx);
+  }
+  .companions .newtop a {
+    flex-shrink: 0;
+  }
+</style>

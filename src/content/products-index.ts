@@ -2,8 +2,10 @@ export const productsIndexContent = Object.freeze({
   title: 'Todas nuestras ideas',
   intro: 'Regalos personalizados para cada ocasión y cada persona.',
   searchLabel: 'Buscar productos',
-  searchPlaceholder: 'Buscar productos…',
+  searchPlaceholder: 'Buscar regalos…',
   allLabel: 'Todos',
+  printableLabel: 'PDF para imprimir',
+  budgets: [5, 10, 20, 25, 30, 35, 40],
   sortLabel: 'Ordenar productos',
   sortOptions: [
     { value: 'editorial', label: 'Ordenar' },

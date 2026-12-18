@@ -1,0 +1,495 @@
+.luna-mail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1.4fr 1fr;
+  align-items: center;
+  gap: 22px 6%;
+  padding: clamp(43px, 4vw, 84px) max(6.25%, (100% - 1260px)/2) 83px;
+  --cloud: url('../../assets/sky/mail-day.webp');
+}
+.luna-mail > .breadcrumb {
+  grid-column: 1/-1;
+}
+.postal-copy {
+  align-self: end;
+}
+.postal-copy h1 {
+  font:
+    400 clamp(44px, 5vw, 80px)/1 'Times New Roman',
+    serif;
+  letter-spacing: -0.042em;
+}
+.postal-copy h1 em {
+  font-size: 1.154em;
+  font-weight: 550;
+  margin-inline-start: 0.1em;
+}
+.postal-copy p {
+  margin: 22px 0;
+  max-width: 38ch;
+  line-height: 1.55;
+}
+.postal-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.postal-copy:has([hidden]) .postal-topics {
+  display: none;
+}
+.postal-topics button {
+  min-height: 44px;
+  background: var(--luna-paper);
+  color: #39273a;
+  padding: 8px 18px;
+  font: 650 0.9375rem/1.49 var(--font-body);
+  border: 1px solid #e7cbd4;
+  border-radius: 32px;
+  cursor: pointer;
+}
+.postal-topics button[aria-pressed='true'] {
+  background: #ffe5ee;
+  color: #8f1644;
+  border-color: #a52551;
+}
+.postal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  align-self: start;
+  font-weight: 700;
+  position: relative;
+  z-index: 3;
+}
+.luna-mail .contact-icon {
+  width: 24px;
+  height: 24px;
+}
+.envelope {
+  grid-area: 2/2/4/3;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin: 12px auto;
+  max-width: 540px;
+  padding: 0 5% 110px;
+  filter: drop-shadow(0 10px 12px #65264438);
+  z-index: 3;
+}
+.envelope:before,
+.envelope:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.envelope:before {
+  height: 80%;
+  background: #df829b;
+  clip-path: polygon(0 43%, 50% 0, 100% 43%, 100% 100%, 0 100%);
+  z-index: -1;
+}
+.envelope:after {
+  height: 39%;
+  background: conic-gradient(
+    from 68deg at 50% 55%,
+    #e997ad,
+    #f7c7cf 11%,
+    #e8a1b1 12%,
+    #ffe4d7 31%,
+    #f8c3ce 44%,
+    #e596ac 45%,
+    #feced6 63%
+  );
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+.envelope .luna-seal {
+  position: absolute;
+  z-index: 2;
+  bottom: 18%;
+  left: 50%;
+
+  width: 18%;
+  transform: translate(-50%, 50%) rotate(-10deg);
+  pointer-events: none;
+}
+.letter {
+  transform: rotate(-3deg);
+  border-radius: 8px;
+  padding: 10px 6% 62px;
+  background: var(--luna-paper);
+  color: #442638;
+  margin-bottom: -39px;
+  box-shadow: 0 4px 12px #8b455736;
+}
+.letter label {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #893b53;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.letter textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 120px;
+  max-height: 250px;
+  color: inherit;
+  --ruling: 1.41em;
+  font: 550 clamp(18px, 1.53vw, 22px)/var(--ruling) var(--font-script);
+  padding: 0;
+  margin: 16px 0 4px;
+  border: 0;
+  background: repeating-linear-gradient(
+    transparent 0 calc(var(--ruling) - 1px),
+    #eee0d5 calc(var(--ruling) - 1px) var(--ruling)
+  );
+}
+.letter [data-edit-name] {
+  display: block;
+  margin: auto;
+  min-height: 44px;
+  font: 620 26px/1 var(--font-script);
+  color: #942655;
+  cursor: pointer;
+  border: none;
+  background: none;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+@media (max-width: 47.99rem) {
+  .luna-mail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 10px;
+    padding: 50px 5% 38px;
+    text-align: center;
+  }
+  .luna-mail > .breadcrumb {
+    display: none;
+  }
+  .postal-copy h1 {
+    font-size: min(10.2vw, 56px);
+    letter-spacing: -0.04em;
+  }
+  .postal-copy h1 em {
+    font-size: 1.25em;
+  }
+  .postal-copy p {
+    font-size: 0.87rem;
+    margin: 13px auto;
+  }
+  .postal-topics,
+  .postal-links {
+    justify-content: center;
+    gap: 6px;
+  }
+  .postal-topics button {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+  .envelope {
+    grid-area: auto;
+    padding: 0 3% 77px;
+    margin: 12px auto;
+  }
+  .envelope:after {
+    height: 32%;
+  }
+  .envelope .luna-seal {
+    bottom: 16.5%;
+  }
+  .letter {
+    padding: 6px 6% 45px;
+    text-align: left;
+  }
+  .letter textarea {
+    margin: 8px 0 0;
+  }
+  .postal-links {
+    flex-direction: column;
+    font-size: 0.875rem;
+  }
+  .postal-links .luna-button {
+    width: min(100%, 324px);
+  }
+}
+:root[data-sky='night'] .luna-mail {
+  --cloud: url('../../assets/sky/mail-night.webp');
+}
+.luna-mail .luna-sky:after {
+  height: clamp(132px, 16.25vw, 285px);
+  bottom: clamp(-28px, -1.6vw, -14px);
+}
+.mail-plane,
+.mail-balloon {
+  position: absolute;
+  background: center/contain no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+.mail-plane {
+  width: 11%;
+  aspect-ratio: 166/135;
+  left: 41%;
+  top: 10%;
+  background-image: url('../../assets/sky/plane.webp');
+}
+[data-sky='night'] .mail-plane {
+  filter: drop-shadow(0 0 5px #efb8b188);
+}
+.mail-plane:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center/contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 166 135'%3E%3Cpath d='M8 106C47 133 131 57 87 49C54 44 90 112 131 47' stroke='%23ae5068' stroke-dasharray='3 5' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+}
+[data-sky='night'] .mail-plane:after {
+  filter: brightness(1.95) saturate(0.55);
+}
+.mail-balloon {
+  width: 12.5%;
+  aspect-ratio: 18/23;
+  left: 37%;
+  bottom: 19%;
+  background-image: url('../../assets/sky/balloon.webp');
+}
+.postal-copy {
+  position: relative;
+  z-index: 2;
+}
+.postal-copy p span + span {
+  display: none;
+}
+.postal-copy p {
+  max-width: 26em;
+}
+.postal-topics button,
+.letter-head,
+.letter-head button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.postal-topics .contact-icon,
+.letter-head .contact-icon {
+  width: 18px;
+  height: 18px;
+}
+.letter-head {
+  justify-content: space-between;
+}
+.letter-head button {
+  padding: 9px 14px;
+  border: 1px solid #e4c9cf;
+  background: var(--luna-paper);
+  border-radius: 24px;
+  color: var(--luna-wine);
+  font: 650 0.875rem var(--font-body);
+  cursor: pointer;
+  min-height: 42px;
+}
+.stamp {
+  width: 15%;
+  aspect-ratio: 1;
+  background: center/contain no-repeat url('../../assets/sky/stamp.webp');
+  transform: rotate(5deg) scale(1.08);
+}
+.letter textarea {
+  margin-top: 5px;
+}
+.letter textarea:focus {
+  outline: 2px solid var(--luna-wine);
+  outline-offset: 3px;
+}
+.envelope:after {
+  background:
+    linear-gradient(155deg, transparent 50%, #f8c5c6 50%) bottom left/50.1% 58%
+      no-repeat,
+    linear-gradient(-155deg, transparent 50%, #f8c5c6 50%) bottom right/50.1%
+      58% no-repeat,
+    linear-gradient(135deg, #ffcdd7, #e08fa5 52%, #ffd1d8);
+}
+@media (min-width: 48rem) and (max-width: 73rem) {
+  .mail-balloon {
+    display: none;
+  }
+  .mail-plane {
+    top: 9%;
+    left: 39%;
+  }
+  .postal-topics button,
+  .letter-head button {
+    font-size: 0.77rem;
+    padding-inline: 8px;
+  }
+  .letter-head button span {
+    display: none;
+  }
+}
+@media (max-width: 47.99rem) {
+  .luna-mail .luna-sky:after,
+  .mail-balloon,
+  .letter-head button span,
+  .postal-copy p span:first-child {
+    display: none;
+  }
+  .mail-plane {
+    width: 16%;
+    max-width: 70px;
+    top: 14px;
+    left: auto;
+    right: 9%;
+  }
+  .postal-copy p span + span {
+    display: inline;
+  }
+  .postal-copy p {
+    font-size: 15px;
+  }
+  .postal-topics button {
+    font-size: 0.8125rem;
+    padding: 6px clamp(8px, 3.1vw, 16px);
+  }
+  .letter-head button {
+    margin-left: auto;
+    margin-right: 1%;
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .letter label {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+  .stamp {
+    width: 15%;
+  }
+  .letter textarea {
+    font-size: clamp(18px, 4.9vw, 22px);
+    min-height: 0;
+    --ruling: 1.3158em;
+    margin: 6px 0;
+  }
+  .letter [data-edit-name] {
+    font-size: 20px;
+    min-height: 34px;
+  }
+  .envelope {
+    max-width: 414px;
+  }
+  .postal-links {
+    position: relative;
+    color: var(--luna-plum);
+    padding: 10px 0 0;
+    margin-top: 20px;
+    gap: 10px;
+    isolation: isolate;
+  }
+  .postal-links:before {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 50%;
+    width: 100vw;
+    height: calc(100% + 50px);
+    transform: translateX(-50%);
+    z-index: -1;
+    background: var(--luna-paper);
+  }
+  .postal-links:after {
+    content: '';
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 50%;
+    transform: translateX(-50%);
+    height: clamp(98px, 30.77vw, 145px);
+    width: 100vw;
+    background: url('../../assets/sky/mail-day-mobile.webp') center bottom/100%
+      auto no-repeat;
+    pointer-events: none;
+    z-index: -1;
+  }
+  [data-sky='night'] .postal-links:after {
+    background-image: url('../../assets/sky/mail-night-mobile.webp');
+  }
+  .luna-mail .envelope {
+    z-index: 4;
+  }
+  .luna-mail .envelope:after {
+    outline: 1px dashed #ab577482;
+    outline-offset: -6px;
+  }
+  .luna-mail .luna-sky__lights i:first-child {
+    top: 10%;
+    left: 5%;
+  }
+  .luna-mail .luna-sky__lights i:nth-child(2) {
+    top: 9%;
+    background-image: url('../../assets/sky/pink.webp');
+  }
+}
+@media (max-width: 23rem) {
+  .postal-topics button {
+    padding: 6px;
+    font-size: 0.75rem;
+    gap: 4px;
+  }
+  .postal-topics .contact-icon {
+    width: 15px;
+  }
+  .letter-head button {
+    font-size: 0.73rem;
+    padding: 6px;
+  }
+}
+@media (min-width: 74rem) {
+  .luna-mail {
+    row-gap: 30px;
+    padding-top: clamp(43px, 3.2vw, 72px);
+    grid-template-rows: auto 1.86fr 1fr;
+  }
+  .postal-copy h1 {
+    font-size: min(5.42vw, 86px);
+  }
+  .postal-copy p {
+    font-size: 19px;
+    max-width: 24em;
+    margin: 20px 0;
+  }
+  .postal-topics {
+    gap: 11px;
+  }
+  .postal-topics button {
+    min-width: 126px;
+    min-height: 45px;
+  }
+  .postal-links .luna-button {
+    font-size: 16px;
+    font-weight: 680;
+    min-height: 55px;
+    padding: 12px 25px;
+  }
+  .letter textarea {
+    margin-top: 10px;
+    margin-bottom: 16px;
+  }
+  .envelope {
+    padding-bottom: 128px;
+  }
+  .mail-balloon {
+    bottom: 17%;
+  }
+}
+@media (max-width: 47.99rem) {
+  .postal-links .luna-button {
+    width: min(84.4%, 308px);
+    font-size: 15px;
+    font-weight: 680;
+    min-height: 49px;
+    padding-block: 11px;
+  }
+}

@@ -21,7 +21,7 @@ const { sourcePage = '/' } = Astro.props;
   id="custom-idea"
   aria-labelledby="custom-idea-title"
 >
-  <div class="custom-idea__panel">
+  <div class="custom-idea__panel gift-banner">
     <Picture
       src={blushBackground}
       alt="Acuarela rosa con pequeños corazones decorativos."
@@ -86,7 +86,7 @@ const { sourcePage = '/' } = Astro.props;
       formats={['avif', 'webp']}
       fallbackFormat="jpg"
       widths={[320, 480, 640, 768, 960, 1200]}
-      sizes="(min-width: 64rem) min(48vw, 42rem), (min-width: 40rem) 70vw, calc(100vw - 2rem)"
+      sizes="(min-width: 48rem) min(55vw, 48rem), 42rem"
       loading="lazy"
       decoding="async"
       class="custom-idea__art"

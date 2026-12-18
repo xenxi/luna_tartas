@@ -1,0 +1,37 @@
+id: galleta-con-gorro
+slug: galleta-con-gorro
+status: draft
+name: Galleta con gorro
+summary: Su nombre en el gorro, una flor de Pascua y un lazo. Adorno navideño no comestible.
+description: Una pequeña figura de jengibre para colgar en el árbol. Si regalas varios adornos, puedes indicar un nombre diferente para cada uno.
+categories:
+  - adornos-y-cajas
+occasions:
+  - navidad
+recipients:
+  - alguien-especial
+price:
+  kind: on_request
+media:
+  cover:
+    src: galleta-con-gorro/cover.webp
+    alt: Galleta decorativa con gorro rojo y flor de Pascua
+    rights:
+      owner: Luna
+      licenseOrPermission: Ilustración de la colección de Luna para su catálogo.
+      evidence: Propuesta Constelación de nombres aprobada para integrar en Pompas de Luna.
+customization:
+  kind: available
+  options:
+    - Nombre en el gorro
+    - Uno o varios adornos
+  description: La vista previa es orientativa. Confirmaremos el ajuste del nombre y el acabado antes de prepararlo.
+order: 3
+featured: false
+approval:
+  source: Solicitud de integración de Constelación de nombres
+  sourceDate: 2026-12-16
+  approvedBy: Responsable del proyecto
+  approvedAt: 2026-12-16
+inventory:
+  mode: made-to-order

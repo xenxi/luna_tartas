@@ -1,0 +1,283 @@
+---
+import type { PublishedProduct } from '../../lib/catalog/domain/model';
+import { cakeSpotlight } from '../../content/home/hero';
+import { cakePhotos } from '../home/cake-photos';
+import { cakePlans } from './price-options';
+import { formatPriceLabel } from '../catalog/price';
+import { routes } from '../../lib/catalog/domain/routes';
+import { withBasePath } from '../../lib/site/urls';
+import { whatsappConfig } from '../../config/contact';
+import { getCanonicalUrl } from '../../config/site';
+import { buildProductWhatsAppUrl } from '../../lib/whatsapp/product';
+import { createProductAnalyticsData } from '../../lib/analytics/product';
+import ActionLink from '../ui/ActionLink.astro';
+import Sky from '../sky/Sky.astro';
+import FavoriteButton from '../favorites/FavoriteButton.astro';
+import Review from '../contact/Review.astro';
+import ContactIcon from '../contact/ContactIcon.astro';
+import ProductGallery from './ProductGallery.astro';
+import ProductLinks from './ProductLinks.astro';
+import './cake-welcome.css';
+
+interface Props {
+  product: PublishedProduct;
+}
+const { product } = Astro.props;
+const photos = cakePhotos(product);
+const { plans, quantity, startingPrice } = cakePlans(
+  product.customization.kind === 'available'
+    ? product.customization.options
+    : [],
+  photos.filter((p) => !p.detail).map((p) => p.label),
+);
+const from = (theme: string) => {
+  const amount = startingPrice(theme);
+  return amount ? 'Desde ' + amount : formatPriceLabel(product.price);
+};
+const href = buildProductWhatsAppUrl({
+  number: whatsappConfig.number,
+  productName: product.name,
+  productUrl: getCanonicalUrl(routes.product(product.slug)),
+});
+const steps = ['Temática', 'Pañales', 'Nombre en la tarjeta', 'Resumen'];
+const url = (path: string) => withBasePath(path, import.meta.env.BASE_URL);
+---
+
+<div class="cake-welcome luna-scene" data-cake data-quantity={quantity}>
+  <Sky />
+  <slot />
+  <div class="cake-grid">
+    <header class="cake-heading">
+      <p>✦　Hecha a mano {quantity && ' · ' + quantity}</p>
+      <h1>{cakeSpotlight.title}</h1>
+      <button hidden data-edit-name><span data-dedication>para ti</span></button
+      >
+      <FavoriteButton productId={product.slug} productName={product.name} />
+    </header>
+    <div class="cake-album">
+      <ProductGallery product={product} photos={photos} />
+      <div class="cake-alternative" hidden data-alternative>
+        <p role="status" id="alternative-info"></p>
+        <button
+          type="button"
+          class="luna-button"
+          data-accept
+          aria-describedby="alternative-info">Usar esta temática</button
+        >
+        <button type="button" data-restore>Volver a mi tarta</button>
+      </div>
+      <div class="cake-pair" id="cake-preview" hidden>
+        <img width="300" height="400" alt={product.name} />
+        <div class="welcome-note">
+          <div class="note-moon" aria-hidden="true"></div>
+          <small>UN TROCITO DE LUNA</small>
+          <em data-dedication data-empty=""></em>
+          <p>{cakeSpotlight.dedication}</p>
+          <span aria-hidden="true">✦</span>
+        </div>
+      </div>
+      <button type="button" class="cake-return" hidden data-card-return>
+        <img alt={product.name} aria-hidden="true" width="34" height="34" /> Volver
+        a la tarta
+      </button>
+    </div>
+    <div class="cake-panel" data-gift={product.name} data-order-details>
+      <div class="cake-steps" hidden>
+        {
+          steps.map((step, i) => (
+            <div class="cake-row">
+              <button
+                type="button"
+                class="cake-step"
+                aria-controls={'cake-step-' + i}
+                aria-expanded={i === 0 ? 'true' : 'false'}
+              >
+                <i aria-hidden="true">{i + 1}</i>
+                {step}
+                <span />
+                <small>
+                  {i + 1} / {steps.length}
+                </small>
+              </button>
+              <div id={'cake-step-' + i} hidden={i !== 0}>
+                {i === 0 && (
+                  <>
+                    <p class="cake-guide" role="status" />
+                    <div class="cake-themes">
+                      {photos.map(
+                        (photo, j) =>
+                          !photo.detail && (
+                            <button
+                              type="button"
+                              data-pick={j}
+                              data-label-theme={photo.label}
+                              data-from={from(photo.label)}
+                              aria-pressed={j === 0 ? 'true' : 'false'}
+                            >
+                              {photo.label}
+                            </button>
+                          ),
+                      )}
+                    </div>
+                  </>
+                )}
+                {i === 1 && (
+                  <fieldset class="cake-plans">
+                    <legend class="visually-hidden">Tipo de pañales</legend>
+                    {plans.map(({ title, subtitle, price, value, allowed }) => {
+                      return (
+                        <div class="cake-plan">
+                          <label>
+                            <input
+                              type="radio"
+                              name="gift-option"
+                              value={value}
+                              data-amount={price}
+                              data-title={title}
+                              data-choice={[quantity, title, price]
+                                .filter(Boolean)
+                                .join(' · ')}
+                              data-themes={allowed.join('|') || undefined}
+                            />
+                            <span>
+                              <b>{title}</b>
+                              <strong>{price}</strong>
+                              <small>
+                                {allowed.length
+                                  ? 'Solo ' + subtitle
+                                  : (subtitle ?? quantity)}
+                              </small>
+                            </span>
+                          </label>
+                          {allowed.length > 0 && (
+                            <button
+                              type="button"
+                              class="cake-compatible"
+                              aria-controls="cake-step-0"
+                              aria-label={`Ver ${subtitle}, temáticas compatibles con ${title} por ${price}`}
+                            >
+                              <span>
+                                <b>{title}</b>
+                                <strong>{price}</strong>
+                                <small>Ver {subtitle} →</small>
+                              </span>
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </fieldset>
+                )}
+                {i === 2 && (
+                  <>
+                    <div class="cake-fields">
+                      <label>
+                        Nombre del bebé (opcional)
+                        <input
+                          id="gift-name"
+                          aria-describedby="cake-name-help"
+                          type="text"
+                          autocomplete="off"
+                          maxlength="22"
+                          placeholder="Escribe su nombre"
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        data-card-toggle
+                        aria-controls="cake-preview"
+                        aria-expanded="false"
+                      >
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          aria-hidden="true"
+                        >
+                          <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>{' '}
+                        Ver tarjeta
+                      </button>
+                    </div>
+                    <small id="cake-name-help">
+                      Si lo dejas en blanco, la tarjeta irá sin nombre.
+                    </small>
+                  </>
+                )}
+                {i === 3 && (
+                  <p class="cake-summary">
+                    <span data-card-label>Tarjeta sin nombre</span>
+                  </p>
+                )}
+              </div>
+            </div>
+          ))
+        }
+        <p class="cake-warning" role="status"></p>
+      </div>
+      <div class="cake-buy">
+        <div aria-live="polite">
+          <small data-picked-theme hidden></small>
+          <small data-brand></small><strong data-total
+            >{from(photos[0]?.label ?? '')}</strong
+          >
+        </div>
+        <button type="button" class="luna-button" hidden data-forward
+          >Elegir pañales →</button
+        >
+        <button type="button" class="luna-button" hidden data-review
+          ><ContactIcon name="whatsapp" /> Consultar por WhatsApp</button
+        >
+        <ActionLink
+          href={href}
+          ariaLabel="Abrir WhatsApp"
+          target="_blank"
+          rel="noopener noreferrer"
+          analytics={{
+            event: 'contact_whatsapp',
+            ctaLocation: 'product-detail',
+            ...createProductAnalyticsData(product),
+          }}>Abrir WhatsApp</ActionLink
+        >
+      </div>
+    </div>
+    <div class="cake-links">
+      <a href={url(routes.shipping())}>Envíos y entregas →</a>
+      <a data-prepare hidden href={url(routes.contact())}>Preparar consulta →</a
+      >
+      <ProductLinks links={product.links} />
+    </div>
+    <Review
+      ><em slot="recipient">para Luna</em><div class="cake-recap">
+        <img data-recap-photo alt={product.name} width="134" height="166" />
+        <div>
+          <h3>{cakeSpotlight.cardTitle}</h3>
+          <dl>
+            {
+              ['Temática', 'Pañales', 'Nombre', 'Precio'].map((label) => (
+                <div>
+                  <>
+                    <dt>{label}</dt>
+                    <dd />
+                  </>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="cake-copy"
+        data-copy-message
+        hidden
+        slot="copy"
+        aria-live="polite">Copiar</button
+      >
+    </Review>
+  </div>
+</div>

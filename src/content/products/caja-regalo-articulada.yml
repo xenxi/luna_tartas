@@ -1,0 +1,42 @@
+id: caja-regalo-articulada
+slug: caja-regalo-articulada
+status: published
+name: Caja regalo articulada
+summary: Caja vacía con brazos y piernas articulados. Elige la carita, la caja y el lazo.
+description: |-
+  Esconde una sorpresa dentro y añade una tarjeta con su nombre. Puedes combinar siete expresiones con distintos colores de caja y lazo.
+
+  El cuerpo mide 6 × 6 × 5 cm. La tapa con lazo mide 6,8 × 6,8 × 4,2 cm y encaja dentro de la caja. Cerrada, alcanza unos 8,8 cm de alto sin contar las patas. Los brazos y las piernas miden unos 5 cm cada uno.
+
+  El hueco interior mide aproximadamente 5,6 × 5,6 × 4,8 cm antes de descontar los anclajes y el encaje de la tapa. Si ya tienes pensada la sorpresa, consúltanos sus medidas para comprobar que cabe.
+categories:
+  - adornos-y-cajas
+occasions:
+  - navidad
+recipients:
+  - alguien-especial
+price:
+  kind: on_request
+media:
+  cover:
+    src: caja-regalo-articulada/cover.webp
+    alt: Simulación de una caja salvia con guiño, lazo rosa y patas articuladas colgando de una repisa
+    rights:
+      owner: Luna
+      licenseOrPermission: Simulación generada para el catálogo de Luna a partir de las referencias del taller.
+      evidence: Portada provisional aprobada para integrar el 17 de diciembre de 2026.
+customization:
+  kind: available
+  options:
+    - Dedicatoria en tarjeta
+    - Expresión, color de caja y lazo
+  description: Se entrega vacía. Confirmaremos los colores disponibles y el texto de la tarjeta al consultar.
+order: 2
+featured: false
+approval:
+  source: Solicitud de integración de Constelación de nombres
+  sourceDate: 2026-12-16
+  approvedBy: Responsable del proyecto
+  approvedAt: 2026-12-16
+inventory:
+  mode: made-to-order

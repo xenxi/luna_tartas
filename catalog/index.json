@@ -19,8 +19,74 @@
   },
   "products": [
     {
+      "sourcePath": "src/content/products/adorno-tarta-con-luna.yml",
+      "blobSha": "7a15dbf7527cedcc6176acd9da280ddcb8324fd0",
+      "id": "adorno-tarta-con-luna",
+      "slug": "adorno-tarta-con-luna",
+      "name": "Adorno de tarta con luna",
+      "status": "draft",
+      "price": {
+        "kind": "on_request"
+      },
+      "inventory": {
+        "mode": "made-to-order"
+      },
+      "categories": ["adornos-y-cajas"],
+      "order": null,
+      "featured": false,
+      "cover": {
+        "src": "adorno-tarta-con-luna/cover.webp",
+        "alt": "Simulación de un adorno de tarta rosa y marfil con una luna amarilla y el nombre Emma",
+        "blobSha": "d403ccd6d85b97845681bde2361dcfef4424df24"
+      }
+    },
+    {
+      "sourcePath": "src/content/products/caja-regalo-articulada.yml",
+      "blobSha": "fb8469cd1ad1df422fac61016d2282b8dcf6ef8b",
+      "id": "caja-regalo-articulada",
+      "slug": "caja-regalo-articulada",
+      "name": "Caja regalo articulada",
+      "status": "published",
+      "price": {
+        "kind": "on_request"
+      },
+      "inventory": {
+        "mode": "made-to-order"
+      },
+      "categories": ["adornos-y-cajas"],
+      "order": 2,
+      "featured": false,
+      "cover": {
+        "src": "caja-regalo-articulada/cover.webp",
+        "alt": "Simulación de una caja salvia con guiño, lazo rosa y patas articuladas colgando de una repisa",
+        "blobSha": "29968d40fd02bf85baab771f70d070518e332694"
+      }
+    },
+    {
+      "sourcePath": "src/content/products/casita-de-jengibre.yml",
+      "blobSha": "383a85cfecba36749672f72a5cde68c5452172cc",
+      "id": "casita-de-jengibre",
+      "slug": "casita-de-jengibre",
+      "name": "Casita de jengibre para montar",
+      "status": "draft",
+      "price": {
+        "kind": "on_request"
+      },
+      "inventory": {
+        "mode": "made-to-order"
+      },
+      "categories": ["adornos-y-cajas"],
+      "order": null,
+      "featured": false,
+      "cover": {
+        "src": "casita-de-jengibre/cover.webp",
+        "alt": "Simulación de la casita montada con tejado de guirnaldas verdes, puerta roja y base nevada",
+        "blobSha": "9776a99024ca9204472949932295913c589c08e8"
+      }
+    },
+    {
       "sourcePath": "src/content/products/dinosaurio-articulado-3d.yml",
-      "blobSha": "05aa1019bc169b0b28bf53d7dd0b4217b7668ae1",
+      "blobSha": "285d2ea09681f73e60fd97358bb0e79b58562c13",
       "id": "dinosaurio-articulado-3d",
       "slug": "dinosaurio-articulado-3d",
       "name": "Dinosaurio Articulado 3D",
@@ -67,11 +133,33 @@
       }
     },
     {
+      "sourcePath": "src/content/products/galleta-con-gorro.yml",
+      "blobSha": "21e5845e0c470d03af855496a77bc1db6ec21b6b",
+      "id": "galleta-con-gorro",
+      "slug": "galleta-con-gorro",
+      "name": "Galleta con gorro",
+      "status": "draft",
+      "price": {
+        "kind": "on_request"
+      },
+      "inventory": {
+        "mode": "made-to-order"
+      },
+      "categories": ["adornos-y-cajas"],
+      "order": 3,
+      "featured": false,
+      "cover": {
+        "src": "galleta-con-gorro/cover.webp",
+        "alt": "Galleta decorativa con gorro rojo y flor de Pascua",
+        "blobSha": "5781122f43832f751a72cee58ba1bd354797765e"
+      }
+    },
+    {
       "sourcePath": "src/content/products/galleta-de-jengibre-personalizada.yml",
-      "blobSha": "99e50ac7e53083b92af820efc2a8b07a34ee0e04",
+      "blobSha": "9f7ab22cdf21f0d2c0c68c1b13a247c6c4d7ac3d",
       "id": "galleta-de-jengibre-personalizada",
       "slug": "galleta-de-jengibre-personalizada",
-      "name": "Adorno galleta de jengibre personalizada",
+      "name": "Galleta de jengibre personalizada",
       "status": "published",
       "price": {
         "kind": "fixed",
@@ -81,18 +169,62 @@
       "inventory": {
         "mode": "made-to-order"
       },
-      "categories": ["packs-personalizados"],
+      "categories": ["adornos-y-cajas", "packs-personalizados"],
+      "order": 3,
+      "featured": false,
+      "cover": {
+        "src": "galleta-de-jengibre-personalizada/cover-5ba36a4b3c27.jpg",
+        "alt": "Colgante con forma de galleta de jengibre, se personaliza con el nombre que quieras en cada galleta. Incluye presentación con envoltorio en papel celofán, tarjeta y cuerda.",
+        "blobSha": "b5ef61701abb78f328c6ec4106a1a9786c4022d2"
+      }
+    },
+    {
+      "sourcePath": "src/content/products/galleta-de-navidad-con-nombre.yml",
+      "blobSha": "7ad58f8d8f91da39031e016ea2bffa9e5c1d6e56",
+      "id": "galleta-de-navidad-con-nombre",
+      "slug": "galleta-de-navidad-con-nombre",
+      "name": "Galleta de Navidad con nombre en relieve",
+      "status": "draft",
+      "price": {
+        "kind": "on_request"
+      },
+      "inventory": {
+        "mode": "made-to-order"
+      },
+      "categories": ["adornos-y-cajas"],
       "order": null,
       "featured": false,
       "cover": {
-        "src": "galleta-de-jengibre-personalizada/cover-ab45864c755a.jpg",
-        "alt": "Colgante con forma de galleta de jengibre, se personaliza con el nombre que quieras en cada galleta. Incluye presentación con envoltorio en papel celofán, tarjeta y cuerda.",
-        "blobSha": "02053821a16e2713277e04df98efaa06da5231d9"
+        "src": "galleta-de-navidad-con-nombre/cover.webp",
+        "alt": "Adornos de Ester con lazo rosa y de Leo sin lazo sobre una tarjeta de Navidad",
+        "blobSha": "9aad9086c5146191d09e45c3d1a320d5a41d6bba"
+      }
+    },
+    {
+      "sourcePath": "src/content/products/galleta-fina-con-nombre.yml",
+      "blobSha": "e54c5b69766fef81ce2c8d7c7e8094614be7435f",
+      "id": "galleta-fina-con-nombre",
+      "slug": "galleta-fina-con-nombre",
+      "name": "Galleta fina",
+      "status": "published",
+      "price": {
+        "kind": "on_request"
+      },
+      "inventory": {
+        "mode": "made-to-order"
+      },
+      "categories": ["adornos-y-cajas"],
+      "order": 1,
+      "featured": false,
+      "cover": {
+        "src": "galleta-de-navidad-con-nombre/cover.webp",
+        "alt": "Adornos de Ester con lazo rosa y de Leo sin lazo sobre una tarjeta de Navidad",
+        "blobSha": "9aad9086c5146191d09e45c3d1a320d5a41d6bba"
       }
     },
     {
       "sourcePath": "src/content/products/halloween.yml",
-      "blobSha": "63e6904bed691a50167ec1a84fec0a589db2f3c2",
+      "blobSha": "8472bf042616a9980f803c8cfaa6b40af870a32d",
       "id": "halloween",
       "slug": "halloween",
       "name": "Tres en Raya Halloween 🎃 👻",
@@ -188,7 +320,7 @@
     },
     {
       "sourcePath": "src/content/products/kit-erizos-pinta-lava-y-vuelve-a-pintar.yml",
-      "blobSha": "63c8fbc8a9965509c1eef37db6739606d531ba38",
+      "blobSha": "8fbf6bb88c597e474deb02663e71f502a3011591",
       "id": "kit-erizos-pinta-lava-y-vuelve-a-pintar",
       "slug": "kit-erizos-pinta-lava-y-vuelve-a-pintar",
       "name": "Kit Erizos pinta, lava y vuelve a pintar!",
@@ -284,7 +416,7 @@
     },
     {
       "sourcePath": "src/content/products/lamina-y-marco.yml",
-      "blobSha": "aaa2a66196993b7c33b7a82f754e1a74ad36e682",
+      "blobSha": "46ac2d9cc4c037f68431e7eede57b315360091e8",
       "id": "lamina-y-marco",
       "slug": "lamina-y-marco",
       "name": "Lámina y marco 13*18",
@@ -308,7 +440,7 @@
     },
     {
       "sourcePath": "src/content/products/libreta-carrusel.yml",
-      "blobSha": "bb4c56bf501a25c2e4ae66158462c150306268f2",
+      "blobSha": "3ff75cda7c2e62b36b170a126bd91a95f0958686",
       "id": "libreta-carrusel",
       "slug": "libreta-carrusel",
       "name": "Libretas Recordatorio",
@@ -326,7 +458,7 @@
       "featured": false,
       "cover": {
         "src": "libreta-carrusel/cover-278e9002073e.jpg",
-        "alt": "Libreta recordatorio evento",
+        "alt": "Libreta recordatorio de carrusel para eventos",
         "blobSha": "e8b9a311c32fca89a977844890ccd3e4dde9b621"
       }
     },
@@ -352,6 +484,28 @@
         "src": "libreta-personalizada-a5/cover-d9427768a77e.jpg",
         "alt": "Libreta Personalizada",
         "blobSha": "f8e56587bfb75933b874ee07d40ac5b6456fa34d"
+      }
+    },
+    {
+      "sourcePath": "src/content/products/mi-primera-navidad.yml",
+      "blobSha": "1709e8fc07204687a2243f1f22795f3ec254e0a5",
+      "id": "mi-primera-navidad",
+      "slug": "mi-primera-navidad",
+      "name": "Mi primera Navidad",
+      "status": "published",
+      "price": {
+        "kind": "on_request"
+      },
+      "inventory": {
+        "mode": "made-to-order"
+      },
+      "categories": ["adornos-y-cajas"],
+      "order": 4,
+      "featured": false,
+      "cover": {
+        "src": "mi-primera-navidad/cover.webp",
+        "alt": "Simulación de los tres adornos a elegir, estrella de Vega, carrito de Sofía y bebé de Nico",
+        "blobSha": "250f81d53b44c5b9733d22830e86baa122a44ac1"
       }
     },
     {
@@ -404,7 +558,7 @@
     },
     {
       "sourcePath": "src/content/products/percha-luna-personalizada.yml",
-      "blobSha": "e37bcd09f21eacc35feeb8117907921b991c3ed4",
+      "blobSha": "bba0cbe162434aa9c4b2b8bb7120b77c96a7d570",
       "id": "percha-luna-personalizada",
       "slug": "percha-luna-personalizada",
       "name": "Percha Luna personalizada",
@@ -421,9 +575,9 @@
       "order": null,
       "featured": true,
       "cover": {
-        "src": "percha-luna-personalizada/cover-48ffc06ce8b6.jpg",
-        "alt": "Percha Luna personalizada",
-        "blobSha": "96095fbe2b0b3acacf35af1e89fb683ffce36745"
+        "src": "percha-luna-personalizada/cover-215bc84c6cb3.jpg",
+        "alt": "Percha de color crema con luna rosa dormida, tres estrellas amarillas y el nombre Emma en relieve",
+        "blobSha": "2fec999c3b015a687337a52a295549256cdb446e"
       }
     },
     {
@@ -452,7 +606,7 @@
     },
     {
       "sourcePath": "src/content/products/tarta-de-panales-navidena.yml",
-      "blobSha": "cb336e7d4bd1f1150ae20010ba268cd4a10c5b3d",
+      "blobSha": "c7f0bc5ab134fb8f6d1559429db6f3603c5604bd",
       "id": "tarta-de-panales-navidena",
       "slug": "tarta-de-panales-navidena",
       "name": "Tarta de pañales Navideña",
@@ -476,7 +630,7 @@
     },
     {
       "sourcePath": "src/content/products/tarta-de-panales-personalizada.yml",
-      "blobSha": "1a03f169ce197dd0fee69f96ab2154152c64e1ed",
+      "blobSha": "eb0c0d812aced0f033994231500cbf62709fe123",
       "id": "tarta-de-panales-personalizada",
       "slug": "tarta-de-panales-personalizada",
       "name": "Tartas de pañales",
@@ -490,16 +644,27 @@
         "mode": "made-to-order"
       },
       "categories": ["tartas-de-panales"],
-      "order": 10,
+      "order": 0,
       "featured": false,
       "cover": {
         "src": "tarta-de-panales-personalizada/cover-d863000a03f3.jpg",
-        "alt": "Tartas de pañales",
+        "alt": "Tarta de pañales Minnie con nombre y lazo rosa",
         "blobSha": "7dd12ede3ec7bb7f33962e8c791fc4bd91e3c040"
       }
     }
   ],
   "taxonomies": [
+    {
+      "sourcePath": "src/content/categories/adornos-y-cajas.yml",
+      "blobSha": "93544795da6cef069cb5a02e0256c02f142a0325",
+      "collection": "categories",
+      "id": "adornos-y-cajas",
+      "slug": "adornos-y-cajas",
+      "name": "Adornos y cajas",
+      "summary": "Recuerdos para colgar y cajas para llenar de sorpresas.",
+      "status": "published",
+      "order": 50
+    },
     {
       "sourcePath": "src/content/categories/laminas-personalizadas.yml",
       "blobSha": "dc6bfc3fa0a1a01db95805413929f097671bf04d",
@@ -589,6 +754,17 @@
       "order": 10
     },
     {
+      "sourcePath": "src/content/occasions/navidad.yml",
+      "blobSha": "315ccbf0266ba40822767bad7480e523acaaf3c1",
+      "collection": "occasions",
+      "id": "navidad",
+      "slug": "navidad",
+      "name": "Navidad",
+      "summary": "Adornos con nombre y cajas para sorprender en Navidad.",
+      "status": "published",
+      "order": 5
+    },
+    {
       "sourcePath": "src/content/recipients/alguien-especial.yml",
       "blobSha": "c97de7425f0c53e1cb92fdfb93affa2134d9ef41",
       "collection": "recipients",
@@ -622,5 +798,5 @@
       "order": 20
     }
   ],
-  "generatedAt": "2026-12-07T03:16:50.562717Z"
+  "generatedAt": "2026-12-17T20:57:05.017Z"
 }

@@ -1,7 +1,11 @@
 ---
+import { cakeSpotlight } from '../../content/home/hero';
+import { routes } from '../../lib/catalog/domain/routes';
+import { loadCatalog } from '../../lib/catalog/source';
+import { findPublishedProductBySlug } from '../../lib/catalog/domain/queries';
 import {
   isCurrentNavigationPath,
-  primaryNavigation,
+  mobileNavigation as primaryNavigation,
 } from '../../config/navigation';
 import { withBasePath, withoutBasePath } from '../../lib/site/urls';
 
@@ -10,18 +14,28 @@ interface Props {
 }
 
 const { currentPath } = Astro.props;
+const cake = findPublishedProductBySlug(
+  await loadCatalog(),
+  cakeSpotlight.slug,
+);
 const routePath = withoutBasePath(currentPath, import.meta.env.BASE_URL);
 ---
 
 <nav class="mobile-navigation" aria-label="Navegación móvil">
   <ul>
     {
-      primaryNavigation.map((item, index) => {
+      primaryNavigation.map((entry, index) => {
+        const item =
+          index === 2 && cake
+            ? { label: 'Mi tarta', href: routes.product(cake.slug) }
+            : entry;
         const isCurrent = isCurrentNavigationPath(routePath, item.href);
 
         return (
           <li>
             <a
+              data-my-cake={index === 2 && cake ? '' : undefined}
+              data-choose={index === 2 && !cake ? true : undefined}
               href={withBasePath(item.href, import.meta.env.BASE_URL)}
               aria-current={isCurrent ? 'page' : undefined}
             >
@@ -34,31 +48,23 @@ const routePath = withoutBasePath(currentPath, import.meta.env.BASE_URL);
                 )}
                 {index === 1 && (
                   <svg viewBox="0 0 24 24" focusable="false">
-                    <path d="M5 8.5h14l1 12H4l1-12Z" />
-                    <path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2" />
-                    <path d="M9.5 13.5c.7 1 1.5 1.5 2.5 1.5s1.8-.5 2.5-1.5" />
+                    <path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13" />
+                    <path d="M12 8C1 8 6 -4 12 8c6-12 11 0 0 0Z" />
                   </svg>
                 )}
                 {index === 2 && (
                   <svg viewBox="0 0 24 24" focusable="false">
-                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    <path d="M3 19 16 6l3 3L6 22zM4 3v6M1 6h6M19 15v6m-3-3h6M16 1v3m-2-1h4" />
                   </svg>
                 )}
                 {index === 3 && (
                   <svg viewBox="0 0 24 24" focusable="false">
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M7 3v4M17 3v4M3 10h18" />
-                    <path d="m8 15 2.5 2.5L16 12" />
+                    <path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z" />
                   </svg>
                 )}
                 {index === 4 && (
                   <svg viewBox="0 0 24 24" focusable="false">
-                    <circle cx="12" cy="8" r="3.5" />
-                    <path d="M5 21v-2.5A5.5 5.5 0 0 1 10.5 13h3a5.5 5.5 0 0 1 5.5 5.5V21" />
-                    <path d="M18.5 7.5c1-1.6 3.5-.9 3.5.9 0 1.5-3.5 3.2-3.5 3.2S15 9.9 15 8.4c0-1.8 2.5-2.5 3.5-.9Z" />
+                    <path d="M4 17A10 10 0 1 1 9 21L2 22ZM8 10h8m-8 4h6" />
                   </svg>
                 )}
               </span>

@@ -1,0 +1,36 @@
+id: adorno-tarta-con-luna
+slug: adorno-tarta-con-luna
+status: draft
+name: Adorno de tarta con luna
+summary: Una pequeña tarta de tres pisos con una luna dormida y su nombre en relieve.
+description: |-
+  Un recuerdo para acompañar una tarta de pañales o colgar en el árbol por su anilla. La luna amarilla descansa sobre tres pisos de color rosa y marfil, con dos pequeños lazos.
+
+  Mide aproximadamente 7,7 × 8,9 cm con la anilla y tiene 4 mm de grosor. Es un adorno decorativo, no comestible.
+categories:
+  - adornos-y-cajas
+occasions:
+  - navidad
+  - nacimiento
+  - baby-shower
+recipients:
+  - bebe
+  - alguien-especial
+price:
+  kind: on_request
+media:
+  cover:
+    src: adorno-tarta-con-luna/cover.webp
+    alt: Simulación de un adorno de tarta rosa y marfil con una luna amarilla y el nombre Emma
+    rights:
+      owner: Luna
+      licenseOrPermission: Simulación para revisión interna del borrador.
+      evidence: Imagen generada a partir de las referencias del taller. Pendiente de validar la pieza impresa y su uso en catálogo.
+customization:
+  kind: available
+  options:
+    - Nombre en relieve
+  description: El nombre se coloca en el piso inferior de la tarta.
+featured: false
+inventory:
+  mode: made-to-order

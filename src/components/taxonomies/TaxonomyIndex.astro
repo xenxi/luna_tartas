@@ -4,17 +4,16 @@ import type { MediaProjection } from '../catalog/types';
 import CardList from '../patterns/CardList.astro';
 import ContentSection from '../patterns/ContentSection.astro';
 import TaxonomyCard from '../catalog/TaxonomyCard.astro';
-import CatalogHero from '../catalog/CatalogHero.astro';
+import ResponsiveMedia from '../catalog/ResponsiveMedia.astro';
 import CategoryBenefits from './CategoryBenefits.astro';
 import CustomIdeaCta from '../home/CustomIdeaCta.astro';
-import { catalogImageMap } from '../catalog/catalog-images';
-import { buildMediaProjection } from '../catalog/media-projection';
 import { catalogPageContent } from '../../content/catalog-pages';
 import { routes } from '../../lib/catalog/domain/routes';
 import { projectTaxonomyIndex } from './taxonomy-listing';
-import Breadcrumb from '../navigation/Breadcrumb.astro';
+import SectionHero from '../sky/SectionHero.astro';
 import { taxonomyIndexBreadcrumb } from '../../lib/seo/navigation';
 import './taxonomies.css';
+import './taxonomy-cards.css';
 
 interface Props {
   catalog: Catalog;
@@ -24,9 +23,7 @@ interface Props {
   sectionTitle: string;
   sectionIntro: string;
   itemLabel: string;
-  heroMedia?: MediaProjection;
-  heroVariant?: 'split' | 'full-bleed';
-  heroMobileObjectPosition?: string;
+  heroMedia: MediaProjection;
   class?: string;
   cardActionLabel?: string;
 }
@@ -39,39 +36,25 @@ const {
   sectionTitle,
   sectionIntro,
   itemLabel,
-  heroMedia: customHeroMedia,
-  heroVariant = 'split',
-  heroMobileObjectPosition,
+  heroMedia,
   class: className,
   cardActionLabel,
 } = Astro.props;
 const listing = projectTaxonomyIndex(catalog, kind, itemLabel);
-const heroSource = listing.items.find((item) => item.mediaSource)?.mediaSource;
-const heroImage = heroSource && catalogImageMap[heroSource.src];
-const catalogHeroMedia =
-  heroSource && heroImage
-    ? await buildMediaProjection(heroImage, heroSource.alt, {
-        widths: [480, 720, 960, 1200],
-        sizes: '(min-width: 48rem) min(54vw, 52rem), calc(100vw - 2rem)',
-      })
-    : undefined;
-const heroMedia = customHeroMedia ?? catalogHeroMedia;
 const heroContent = catalogPageContent.taxonomy[kind];
 ---
 
 <div class:list={['taxonomies-page', className]}>
-  <Breadcrumb items={taxonomyIndexBreadcrumb(kind)} />
-  <CatalogHero
+  <SectionHero
+    breadcrumbs={taxonomyIndexBreadcrumb(kind)}
     eyebrow={heroContent.eyebrow}
     title={title}
     claim={heroContent.claim}
     description={intro}
-    media={heroMedia}
-    variant={heroVariant}
-    mobileObjectPosition={heroMobileObjectPosition}
+    position="100% center"
   >
-    <slot name="hero-decoration" slot="decoration" />
-  </CatalogHero>
+    <ResponsiveMedia media={heroMedia} loading="eager" fetchPriority="high" />
+  </SectionHero>
   {
     listing.items.length > 0 && (
       <ContentSection

@@ -1,0 +1,145 @@
+---
+import { routes } from '../../lib/catalog/domain/routes';
+import { withBasePath } from '../../lib/site/urls';
+import { Picture } from 'astro:assets';
+import type { Catalog } from '../../lib/catalog/domain/model';
+import { cakeSelection } from './cake-selection';
+
+interface Props {
+  catalog: Catalog;
+}
+const cakes = cakeSelection(Astro.props.catalog);
+---
+
+{
+  cakes && cakes.photos.length > 0 && (
+    <section
+      id="tartas"
+      class="newrow four cakes"
+      aria-labelledby="cakes-title"
+    >
+      <div class="newtop">
+        <h2 id="cakes-title">
+          Elige <em>su temática</em>
+        </h2>
+        <a href={withBasePath(routes.products(), import.meta.env.BASE_URL)}>
+          Ver regalos →
+        </a>
+      </div>
+      <div class="newgrid">
+        {cakes.photos.map(({ image, alt, href, label }) => (
+          <a class="newtile" href={href}>
+            <div class="planet">
+              <Picture
+                class="cake-blur"
+                src={image}
+                alt={alt}
+                aria-hidden="true"
+                widths={[80, 120]}
+                sizes="100px"
+                formats={['avif', 'webp']}
+                fallbackFormat="jpg"
+                loading="lazy"
+              />
+              <Picture
+                src={image}
+                alt={alt}
+                widths={[240, 360, 480, 640]}
+                sizes="(max-width:767px) 44vw, (max-width:1440px) 21vw, 300px"
+                formats={['avif', 'webp']}
+                fallbackFormat="jpg"
+                loading="lazy"
+              />
+            </div>
+            <h3>{label}</h3>
+            <b>Personalizar</b>
+          </a>
+        ))}
+      </div>
+      {cakes.themes.length > cakes.photos.length && (
+        <a class="all-themes" data-my-cake href={cakes.href}>
+          Ver las {cakes.themes.length} temáticas →
+        </a>
+      )}
+    </section>
+  )
+}
+<style>
+  .cakes .all-themes {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    min-height: 44px;
+    margin: 22px auto 0;
+    padding: 8px 20px;
+    border-radius: 30px;
+    border: 1px solid #e6c8cf;
+    background: var(--luna-paper);
+    color: var(--luna-berry);
+    font: 700 15px var(--font-body);
+    text-decoration: none;
+  }
+  .cakes .all-themes:hover {
+    border-color: currentColor;
+  }
+  .cakes .planet :global(picture),
+  .cakes .planet :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center 42%;
+  }
+  .cakes .planet :global(picture) {
+    position: absolute;
+    inset: 0;
+  }
+  .cakes .newtile .planet {
+    aspect-ratio: 0.94;
+    border-radius: 50% 50% 22px 22px;
+    overflow: hidden;
+  }
+  .cakes {
+    scroll-margin-top: 18px;
+  }
+  .cakes .newtile {
+    text-align: center;
+  }
+  .cakes .newtile[aria-current] .planet {
+    outline: 3px solid var(--luna-berry);
+    outline-offset: 2px;
+  }
+  .cakes .newtile[aria-current] .planet:after {
+    content: '✦';
+    position: absolute;
+    inset: auto 10px 10px auto;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--luna-berry);
+    color: var(--luna-paper);
+    border: 2px solid currentColor;
+    font-size: 20px;
+  }
+  .cakes .planet :global(img.cake-blur) {
+    object-fit: cover;
+    filter: blur(16px);
+    scale: 1.2;
+  }
+  .cakes .planet :global(picture:last-child) {
+    z-index: 1;
+  }
+  .cakes .planet :global(picture:last-child img) {
+    object-fit: contain;
+    height: 100%;
+  }
+  .cakes h2 {
+    color: var(--inkx);
+  }
+  :global(.home-composition) .cakes {
+    margin-bottom: clamp(36px, 4vw, 70px);
+  }
+</style>

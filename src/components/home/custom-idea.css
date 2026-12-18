@@ -344,3 +344,186 @@
     display: none;
   }
 }
+
+/* One sky for the gift panels on the home page, catalog and product details. */
+@media (min-width: 48rem) {
+  :is(
+    .home-reference,
+    .category-index-page,
+    .taxonomies-page,
+    .taxonomy-landing,
+    .about-cta
+  ) {
+    .custom-idea {
+      --banner-unit: min(0.109409vw, 1.5755px);
+      --cta-height: max(16rem, calc(195 * var(--banner-unit)));
+      --art-left: 41%;
+      margin-top: clamp(2rem, 4vw, 4rem);
+      padding: 0 0 calc(0.55 * var(--footer-wave-space));
+    }
+    .custom-idea__panel {
+      border-radius: calc(11 * var(--banner-unit));
+    }
+    .custom-idea__copy {
+      width: 40%;
+      block-size: 100%;
+      justify-content: center;
+      margin: 0 0 0 calc(54 * var(--banner-unit));
+    }
+    .custom-idea__copy h2 {
+      font-size: calc(26 * var(--banner-unit));
+      white-space: nowrap;
+      text-wrap: nowrap;
+    }
+    .custom-idea__copy > p {
+      font-size: max(0.92rem, calc(11.5 * var(--banner-unit)));
+      max-width: min(34ch, 100%);
+      margin-top: calc(10 * var(--banner-unit));
+      line-height: 1.4;
+    }
+    .custom-idea__action {
+      margin-top: calc(11 * var(--banner-unit));
+    }
+    .custom-idea__action .action-link {
+      min-block-size: max(44px, calc(35 * var(--banner-unit)));
+      padding: calc(8 * var(--banner-unit)) calc(18 * var(--banner-unit));
+      font-size: max(0.9rem, calc(11 * var(--banner-unit)));
+    }
+    .custom-idea__whatsapp-icon {
+      order: -1;
+    }
+    .custom-idea__art-picture {
+      inset-block: 0;
+      block-size: 100%;
+      inline-size: 59%;
+      mask-image: linear-gradient(
+        90deg,
+        transparent 7%,
+        black 25%,
+        black 51%,
+        transparent 79%
+      );
+    }
+    .custom-idea__art {
+      inline-size: 100%;
+      object-position: 53% center;
+    }
+    .custom-idea__moon {
+      display: none;
+    }
+    .custom-idea__reference-note {
+      display: block;
+      position: absolute;
+      z-index: 3;
+      top: calc(23 * var(--banner-unit));
+      right: calc(23 * var(--banner-unit));
+      font: 400 calc(21 * var(--banner-unit))/1.05 var(--font-script);
+      text-align: center;
+      transform: rotate(-12deg);
+    }
+    .custom-idea__reference-note span {
+      display: block;
+      color: var(--color-accent);
+      font-size: calc(34 * var(--banner-unit));
+    }
+    .custom-idea__reference-flowers {
+      display: block;
+      position: absolute;
+      z-index: 3;
+      right: calc(-13 * var(--banner-unit));
+      bottom: calc(-15 * var(--banner-unit));
+      width: calc(77 * var(--banner-unit));
+      pointer-events: none;
+    }
+  }
+}
+.gift-banner {
+  --gift-ink: var(--luna-plum);
+  --gift-accent: var(--luna-wine);
+  --gift-cloud: url('../../assets/sky/clouds-day.webp');
+  color: var(--gift-ink);
+}
+.gift-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    url('../../assets/sky/star.webp') 47% 6% / clamp(28px, 3vw, 48px) auto
+      no-repeat,
+    url('../../assets/sky/glass.webp') 39% 85% / 25px auto no-repeat,
+    var(--gift-cloud) left bottom / 100% 30% no-repeat;
+}
+.gift-banner .custom-idea__copy h2,
+.gift-banner .products-idea__eyebrow {
+  color: var(--gift-accent);
+}
+.gift-banner .custom-idea__copy > p,
+.products-page .gift-banner .products-idea__copy > p:not([class]),
+.products-page .gift-banner h2 {
+  color: var(--gift-ink);
+}
+.gift-banner .custom-idea__action .action-link,
+.products-page .gift-banner .action-link {
+  background: var(--luna-berry);
+  border: 1px solid var(--luna-berry);
+  color: var(--luna-paper);
+  box-shadow: var(--luna-label-shadow);
+}
+.gift-banner .custom-idea__action .action-link:is(:hover, :focus-visible),
+.products-page .gift-banner .action-link:is(:hover, :focus-visible) {
+  background: var(--luna-wine);
+}
+[data-sky='night'] .gift-banner {
+  --gift-ink: var(--luna-moonlight);
+  --gift-accent: var(--luna-pink);
+  --gift-cloud: url('../../assets/sky/clouds-night.webp');
+  background: var(--luna-dusk);
+}
+[data-sky='night']
+  .gift-banner
+  :is(.custom-idea__background-picture, .products-idea__background-picture) {
+  opacity: 0.08;
+}
+[data-sky='night'] .gift-banner .custom-idea__reference-note,
+[data-sky='night'] .gift-banner h2 span {
+  color: var(--gift-ink);
+}
+@media (max-width: 47.99rem) {
+  .custom-idea__panel.gift-banner {
+    height: auto;
+    min-height: 17rem;
+    display: grid;
+    align-content: center;
+  }
+  .gift-banner::after {
+    background:
+      url('../../assets/sky/star.webp') 64% 7% / 32px auto no-repeat,
+      var(--gift-cloud) left bottom / 100% 19% no-repeat;
+    z-index: 2;
+  }
+  .gift-banner .custom-idea__art-picture {
+    inset: 0 0 0 auto;
+    inline-size: 58%;
+    mask-image: linear-gradient(90deg, transparent 19%, black 57%);
+  }
+  .gift-banner .custom-idea__art {
+    inline-size: 100%;
+    object-position: 45% center;
+  }
+  .gift-banner .custom-idea__copy {
+    height: auto;
+    justify-content: center;
+    inline-size: 55%;
+    margin-inline-start: 5%;
+    padding-block: 1.65rem 2.85rem;
+  }
+  .gift-banner .custom-idea__copy h2 {
+    font-size: clamp(1.55rem, 7vw, 2.1rem);
+  }
+  .gift-banner .custom-idea__action .action-link {
+    padding-inline: 0.7rem;
+    font-size: 0.83rem;
+  }
+}

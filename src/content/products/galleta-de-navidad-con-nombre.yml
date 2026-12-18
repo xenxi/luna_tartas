@@ -1,0 +1,53 @@
+id: galleta-de-navidad-con-nombre
+slug: galleta-de-navidad-con-nombre
+status: draft
+name: Galleta de Navidad con nombre en relieve
+summary: Un adorno para el árbol con tu nombre entre las manos. Elige la galleta con lazo rosa o sin lazo.
+description: |-
+  Una para cada persona de la familia. Puedes colgarlas del árbol por la anilla o usarlas para señalar de quién es cada regalo.
+  Cada figura se imprime en 3D en PLA, con base marrón oscuro, acabado color canela y nombre blanco en relieve. Es un adorno decorativo, no comestible.
+  Medidas aproximadas sin cordón, incluida la anilla: 6,1 cm de ancho y 8,1 cm de alto sin lazo o 8,2 cm con lazo. El cuerpo tiene 4 mm de grosor y las letras añaden unos 2 mm.
+categories:
+  - adornos-y-cajas
+occasions:
+  - navidad
+recipients:
+  - alguien-especial
+price:
+  kind: on_request
+media:
+  cover:
+    src: galleta-de-navidad-con-nombre/cover.webp
+    alt: Adornos de Ester con lazo rosa y de Leo sin lazo sobre una tarjeta de Navidad
+    rights:
+      owner: Luna
+      licenseOrPermission: Fotografías aportadas para el borrador del catálogo de Luna.
+      evidence: Solicitud del 17 de diciembre de 2026. Retoque local de la textura de impresión.
+  gallery:
+    - src: galleta-de-navidad-con-nombre/familia.webp
+      alt: Galletas de la familia con los nombres de mamá y papá en primer plano
+      rights:
+        owner: Luna
+        licenseOrPermission: Fotografías aportadas para el borrador del catálogo de Luna.
+        evidence: Solicitud del 17 de diciembre de 2026. Retoque local de la textura de impresión.
+    - src: galleta-de-navidad-con-nombre/grupo.webp
+      alt: Adornos con lazo rosa y letras blancas junto al cordón para colgarlos
+      rights:
+        owner: Luna
+        licenseOrPermission: Fotografías aportadas para el borrador del catálogo de Luna.
+        evidence: Solicitud del 17 de diciembre de 2026. Retoque local de la textura de impresión.
+    - src: galleta-de-navidad-con-nombre/papa.webp
+      alt: Detalle del nombre en relieve en la galleta de papá sin lazo
+      rights:
+        owner: Luna
+        licenseOrPermission: Fotografías aportadas para el borrador del catálogo de Luna.
+        evidence: Solicitud del 17 de diciembre de 2026. Retoque local de la textura de impresión.
+customization:
+  kind: available
+  options:
+    - Nombre en letras blancas en relieve
+    - Con lazo rosa o sin lazo
+  description: Indica el nombre con sus tildes y el acabado que quieres para cada galleta. Ajustamos el tamaño de las letras al espacio entre las manos.
+featured: false
+inventory:
+  mode: made-to-order

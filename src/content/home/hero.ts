@@ -1,18 +1,60 @@
 import { routes } from '../../lib/catalog/domain/routes';
 import { whatsappConfig } from '../../config/contact';
 
+export const cakeSpotlight = {
+  slug: 'tarta-de-panales-personalizada',
+  christmas: 'tarta-de-panales-navidena',
+  // Keep the original #foto-N links when Studio changes the cover or order.
+  photoIds: {
+    'tartas/tarta-rosa-detalle.png': [2],
+    'tartas/tarta-stitch-completa.png': [3],
+    'tarta-de-panales-personalizada/gallery-0ab50cc729b0.jpg': [4],
+    'tarta-de-panales-personalizada/gallery-343c74deb89a.jpg': [1, 5],
+    'tarta-de-panales-personalizada/gallery-d4bb7f374f0e.jpg': [6],
+    'tarta-de-panales-personalizada/gallery-c48c463b357c.jpg': [7],
+    'tarta-de-panales-personalizada/gallery-9fd27b911ba6.jpg': [8],
+    'tarta-de-panales-personalizada/cover-d863000a03f3.jpg': [9],
+    'tarta-de-panales-personalizada/gallery-02c144794634.jpg': [10],
+    'tarta-de-panales-personalizada/gallery-5d1e0bdb62b6.jpg': [11],
+  },
+  designs: [
+    { file: 'gallery-d4bb7f374f0e.jpg', label: 'Dumbo' },
+    { file: 'gallery-0ab50cc729b0.jpg', label: 'Mickey' },
+    {
+      file: 'cover-343c74deb89a.jpg',
+      label: 'Dulce',
+      duplicate: 'gallery-343c74deb89a.jpg',
+    },
+    { file: 'gallery-9fd27b911ba6.jpg', label: 'Winnie the Pooh' },
+    { file: 'tarta-stitch-completa.png', label: 'Lilo y Stitch' },
+    { file: 'cover-d863000a03f3.jpg', label: 'Minnie' },
+    { file: 'gallery-02c144794634.jpg', label: 'Campanilla' },
+    { file: 'gallery-5d1e0bdb62b6.jpg', label: 'Pokémon' },
+    { file: 'gallery-c48c463b357c.jpg', label: 'Minnie', detail: true },
+    { file: 'tarta-rosa-detalle.png', label: 'Minnie', detail: true },
+  ],
+  title: 'Tu tarta de pañales',
+  cardTitle: 'Tarta de pañales',
+  dedication: 'Que nunca te falten estrellas para pedir deseos.',
+  companions: [
+    'lamina-y-marco',
+    'tarjeta-felicitacion-personalizada-a6',
+    'libreta-personalizada-a5',
+    'percha-luna-personalizada',
+  ],
+} as const;
+
 export const heroContent = Object.freeze({
-  eyebrow: 'REGALOS QUE CUENTAN HISTORIAS',
-  heading: Object.freeze(['Pequeños detalles', 'para momentos']),
-  claim: 'grandes ♡',
+  eyebrow: 'Tartas de pañales · Linares',
+  heading: Object.freeze(['La bienvenida de Luna', 'para ti']),
+  claim: 'Entrega en Linares y envíos',
   signature: 'La magia está en los detalles',
   copy: Object.freeze([
-    'Regalos personalizados, hechos a mano y con mucho cariño',
-    'para celebrar todo lo que importa.',
+    'Elige una temática y crea una bienvenida tan especial como tu bebé.',
   ]),
   primaryAction: Object.freeze({
-    label: 'Descubrir regalos',
-    href: routes.products(),
+    label: 'Elegir mi tarta',
+    href: '#tartas',
   }),
   secondaryAction: Object.freeze({
     label: 'Cuéntanos tu idea',
@@ -45,7 +87,7 @@ export const heroContent = Object.freeze({
     }),
   ]),
   image: Object.freeze({
-    alt: 'Tarta de pañales artesanal con cintas de yute, flores en tonos pastel y un hada de alas transparentes.',
+    alt: 'Tarta de pañales artesanal con flores en tonos pastel y un conejito de peluche.',
     author: 'Luna',
     rights: 'Publication rights confirmed by the original author and owner.',
   }),

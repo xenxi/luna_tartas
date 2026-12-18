@@ -13,6 +13,14 @@ export const primaryNavigation: readonly NavigationItem[] = Object.freeze([
   { label: 'Para regalar', href: routes.taxonomyIndex('recipient') },
 ]);
 
+export const mobileNavigation: readonly NavigationItem[] = Object.freeze([
+  { label: 'Inicio', href: routes.home() },
+  { label: 'Regalos', href: routes.products() },
+  { label: 'Elegir', href: routes.taxonomyIndex('occasion') },
+  { label: 'Favoritos', href: routes.favorites() },
+  { label: 'Contacto', href: routes.contact() },
+]);
+
 export function isCurrentNavigationPath(
   currentPath: string,
   destination: string,

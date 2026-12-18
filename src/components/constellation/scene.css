@@ -1,0 +1,632 @@
+:root {
+  --inkx: #332039;
+  --rx: #9b1d49;
+}
+.planet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  color: #362236;
+  --top: #96bee2;
+  --low: #ffdbc0;
+  --pine: #64839f;
+}
+.planet.hat {
+  --top: #70aaa6;
+  --low: #fff0cf;
+  --pine: #3a857b;
+}
+.planet.fine {
+  --top: #f5b2b5;
+  --low: #ffe1b9;
+  --pine: #b85769;
+}
+.planet.star {
+  --top: #99c2ea;
+  --low: #ffe2d6;
+  --pine: #6d88ae;
+}
+.planet.box {
+  --top: #508b80;
+  --low: #ffe3e4;
+  --pine: #b55d76;
+  --box-wrap: #abd4bf;
+  --box-side: #508b80;
+  --box-face: #254c44;
+  --box-bow: #ffa7b5;
+  --box-light: #ffe3e4;
+  --box-shade: #d96b82;
+}
+.planet .model {
+  position: absolute;
+  inset: 6% 7% 9%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-6deg);
+  filter: drop-shadow(3px 12px 11px #5a292349);
+}
+.planet .model > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.planet.box .model {
+  transform: rotate(3deg);
+  inset: 14% 11% 11%;
+}
+.planet.star .model {
+  inset: 12% 13%;
+  transform: rotate(7deg);
+}
+.planet:not(.box) .model:before {
+  content: '';
+  position: absolute;
+  bottom: 93%;
+  left: 50%;
+  height: 42%;
+  width: 3px;
+  background: repeating-linear-gradient(45deg, #c9894f 0 3px, #fff1bc 3px 5px);
+  box-shadow: 0 1px 3px #8e614788;
+}
+
+.moon-picture .planet .model {
+  inset: 4% 12% 11% 8%;
+  transform: rotate(-3deg);
+}
+.moon-picture .planet.box .model {
+  inset: 10% 12% 12% 8%;
+}
+.moon-copy .moon-description {
+  max-width: 90%;
+}
+.home-composition .moon-copy .moon-description span {
+  display: inline;
+}
+.moon-turns a strong {
+  font-size: 0.77em;
+  font-weight: 650;
+}
+.luna-cards .pin {
+  position: absolute;
+  right: 5%;
+  width: 35%;
+  height: 90%;
+  top: 5%;
+  filter: drop-shadow(1px 4px 5px #a95f5638);
+  transform: rotate(9deg);
+}
+.luna-cards .pin svg {
+  width: 100%;
+  height: 100%;
+}
+.luna-cards a:first-child {
+  background: linear-gradient(130deg, #fff1d2, #f8cabe);
+}
+.newrow {
+  width: min(87.5%, 1260px);
+  margin: 0 auto 2.8rem;
+}
+.newtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.55rem;
+}
+.newrow h2 {
+  font:
+    400 clamp(36px, 3vw, 48px)/1.1 'Times New Roman',
+    serif;
+  letter-spacing: -0.04em;
+}
+.newrow em {
+  font: 650 1.18em/1 Caveat;
+  color: var(--rx);
+}
+.newtop a {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--rx);
+}
+.newgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+.newtile {
+  color: #332039;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+  min-width: 0;
+}
+.newtile .planet {
+  aspect-ratio: 1.36;
+  height: auto;
+  border-radius: 50% 50% 18px 18px/44% 44% 18px 18px;
+  box-shadow: 0 6px 20px #84343f14;
+}
+.newtile .planet img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--photo-focus, 50%);
+}
+.newtile .planet:after,
+.newitem .planet:after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: inherit;
+  border: 1px dashed #fff8f1bf;
+  pointer-events: none;
+}
+.newtile h3 {
+  margin: 18px 0 5px;
+  font:
+    400 clamp(23px, 2vw, 30px)/1.1 'Times New Roman',
+    serif;
+  letter-spacing: -0.035em;
+}
+.newtile b {
+  color: var(--rx);
+  font-size: 15px;
+}
+.newtile b:after {
+  content: '  →';
+}
+.products-page .newitem .planet {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.products-page .newitem .catalog-card__media {
+  aspect-ratio: 1.13;
+}
+.newitem .catalog-card__media:before {
+  content: '✦  Nuevo';
+  position: absolute;
+  z-index: 2;
+  bottom: 11%;
+  left: 6%;
+  color: #882148;
+  font: 700 12px/1.3 var(--font-body);
+  letter-spacing: 0.01em;
+  border-radius: 2rem;
+  padding: 6px 12px;
+  background: #fff9ed;
+  box-shadow: 0 3px 13px #7f513826;
+}
+
+body .garland {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: clamp(100px, 9vw, 160px);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 5px #ffbd52);
+  opacity: 0.88;
+  z-index: 0;
+}
+body .shop-intro .garland,
+body .product-detail__hero > .garland {
+  height: clamp(78px, 6.5vw, 110px);
+  opacity: 0.65;
+}
+.planet .snowworld {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+[data-sky='night'] .planet .snowworld {
+  --top: #263c74 !important;
+  --low: #d997b9 !important;
+  --pine: #354570 !important;
+}
+[data-sky='night'] .planet.hat .snowworld {
+  --top: #144a60 !important;
+  --low: #9fabc3 !important;
+  --pine: #2c6071 !important;
+}
+[data-sky='night'] .planet.star .snowworld {
+  --top: #373a7a !important;
+  --low: #88bdda !important;
+}
+.planet .powder {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at 42% 102%, #fff5ed9c, transparent 17%),
+    radial-gradient(ellipse at 45% 50%, transparent 62%, #fffff17a 99%);
+}
+.planet .powder:before,
+.planet .powder:after {
+  content: '';
+  position: absolute;
+  inset: 11% 3% auto auto;
+  border-left: 3px solid white;
+  width: 13%;
+  height: 10%;
+  border-radius: 100%;
+  opacity: 0.64;
+  transform: rotate(46deg);
+  filter: blur(1px);
+}
+.planet .powder:after {
+  inset: 24% auto auto 7%;
+  transform: rotate(15deg);
+  height: 23%;
+}
+.planet .model {
+  filter: drop-shadow(4px 11px 8px #723f3a47);
+}
+.planet.fine .model {
+  inset: 5% 7% 11%;
+  transform: rotate(-5deg);
+}
+.planet.hat .model {
+  inset: 4% 5% 10%;
+}
+.moon-picture .planet.fine .model {
+  inset: 2% 12% 9% 5%;
+}
+.planet.fine .model:before {
+  bottom: 94%;
+  left: 50%;
+}
+.planet.box .model {
+  inset: 14% 12% 10%;
+}
+.pix {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #fffddd;
+  font: normal 25px/1 serif;
+  z-index: 8;
+  pointer-events: none;
+  text-shadow:
+    0 0 6px #ffc545,
+    0 0 14px #ffe478;
+}
+.planet .model .finen {
+  paint-order: stroke;
+  letter-spacing: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planet .powder {
+    animation: dust 5s ease-in-out infinite alternate;
+  }
+  .planet .model > svg {
+    animation: appear 0.38s ease-out both;
+  }
+  .garland {
+    animation: gleam 3s ease-in-out infinite alternate;
+  }
+  @keyframes gleam {
+    0% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.55;
+      scale: 0.93;
+      rotate: -4deg;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      rotate: 0deg;
+    }
+  }
+  @keyframes dust {
+    from {
+      opacity: 0.5;
+    }
+    to {
+      opacity: 0.94;
+    }
+  }
+}
+.moon-copy .moon-description {
+  max-width: 76%;
+}
+.home-composition .moon-home .moon-picture {
+  border: 6px solid #fff9eb;
+  box-shadow:
+    0 0 0 2px #d5ab71,
+    0 0 0 9px #fff4d63d,
+    0 0 40px #fff1b29e;
+}
+.home-composition .moon-art .moon-picture {
+  z-index: 0;
+}
+.home-composition .moon-art:after {
+  z-index: 1;
+}
+.home-composition .moon-copy .luna-edit {
+  cursor: pointer;
+}
+.home-composition .moon-stage .moon-turns a {
+  width: clamp(264px, 22vw, 330px);
+}
+.moon-home .moon-turns a span {
+  font-size: clamp(17px, 1.42vw, 21px);
+}
+.moon-home .moon-turns b {
+  flex: none;
+}
+.four .newgrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.four .newtile .planet {
+  aspect-ratio: 1.15;
+}
+.four[aria-labelledby='gift-collection'] .newtile .planet {
+  aspect-ratio: 1.02;
+}
+.home-composition > .four {
+  margin-top: 16px;
+  margin-bottom: 32px;
+}
+.newrow h3 {
+  font-size: clamp(20px, 1.74vw, 27px);
+}
+.moreline {
+  width: min(87%, 1250px);
+  background: linear-gradient(110deg, #ffede8, #fce7ed, #eeefff);
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  margin: 15px auto 32px;
+  gap: 14px;
+  padding: 27px 38px;
+  outline: 1px dashed #ba766475;
+  outline-offset: -7px;
+  color: var(--inkx);
+}
+.moreline > span {
+  font-size: 34px;
+  color: #c08047;
+}
+.moreline p {
+  margin: 0;
+  font:
+    400 clamp(24px, 2.1vw, 36px)/1.05 'Times New Roman',
+    serif;
+}
+.moreline em {
+  font: 650 1.15em/1 Caveat;
+  color: var(--rx);
+}
+.moreline a,
+.stepx a {
+  cursor: pointer;
+  border: 0;
+  border-radius: 28px;
+  padding: 12px 21px;
+  background: #fffaf6;
+  font: 650 15px/1.3 var(--font-body);
+  color: var(--rx);
+  box-shadow: 0 3px 14px #7f233113;
+}
+.moreline a {
+  margin-left: auto;
+}
+.named-preview {
+  position: absolute;
+  left: 6%;
+  bottom: 11%;
+  border-radius: 26px;
+  padding: 6px 12px;
+  color: #91264f;
+  background: #fff7f2;
+  font: 650 13px/1.15 var(--font-body);
+  box-shadow: 0 3px 8px #46123919;
+}
+.products-page .product-listing__filters {
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  justify-content: start;
+}
+.products-page .product-listing__filters a {
+  flex-shrink: 0;
+}
+
+.products-page
+  .product-listing__filters
+  a[data-snow]:not([aria-current='true']) {
+  color: #8e1e4d;
+  background: #fde8f0;
+}
+.products-page .newitem .catalog-card__media:before {
+  inset: auto auto 12% 6%;
+  border: 0;
+}
+.products-page .newitem .catalog-card__media {
+  width: 100%;
+}
+.home-composition .moon-copy .moon-description {
+  max-width: 76%;
+}
+.home-composition .moon-copy .luna-button {
+  cursor: pointer;
+}
+.newtile:hover h3 {
+  text-decoration: underline;
+  text-decoration-color: #c78294;
+  text-underline-offset: 0.2em;
+}
+.moreline a,
+.stepx a,
+.swapline a {
+  text-decoration: none;
+}
+@media (min-width: 768px) {
+  .products-page .product-listing__filters {
+    gap: 5px;
+  }
+
+  .products-page .product-listing__filters a {
+    font-size: clamp(12px, 0.97vw, 15px);
+    padding-inline: 10px;
+  }
+  .products-page .product-listing__search {
+    flex-basis: 22%;
+  }
+}
+
+@media (max-width: 767px) {
+  .newrow {
+    width: 90%;
+    margin: 1rem auto 1.6rem;
+  }
+  .newtop {
+    gap: 6px;
+    margin-bottom: 18px;
+    flex-direction: column;
+  }
+  .newrow h2 {
+    font-size: 29px;
+  }
+  .newtop a {
+    font-size: 13px;
+  }
+  .newgrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+  .newtile {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    align-items: center;
+    column-gap: 13px;
+    text-align: left;
+    background: var(--luna-paper);
+    border: 1px solid #f1d9d3;
+    border-radius: 20px;
+    padding: 10px;
+  }
+  .newtile .planet {
+    grid-row: 1/3;
+    aspect-ratio: 1.04;
+  }
+  .newtile h3 {
+    font-size: 20px;
+    align-self: end;
+    margin-top: 0;
+  }
+  .newtile b {
+    font-size: 13px;
+    align-self: start;
+  }
+  .newitem .catalog-card__media:before {
+    font-size: 10px;
+    padding: 3px 7px;
+    bottom: 12%;
+  }
+  .products-page .newitem .catalog-card__media {
+    aspect-ratio: 1;
+  }
+
+  .products-page .newitem .catalog-card__meta {
+    font-size: 13px;
+  }
+
+  .moon-home .moon-turns a strong {
+    font-size: 11.5px;
+  }
+  .home-composition .moon-stage .moon-turns a {
+    width: 59vw;
+    max-width: 245px;
+  }
+  .moon-home .moon-turns a span {
+    font-size: 16px;
+  }
+  .home-composition .moon-copy .moon-description {
+    max-width: 83%;
+    font-size: 15px;
+  }
+  .home-composition .moon-home .moon-picture {
+    border-width: 3px;
+  }
+  .home-composition .newtop {
+    gap: 6px;
+  }
+  .home-composition > .four {
+    margin-top: 6px;
+  }
+  .four .newgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+  .four .newtile {
+    border: 0;
+    display: block;
+    padding: 0;
+    text-align: left;
+    background: none;
+  }
+  .four .newtile .planet {
+    aspect-ratio: 1.02;
+  }
+  .newrow h3 {
+    font-size: 19px;
+  }
+  .four .newtile h3 {
+    margin: 8px 0 3px;
+    font-size: 18px;
+  }
+  .four .newtile b {
+    font-size: 12px;
+  }
+  .moreline {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 14px;
+    gap: 8px;
+  }
+  .moreline > span {
+    display: none;
+  }
+  .moreline p {
+    font-size: 19px;
+  }
+  .moreline a {
+    font-size: 13px;
+    margin: 0;
+    padding: 10px 15px;
+  }
+  .named-preview {
+    font-size: 10px;
+    padding: 3px 7px;
+    bottom: 14%;
+  }
+}
+@media (min-width: 768px) {
+  .luna-occasions .luna-cards {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+}
+.luna-occasions .luna-cards .pin {
+  display: block;
+}
+.moon-line [data-dedication][data-extra-long] {
+  font-size: 0.58em;
+  overflow-wrap: anywhere;
+}

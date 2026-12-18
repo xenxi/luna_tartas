@@ -2,8 +2,11 @@ id: percha-luna-personalizada
 slug: percha-luna-personalizada
 status: published
 name: Percha Luna personalizada
-summary: Percha personalizada con el nombre.
-description: Percha Luna
+summary: Elige entre ocho diseños y prueba su nombre en relieve.
+description: |-
+  Una percha para guardar su primer conjunto o preparar un regalo de bienvenida. El modelo Luna dormilona mide unos 22 × 14 × 1 cm. Las otras siete perchas tienen 24 cm de ancho.
+
+  El precio indicado corresponde a Luna dormilona. Para los demás diseños confirmaremos el precio, los colores y la disponibilidad al consultar.
 categories:
   - packs-personalizados
 occasions:
@@ -19,17 +22,24 @@ price:
   currency: EUR
 media:
   cover:
-    src: percha-luna-personalizada/cover-48ffc06ce8b6.jpg
-    alt: Percha Luna personalizada
+    src: percha-luna-personalizada/cover-215bc84c6cb3.jpg
+    alt: Percha de color crema con luna rosa dormida, tres estrellas amarillas y el nombre Emma en relieve
     rights:
       owner: Luna
       licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
-      evidence: Catálogo propio de Luna; autorización de la titular.
+      evidence: Catálogo propio de Luna; autorización de la titular. Retoque de nitidez e iluminación.
 customization:
   kind: available
   options:
-    - Indica que nombre quieres poner en la percha..
-  description: El nombre del bebé en la percha
+    - Luna dormilona · 22 × 14 × 1 cm
+    - Nube viajera · 24 × 16,04 × 1,65 cm
+    - Osito abrazo · 24 × 14,68 × 1,68 cm
+    - Conejito nube · 24 × 19,93 × 1,68 cm
+    - Arcoíris suave · 24 × 18,13 × 1,72 cm
+    - Mariposa · 24 × 19,03 × 1,75 cm
+    - Bosque de sueños · 24 × 18,73 × 1,71 cm
+    - Jardín de Luna · 24 × 18,13 × 1,58 cm
+  description: Escribe el nombre con sus tildes y elige el diseño. Las medidas son aproximadas e indican ancho, alto y grosor de la percha montada.
 featured: true
 approval:
   source: Revisión del producto en Luna Studio

@@ -1,3 +1,4 @@
+import { isSkyScript } from './sky-scripts.mjs';
 import { access, readdir, readFile } from 'node:fs/promises';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 
@@ -98,6 +99,7 @@ for (const file of htmlFiles) {
   )) {
     const tagName = match[1].toLowerCase();
     if (
+      !(tagName === 'script' && isSkyScript(route, artifactRoute(match[2]))) &&
       !isAllowedAnalyticsModule(tagName, match[2]) &&
       !isAllowedProductGalleryModule(route, tagName, match[2]) &&
       !isAllowedSearchModule(route, tagName, match[2]) &&
@@ -148,7 +150,9 @@ for (const file of stylesheetFiles) {
       ? resolve(dist, artifactRoute(pathname).slice(1))
       : resolve(dirname(file), pathname);
     if (target !== dist && !target.startsWith(`${dist}${sep}`)) {
-      fail(`${relative(dist, file)} references asset outside dist ${reference}`);
+      fail(
+        `${relative(dist, file)} references asset outside dist ${reference}`,
+      );
     }
     try {
       await access(target);

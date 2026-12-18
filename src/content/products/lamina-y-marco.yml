@@ -5,7 +5,11 @@ name: Lámina y marco 13*18
 summary: "Indica que nombre poner y elige uno de los diseños:\nArcoiris, erizo, flamenco, tortuga, marinero, globo..\nEl marco es de madera similar al de las fotos."
 description: "Recibe tu lámina enmarcada (marco de madera similar al de las fotos)\nTamaño 13*18"
 customization:
-  kind: none
+  kind: available
+  options:
+    - Nombre
+    - Diseño de la lámina
+  description: Indica el nombre y elige uno de los diseños disponibles.
 featured: false
 inventory:
   mode: made-to-order

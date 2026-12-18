@@ -2,50 +2,17 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductListing from '../../components/products/ProductListing.astro';
 import CatalogHero from '../../components/catalog/CatalogHero.astro';
-import CatalogWave from '../../components/catalog/CatalogWave.astro';
 import CategoryBenefits from '../../components/taxonomies/CategoryBenefits.astro';
 import CustomIdeaCta from '../../components/home/CustomIdeaCta.astro';
 import { loadCatalog } from '../../lib/catalog/source';
 import { routes } from '../../lib/catalog/domain/routes';
-import { buildMediaProjection } from '../../components/catalog/media-projection';
 import { catalogPageContent } from '../../content/catalog-pages';
-import heroImage from '../../assets/products/products-hero.png';
-import desktopHeroImage from '../../assets/products/products-hero-blush.png';
 import ProductsBenefits from '../../components/products/ProductsBenefits.astro';
-import { productsIndexContent } from '../../content/products-index';
 import './products.css';
 import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
 import { productsBreadcrumb } from '../../lib/seo/navigation';
 
 const catalog = await loadCatalog();
-const heroMedia = await buildMediaProjection(
-  heroImage,
-  catalogPageContent.products.imageAlt,
-  {
-    widths: [480, 768, 1024, 1440, 1920],
-    sizes: '(max-width: 47.99rem) 400vw, 100vw',
-  },
-);
-const desktopHeroMedia = await buildMediaProjection(
-  desktopHeroImage,
-  catalogPageContent.products.imageAlt,
-  { widths: [960, 1440, 1882] },
-);
-const responsiveHeroMedia = {
-  ...heroMedia,
-  sources: [
-    ...(desktopHeroMedia.sources ?? []).map((source) => ({
-      ...source,
-      media: '(min-width: 48rem)',
-    })),
-    {
-      type: 'image/jpeg',
-      srcSet: desktopHeroMedia.srcSet!,
-      media: '(min-width: 48rem)',
-    },
-    ...(heroMedia.sources ?? []),
-  ],
-};
 ---
 
 <BaseLayout
@@ -61,19 +28,8 @@ const responsiveHeroMedia = {
       title={catalogPageContent.products.title}
       claim={catalogPageContent.products.claim}
       description={catalogPageContent.products.intro}
-      media={responsiveHeroMedia}
-      variant="full-bleed"
-      mobileObjectPosition="75% center"
-    >
-      <ProductsBenefits slot="benefits" variant="hero" />
-      <div slot="decoration" class="products-hero-note" aria-hidden="true">
-        {productsIndexContent.heroNote}<span>♡</span>
-      </div>
-      <span slot="decoration" class="products-hero-heart" aria-hidden="true"
-        >♡</span
-      >
-      <CatalogWave slot="decoration" />
-    </CatalogHero>
+      variant="sky"
+    />
     <ProductListing catalog={catalog} />
     <div class="products-desktop-benefits"><ProductsBenefits /></div>
     <div class="products-compact-closing">

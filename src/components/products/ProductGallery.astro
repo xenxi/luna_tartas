@@ -1,6 +1,8 @@
 ---
 import type { PublishedProduct } from '../../lib/catalog/domain/model';
+import { photoFocus } from '../../content/constellation';
 import { catalogImageMap } from '../catalog/catalog-images';
+import type { cakePhotos } from '../home/cake-photos';
 import { buildMediaProjection } from '../catalog/media-projection';
 import ResponsiveMedia from '../catalog/ResponsiveMedia.astro';
 import './product-gallery.css';
@@ -8,10 +10,24 @@ import FavoriteButton from '../favorites/FavoriteButton.astro';
 
 interface Props {
   product: PublishedProduct;
+  photos?: ReturnType<typeof cakePhotos>;
 }
 
-const { product } = Astro.props;
-const galleryItems = [product.media.cover, ...(product.media.gallery ?? [])];
+const { product, photos } = Astro.props;
+// Studio can include the cover again as gallery-<same content hash>.
+const source = [product.media.cover, ...(product.media.gallery ?? [])];
+const byImage = new Map<
+  string,
+  { item: (typeof source)[number]; numbers: number[] }
+>();
+source.forEach((item, index) => {
+  const key = item.src.replace(/\/(?:cover|gallery)-(?=[a-f0-9]{12}\.)/, '/');
+  const existing = byImage.get(key);
+  if (existing) existing.numbers.push(index + 1);
+  else byImage.set(key, { item, numbers: [index + 1] });
+});
+const slides = photos ?? [...byImage.values()];
+const galleryItems = slides.map(({ item }) => item);
 
 const media = await Promise.all(
   galleryItems.map(async (item) => {
@@ -41,8 +57,25 @@ const [cover, ...alternatives] = media;
   class="product-gallery"
   aria-label={`Imágenes de ${product.name}`}
   data-product-gallery
+  data-portrait={(!photos &&
+    !photoFocus[product.id] &&
+    cover &&
+    cover.height > cover.width * 1.18) ||
+    undefined}
 >
   <div class="product-gallery__stage">
+    {
+      alternatives.length > 0 && (
+        <span
+          class="photo-count"
+          data-photo-count
+          data-theme={photos?.[0]?.label}
+          aria-hidden="true"
+        >
+          {photos ? `Foto 1 de ${media.length}` : `1 / ${media.length}`}
+        </span>
+      )
+    }
     <div class="product-gallery__favorite">
       <FavoriteButton productId={product.slug} productName={product.name} />
     </div>
@@ -52,6 +85,9 @@ const [cover, ...alternatives] = media;
           <div
             class="product-gallery__slide"
             data-gallery-slide
+            style={{ '--photo-focus': photoFocus[product.id]?.[index] }}
+            data-photo-ids={slides[index]?.numbers.join(' ')}
+            data-theme={photos?.[index]?.label}
             data-gallery-index={index}
             hidden={index !== 0}
           >
@@ -123,12 +159,14 @@ const [cover, ...alternatives] = media;
           <a
             class="product-gallery__thumbnail"
             href={item.fullSrc}
-            aria-label={`Mostrar imagen ${index + 1} de ${media.length}`}
+            aria-label={`Mostrar imagen ${index + 1} de ${media.length} ${photos?.[index]?.label ?? ''}`}
+            data-detail={photos?.[index]?.detail || undefined}
             aria-current={index === 0 ? 'true' : undefined}
             data-gallery-thumbnail
             data-gallery-index={index}
           >
             <ResponsiveMedia media={item.projection} />
+            {photos && <span>{photos[index]?.label}</span>}
           </a>
         ))}
       </div>
@@ -334,6 +372,7 @@ const [cover, ...alternatives] = media;
     const next = gallery.querySelector<HTMLButtonElement>(
       '[data-gallery-next]',
     );
+    const counter = gallery.querySelector<HTMLElement>('[data-photo-count]');
     const status = gallery.querySelector<HTMLElement>('[data-gallery-status]');
     const lightbox = gallery.querySelector<HTMLDialogElement>(
       '[data-gallery-lightbox]',
@@ -522,9 +561,15 @@ const [cover, ...alternatives] = media;
         lightboxImage.height = Number(activeTrigger.dataset.fullHeight ?? 0);
         if (lightboxCaption) lightboxCaption.textContent = activeImage.alt;
       }
-      if (lightboxCounter) {
-        lightboxCounter.textContent = `${activeIndex + 1} de ${slides.length}`;
-      }
+      const position = `${activeIndex + 1} de ${slides.length}`;
+      const caption = thumbnails[activeIndex]?.hasAttribute('data-detail')
+        ? 'Detalle'
+        : 'Foto';
+      const photoLabel = caption + ' ' + position;
+      if (lightboxCounter)
+        lightboxCounter.textContent = slides[activeIndex]?.dataset.theme
+          ? photoLabel
+          : position;
       lightboxThumbnails.forEach((thumbnail, index) => {
         if (index === activeIndex) {
           thumbnail.setAttribute('aria-current', 'true');
@@ -539,10 +584,39 @@ const [cover, ...alternatives] = media;
           thumbnail.removeAttribute('aria-current');
         }
       });
+      const theme = slides[activeIndex]?.dataset.theme;
+      if (counter) {
+        if (theme) counter.dataset.theme = theme;
+        counter.textContent = theme
+          ? photoLabel
+          : `${activeIndex + 1} / ${slides.length}`;
+      }
+      if (theme) gallery.dispatchEvent(new Event('luna:photo'));
       if (status)
-        status.textContent = `Imagen ${activeIndex + 1} de ${slides.length}`;
+        status.textContent = theme
+          ? theme + ' · ' + photoLabel
+          : 'Imagen ' + position;
       resetTransform();
     };
+
+    const selectLinkedPhoto = () => {
+      const requested = /^#foto-(\d+)$/.exec(location.hash);
+      if (!requested) return;
+      const index = slides[0]?.dataset.photoIds
+        ? slides.findIndex((slide) =>
+            slide.dataset.photoIds?.split(' ').includes(requested[1]!),
+          )
+        : Number(requested[1]) - 1;
+      if (index >= 0 && index < slides.length) {
+        selectImage(index);
+        const thumb = thumbnails[index];
+        if (thumb?.parentElement)
+          thumb.parentElement.scrollLeft =
+            thumb.offsetLeft - thumbnails[0]!.offsetLeft;
+      }
+    };
+    selectLinkedPhoto();
+    window.addEventListener('hashchange', selectLinkedPhoto);
 
     const showPrevious = () => selectImage(activeIndex - 1);
     const showNext = () => selectImage(activeIndex + 1);

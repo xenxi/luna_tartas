@@ -1,6 +1,7 @@
 ---
 import type { PublishedProduct } from '../../lib/catalog/domain/model';
 import { trustAndWorkContent } from '../../content/home/trust-and-work';
+import { priceOptions } from './price-options';
 import './product-personalization.css';
 
 interface Props {
@@ -10,6 +11,11 @@ interface Props {
 const { product } = Astro.props;
 const customization = product.customization;
 const hasCustomization = customization.kind === 'available';
+const priced = new Set(
+  hasCustomization
+    ? priceOptions(customization.options).map(({ value }) => value)
+    : [],
+);
 ---
 
 {
@@ -23,7 +29,7 @@ const hasCustomization = customization.kind === 'available';
         </p>
         <ul class="product-personalization__options">
           {customization.options.map((option) => (
-            <li>{option}</li>
+            <li data-priced={priced.has(option) || undefined}>{option}</li>
           ))}
         </ul>
       </section>

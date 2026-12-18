@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="hat-photo" viewBox="0 0 1086 1448" aria-hidden="true">
+  <defs>
+    <path id="band" d="M266 347 C380 263 593 268 751 407"/>
+  </defs>
+  <g class="hat-relief">
+    <text text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="128" letter-spacing=".03em" stroke-linejoin="round"><textPath href="#band" startOffset="50%" data-print="">Nombre</textPath></text>
+  </g>
+</svg>

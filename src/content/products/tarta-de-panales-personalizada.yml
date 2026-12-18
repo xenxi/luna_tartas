@@ -18,7 +18,7 @@ price:
 media:
   cover:
     src: tarta-de-panales-personalizada/cover-d863000a03f3.jpg
-    alt: Tartas de pañales
+    alt: Tarta de pañales Minnie con nombre y lazo rosa
     rights:
       owner: Luna
       licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
@@ -67,6 +67,18 @@ media:
         owner: Luna
         licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
         evidence: Catálogo propio de Luna; autorización de la titular.
+    - src: tarta-de-panales-personalizada/gallery-343c74deb89a.jpg
+      alt: Tarta de pañales Dulce
+      rights:
+        owner: Luna
+        licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
+        evidence: Catálogo propio de Luna; autorización de la titular.
+    - src: tarta-de-panales-personalizada/gallery-c48c463b357c.jpg
+      alt: Tarta Minnie envuelta y lista para regalar
+      rights:
+        owner: Luna
+        licenseOrPermission: Fotografía propia. Uso autorizado por Luna.
+        evidence: Catálogo propio de Luna; autorización de la titular.
 customization:
   kind: available
   options:
@@ -75,10 +87,10 @@ customization:
     - Cualquiera temática
     - Con 40 pañales Dodot —  36'90 €
     - Con 40 pañales Huggies- 36'90€
-    - (winnie the pooh)
+    - Pregúntanos por la temática de Winnie the Pooh.
   description: La temática, los detalles y el acabado se adaptan al encargo. El tipo de pañal elegido determina la modalidad y el precio.
 featured: false
-order: 10
+order: 0
 approval:
   source: Handoff editorial del propietario del proyecto
   sourceDate: '2026-08-16'
