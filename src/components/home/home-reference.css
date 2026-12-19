@@ -459,6 +459,10 @@
     margin-block: calc(4 * var(--home-unit)) 0;
     border-radius: calc(11 * var(--home-unit));
   }
+  /* In showcase mode the footer clouds sit directly over the featured panel. */
+  .home-reference .featured-products:has(+ .home-highlights) {
+    margin-block-end: calc(0.36 * var(--footer-wave-space));
+  }
   .home-reference .featured-products__editorial {
     min-block-size: calc(221 * var(--home-unit));
     padding: 0 0 0 calc(73 * var(--home-unit));

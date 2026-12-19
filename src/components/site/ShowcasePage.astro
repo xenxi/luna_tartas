@@ -1,5 +1,6 @@
 ---
 import Breadcrumb from '../navigation/Breadcrumb.astro';
+import ShowcaseContact from './ShowcaseContact.astro';
 import { showcase } from '../../content/showcase';
 import { routes } from '../../lib/catalog/domain/routes';
 import { withBasePath } from '../../lib/site/urls';
@@ -24,6 +25,7 @@ const { title, contact } = Astro.props;
   <h1>{title}</h1>
   <p>{showcase.notice}</p>
   <p>{showcase.introduction}</p>
+  <div><ShowcaseContact /></div>
   {
     contact && (
       <p>

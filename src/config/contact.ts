@@ -1,4 +1,4 @@
-import { buildCustomWhatsAppUrl } from '../lib/whatsapp/custom';
+import { buildCustomWhatsAppUrl } from '../lib/whatsapp/custom.ts';
 
 export interface WhatsAppConfig {
   readonly number: string;

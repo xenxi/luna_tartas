@@ -476,12 +476,7 @@ body.product-reference .product-detail {
   .product-detail .product-gallery__stage::after {
     border-bottom-color: transparent;
   }
-  /* The cake album clips the slides, leaving its navigation outside the frame. */
-  .cake-album .product-gallery__slides {
-    position: relative;
-  }
-  .product-detail__hero .product-gallery__stage::before,
-  .cake-album .product-gallery__slides::before {
+  .product-detail__hero .product-gallery__stage::before {
     content: '';
     position: absolute;
     inset: auto -2px -3px;
@@ -498,10 +493,7 @@ body.product-reference .product-detail {
   .product-detail__hero .product-gallery__alternatives {
     justify-content: safe center;
   }
-  .product-detail .product-gallery__zoom-label {
-    bottom: 8%;
-  }
-  .cake-album .product-gallery__stage .photo-count {
+  .product-detail__hero .product-gallery__zoom-label {
     bottom: 8%;
   }
   .product-detail__hero .product-detail__title .ornament {
@@ -513,7 +505,15 @@ body.product-reference .product-detail {
     display: none;
   }
   .product-detail__hero .product-gallery {
-    gap: 12px;
+    gap: 16px;
+  }
+  .product-detail__hero .product-gallery__stage {
+    box-shadow: none;
+    mask-image: linear-gradient(black calc(100% - 24px), transparent);
+  }
+  .product-detail__hero .product-gallery__zoom-label,
+  .product-detail__hero .photo-count {
+    bottom: clamp(28px, 8vw, 40px);
   }
   .product-detail__hero .product-detail__visual:after {
     content: '';
@@ -523,21 +523,24 @@ body.product-reference .product-detail {
     left: 50%;
     transform: translateX(-50%);
     width: 100vw;
-    height: clamp(64px, 19.24vw, 95px);
-    background: url('../../assets/sky/detail-day-mobile.webp') center
-      bottom/100% auto no-repeat;
     z-index: 2;
+  }
+  .product-detail__hero .product-detail__visual::after,
+  .cake-welcome .luna-sky::after {
+    /* Blend the cloud tops into the scene, keeping the stitched hem opaque. */
+    height: clamp(54px, 15vw, 80px);
+    background:
+      linear-gradient(transparent calc(100% - 3px), var(--luna-paper)),
+      var(--cloud) center bottom / 100% clamp(135px, 43vw, 200px) no-repeat;
+    mask-image: linear-gradient(transparent 5%, black 70%);
   }
   .product-detail__visual:has(.product-gallery__alternatives) {
     --thumb-strip: 67px;
   }
-  [data-sky='night'] .product-detail__hero .product-detail__visual:after {
-    background-image: url('../../assets/sky/detail-night-mobile.webp');
-  }
   .product-detail__hero .product-detail__visual:before {
     content: '';
     position: absolute;
-    inset: -31px auto var(--thumb-strip, 0px) 50%;
+    inset: -31px auto calc(var(--thumb-strip, 0px) + 4px) 50%;
     width: 100vw;
     transform: translateX(-50%);
     background:
@@ -546,7 +549,10 @@ body.product-reference .product-detail {
     z-index: -1;
   }
   .product-detail__hero.luna-scene {
-    --scene-surface: var(--luna-paper);
+    --scene-surface: linear-gradient(
+      var(--luna-paper) calc(100% - 36px),
+      transparent
+    );
     background: var(--scene-surface);
   }
   .product-detail__hero .luna-sky__lights {
@@ -558,8 +564,9 @@ body.product-reference .product-detail {
       linear-gradient(150deg, #111936, #333966 60%, #604376);
   }
   .product-detail__hero .product-detail__intro {
+    --ink: var(--luna-plum);
     --pen: var(--luna-berry);
-    color: var(--luna-plum);
+    color: var(--ink);
     gap: 10px;
   }
   .product-detail .product-gallery__alternatives {

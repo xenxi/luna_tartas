@@ -215,7 +215,9 @@
 
   .site-footer--home::before {
     block-size: var(--footer-wave-height);
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 914 40' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 28Q48-18 96 25Q128-7 163 10Q183 28 199 20Q221 9 240 24Q290-19 338 23Q385-15 430 18Q448 32 470 20Q517-11 560 24Q601-10 642 24Q689-15 730 22Q768-8 804 24Q853-10 914 30V40H0Z'/%3E%3C/svg%3E");
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: url('../../assets/sky/footer-cloud.svg') center bottom / 100% 100% no-repeat;
   }
 
   .site-footer--home::after {

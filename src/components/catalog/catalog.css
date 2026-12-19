@@ -25,7 +25,7 @@
   background: #f3ecf5;
   padding-bottom: 12%;
 }
-.catalog-card__media[data-hanger] .named-preview {
+.catalog-card__media:where([data-hanger]) .named-preview {
   left: 50%;
   transform: translateX(-50%);
   bottom: 9%;
@@ -100,6 +100,17 @@
 
 .catalog-card__media {
   padding: var(--space-3) var(--space-3) 0;
+}
+
+/* Arched product cards opt into the stitched cloud with content: ''. */
+.catalog-card__media::after {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: clamp(23px, 14%, 36px);
+  background: url('../../assets/sky/card-cloud.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 -2px 3px #57344b27);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .catalog-card__media .responsive-media {

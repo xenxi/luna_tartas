@@ -113,8 +113,8 @@ const cakes = cakeSelection(Astro.props.catalog);
   .cakes .newtile[aria-current] .planet:after {
     content: '✦';
     position: absolute;
-    inset: auto 10px 10px auto;
-    z-index: 2;
+    inset: auto 10px var(--cloud-height) auto;
+    z-index: 3;
     display: grid;
     place-items: center;
     width: 32px;

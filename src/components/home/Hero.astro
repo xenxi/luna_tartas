@@ -3,6 +3,7 @@ import { isCommercial } from '../../config/site-mode';
 import { Picture } from 'astro:assets';
 import bunny from '../../assets/home/hero-bunny-reference.png';
 import { withBasePath } from '../../lib/site/urls';
+import ShowcaseContact from '../site/ShowcaseContact.astro';
 import { showcase } from '../../content/showcase';
 import { heroContent } from '../../content/home/hero';
 import { loadCatalog } from '../../lib/catalog/site-catalog';
@@ -62,7 +63,7 @@ const action = slides.length
         >
       </div>
       {
-        isCommercial && (
+        isCommercial ? (
           <a class="moon-shipping" href={url(routes.shipping())}>
             <svg
               viewBox="0 0 32 32"
@@ -81,6 +82,8 @@ const action = slides.length
             </svg>
             {heroContent.claim}
           </a>
+        ) : (
+          <ShowcaseContact />
         )
       }
     </div>

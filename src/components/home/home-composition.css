@@ -5,6 +5,36 @@
   background: var(--color-canvas);
 }
 
+.home-composition .newtile .planet,
+.home-selection .responsive-media {
+  --cloud-height: clamp(20px, 10.5%, 32px);
+}
+
+.home-composition .newtile .planet::before,
+.home-selection .responsive-media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: var(--cloud-height);
+  background: url('../../assets/sky/card-cloud.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 -2px 3px #57344b27);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.home-composition .newtile:not([aria-current]) .planet::after {
+  border-bottom: none;
+}
+
+.home-selection .catalog-card__media,
+.home-selection .responsive-media {
+  position: relative;
+}
+
+.home-selection .catalog-card__media .named-preview {
+  bottom: max(13%, 24px);
+}
+
 @media (min-width: 64rem) {
   .home-composition {
     background:

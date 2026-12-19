@@ -372,14 +372,8 @@
   border-radius: 50% 50% 0 0/40% 40% 0 0;
   overflow: hidden;
 }
-.products-page .catalog-card__media:after {
+.products-page .catalog-card__media::after {
   content: '';
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 28px;
-  background: center/100% 100% url('../../assets/sky/trim-mobile.webp');
-  transform: scaleY(-1);
-  pointer-events: none;
 }
 .products-page .catalog-card__title {
   font:
@@ -394,7 +388,7 @@
   color: var(--luna-berry);
 }
 .products-page .catalog-card__body {
-  padding: clamp(12px, 1.3vw, 22px) 0 4px;
+  padding: clamp(6px, 0.65vw, 11px) 0 4px;
 }
 .products-compact-closing {
   display: contents;
@@ -874,10 +868,12 @@
   inset: 7px;
   border-radius: inherit;
   border: 1px dashed var(--luna-moonlight);
+  border-bottom: none;
   pointer-events: none;
 }
-.products-page .catalog-card__media:after {
-  z-index: 1;
+.products-page .catalog-card__media .named-preview,
+.products-page .catalog-card__media .catalog-card__format {
+  bottom: max(15%, 27px);
 }
 .products-page .catalog-card__meta:after {
   display: grid;
@@ -952,7 +948,6 @@
 .products-page .catalog-card__format {
   position: absolute;
   z-index: 2;
-  bottom: clamp(16px, 1.65vw, 24px);
   left: 5%;
   max-width: 90%;
   padding: 0.42em 0.72em;
@@ -1020,7 +1015,7 @@
 
   .products-page .catalog-card__body {
     gap: 2px;
-    padding-top: clamp(12px, 4.1vw, 18px);
+    padding-top: 6px;
   }
 }
 @media (max-width: 47.99rem) {

@@ -1,0 +1,40 @@
+---
+import { showcase } from '../../content/showcase';
+import ContactIcon from '../contact/ContactIcon.astro';
+---
+
+<a class="showcase-contact" href={showcase.contact.href} rel="noreferrer">
+  <ContactIcon name="whatsapp" />
+  <span>{showcase.contact.label}</span>
+</a>
+
+<style>
+  .showcase-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    color: var(--ink, var(--luna-wine));
+    font: 600 0.9375rem/1.35 var(--font-body);
+    text-decoration: none;
+  }
+
+  .showcase-contact span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .showcase-contact:hover span {
+    text-decoration-thickness: 2px;
+  }
+
+  .showcase-contact :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+</style>

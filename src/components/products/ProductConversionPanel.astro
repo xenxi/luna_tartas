@@ -8,6 +8,7 @@ import { buildProductWhatsAppUrl } from '../../lib/whatsapp/product';
 import { createProductAnalyticsData } from '../../lib/analytics/product';
 import { formatPriceLabel } from '../catalog/price';
 import { withBasePath } from '../../lib/site/urls';
+import ShowcaseContact from '../site/ShowcaseContact.astro';
 import { showcase } from '../../content/showcase';
 import { productDetailContent } from '../../content/product-detail';
 import { previewFor } from '../../content/constellation';
@@ -160,7 +161,13 @@ const analytics = createProductAnalyticsData(product);
     ) : (
       <div class="showcase-note">
         <>
-          <span>{showcase.notice}</span>
+          <div>
+            <>
+              <span>{showcase.notice}</span>
+              <br />
+              <ShowcaseContact />
+            </>
+          </div>
           <FavoriteButton
             productId={product.slug}
             productName={product.name}
@@ -176,7 +183,15 @@ const analytics = createProductAnalyticsData(product);
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    color: var(--luna-wine);
-    font-weight: 600;
+    justify-content: space-between;
+    color: var(--ink, var(--luna-wine));
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .showcase-note :global(.favorite-button--detail) {
+    flex: 0 0 2.75rem;
+    inline-size: 2.75rem;
+    padding: 0;
   }
 </style>

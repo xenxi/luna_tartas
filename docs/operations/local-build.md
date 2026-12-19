@@ -49,7 +49,9 @@ conservan en ambos modos.
    `main` y ejecuta el flujo. Cambiar la variable por sí solo no publica nada.
 4. Comprueba que el despliegue acaba correctamente y revisa una ficha y
    `/catalog.json`. En exposición, el contrato de precios usa `on_request`
-   sin importe ni moneda y las fichas muestran el aviso de pausa.
+   sin importe ni moneda. La portada, las fichas y las páginas de ayuda
+   ofrecen una consulta general por WhatsApp sin incluir datos del producto,
+   importes ni personalizaciones.
 
 Para probar localmente en PowerShell, usa la misma sesión para compilar y
 verificar. Deja el último build en exposición si vas a compartirlo.

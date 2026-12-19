@@ -1,3 +1,4 @@
+import { showcase } from '../src/content/showcase';
 import { describe, expect, it } from 'vitest';
 import {
   publicContactConfig,
@@ -17,6 +18,16 @@ describe('approved WhatsApp direct contact', () => {
     );
     expect(whatsappConfig.number).toBe('34697637180');
     expect(Object.isFrozen(whatsappConfig)).toBe(true);
+  });
+
+  it('uses the approved number and only a general inquiry in showcase mode', () => {
+    const url = new URL(showcase.contact.href);
+    expect(url.origin).toBe('https://wa.me');
+    expect(url.pathname).toBe('/' + whatsappConfig.number);
+    expect([...url.searchParams]).toEqual([
+      ['text', '¡Hola, Luna! Quería haceros una consulta.'],
+    ]);
+    expect(url.hash).toBe('');
   });
 
   it.each([

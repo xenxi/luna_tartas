@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="32" viewBox="0 0 260 32" preserveAspectRatio="none">
+  <path id="cloud" fill="#fffcf8" vector-effect="non-scaling-stroke"
+    d="M-5 12 Q10 3 27 16 C39 1 62 1 76 16 Q88 5 102 14
+       C116 -2 142 -2 156 14 Q172 4 186 16 C198 1 221 1 234 16
+       Q249 3 265 12 V40 H-5 Z" />
+  <use href="#cloud" y="5" stroke="#cf947c" stroke-opacity=".95"
+    stroke-width="1.15" stroke-dasharray="2.4 3.4" stroke-linecap="round"
+    stroke-linejoin="round" />
+</svg>

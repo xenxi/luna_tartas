@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="398" height="24" viewBox="0 0 398 24" preserveAspectRatio="none">
+  <path id="edge" fill="#fffcf8" vector-effect="non-scaling-stroke"
+    d="M-4 12 Q18 24 48 8 Q72 21 94 9 Q120 25 147 8
+       C174 24 219 24 251 8 Q279 24 304 9 Q330 21 350 8
+       Q377 24 402 12 V-4 H-4 Z" />
+  <use href="#edge" y="-5" fill="none" stroke="#cf9772" stroke-opacity=".85"
+    stroke-width="1.1" stroke-dasharray="2.4 3.6" stroke-linecap="round"
+    stroke-linejoin="round" />
+</svg>

@@ -83,6 +83,17 @@ function isAllowedProductListingModule(route, tagName, src) {
   );
 }
 
+const inquiryHref = `href="${showcase.contact.href}"`;
+
+function verifyInquiry(html, route) {
+  if (
+    !html.includes(showcase.notice) ||
+    !html.includes(inquiryHref) ||
+    !html.includes(showcase.contact.label)
+  )
+    fail(`${route} is missing the showcase notice or general inquiry link`);
+}
+
 function verifyShowcase(text, file) {
   // Check generated output too: free-text YAML, metadata and photo captions
   // can contain commercial information independent of the structured price.
@@ -112,7 +123,19 @@ for (const file of htmlFiles) {
   const route = routeFor(file);
   const html = await readFile(file, 'utf8');
   pages.set(route, html);
-  if (!isCommercial) verifyShowcase(html, route);
+  if (!isCommercial) {
+    // Only the exact general inquiry link is allowed. Catalog and JS stay link-free.
+    verifyShowcase(html.replaceAll(inquiryHref, ''), route);
+    if (
+      [
+        '/',
+        '/contacto/',
+        '/envios-y-entregas/',
+        '/preguntas-frecuentes/',
+      ].includes(route)
+    )
+      verifyInquiry(html, route);
+  }
 
   if (!/^<!doctype html>/i.test(html)) fail(`${route} has no HTML doctype`);
   if (!/<main(?:\s|>)/i.test(html)) fail(`${route} has no main landmark`);
@@ -245,8 +268,7 @@ for (const product of catalog.products) {
       Object.keys(product.price).length !== 1
     )
       fail(`product ${product.id} exposes a price in catalog.json`);
-    if (!productHtml.includes(showcase.notice))
-      fail(`product ${product.id} is missing the showcase notice`);
+    verifyInquiry(productHtml, productPath);
     continue;
   }
   if (

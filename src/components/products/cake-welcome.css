@@ -112,6 +112,7 @@
   border-radius: 49% 49% 34px 34px;
 }
 .product-detail .cake-album .product-gallery__slides {
+  position: relative;
   width: 100%;
   max-height: none;
   height: auto;
@@ -122,6 +123,22 @@
   box-shadow:
     0 0 0 1px #e6bd8b,
     0 12px 30px #4c27452e;
+}
+/* Clip only the clouds to the album. The navigation stays outside the arch. */
+.cake-album .product-gallery__slides::before {
+  content: '';
+  position: absolute;
+  inset: auto -1px -1px;
+  height: 15cqw;
+  z-index: 1;
+  background: var(--cloud) center bottom / 100% auto no-repeat;
+  mask-image: linear-gradient(transparent, black 74%);
+  pointer-events: none;
+}
+.cake-album .product-gallery__stage::after {
+  inset: 9px;
+  border-bottom-color: transparent;
+  mask-image: linear-gradient(black 88%, transparent 98%);
 }
 .cake-album .product-gallery__slide picture {
   display: block;
@@ -137,7 +154,8 @@
 .cake-album .product-gallery__arrow--next {
   right: -22px;
 }
-.cake-album .product-gallery__zoom-label {
+.product-detail .cake-album .product-gallery__zoom-label {
+  bottom: 9cqw;
   padding: 8px;
   gap: 0;
   background: #fff9ee;
@@ -146,7 +164,7 @@
 }
 .cake-album .photo-count {
   left: 50%;
-  bottom: 16px;
+  bottom: 10cqw;
   translate: -50% 0;
   white-space: nowrap;
   font-weight: 700;
@@ -211,8 +229,9 @@
 }
 .cake-panel,
 .welcome-note {
+  --ink: var(--luna-plum);
   background: var(--luna-paper);
-  color: var(--luna-plum);
+  color: var(--ink);
   border-radius: 32px;
   padding: 12px clamp(15px, 1.8vw, 26px) 22px;
   box-shadow: 0 7px 38px #5620391a;
@@ -732,12 +751,13 @@ body:has(.cake-welcome #luna-review[open]) .mobile-navigation {
   .cake-welcome > .breadcrumb {
     display: none;
   }
-  .cake-welcome .luna-sky:after {
-    height: 14%;
-    background-image: url('../../assets/sky/detail-day-mobile.webp');
-  }
-  [data-sky='night'] .cake-welcome .luna-sky:after {
-    background-image: url('../../assets/sky/detail-night-mobile.webp');
+  .cake-welcome::after {
+    content: '';
+    position: absolute;
+    inset: calc(100% - 1px) 0 auto;
+    height: 24px;
+    background: linear-gradient(var(--luna-paper), transparent);
+    pointer-events: none;
   }
   .cake-welcome .luna-sky__lights i:nth-child(1) {
     left: 7%;
@@ -810,7 +830,7 @@ body:has(.cake-welcome #luna-review[open]) .mobile-navigation {
   }
   .cake-album .photo-count {
     padding: 4px 8px;
-    bottom: 9px;
+    bottom: 12cqw;
     font-size: 11px;
     left: calc(50% - 14px);
   }
@@ -828,7 +848,7 @@ body:has(.cake-welcome #luna-review[open]) .mobile-navigation {
     height: 30px;
     min-width: 0;
     min-height: 0;
-    bottom: 7px;
+    bottom: 10cqw;
     right: 7px;
     padding: 5px;
   }

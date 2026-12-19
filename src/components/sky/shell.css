@@ -170,9 +170,12 @@ body .site-header.site-header--home::after {
     width: 94%;
     justify-content: space-between;
   }
-  body .site-header.site-header--home::after {
+  body .site-header.site-header--home::after,
+  body .mobile-navigation::before {
     height: 24px;
-    background-image: url('../../assets/sky/trim-mobile.webp');
+    background: url('../../assets/sky/stitched-edge.svg') center / 100% 100%
+      no-repeat;
+    filter: drop-shadow(0 2px 3px #55365c14);
   }
   body .site-header.site-header--home .brand-home--header {
     inset: auto;
@@ -257,29 +260,14 @@ body .site-header.site-header--home::after {
     border-block-start: none;
     background: var(--luna-paper);
     overflow: visible;
-    box-shadow: 0 -4px 12px #61405113;
+    box-shadow: none;
   }
-  body .mobile-navigation:before {
+  body .mobile-navigation::before {
     content: '';
     position: absolute;
-    inset: auto 0 99%;
-    height: 28px;
-    background: url('../../assets/sky/trim-mobile.webp') center/100% 100%;
+    inset: auto 0 calc(100% - 1px);
     transform: scaleY(-1);
     pointer-events: none;
-  }
-  body .mobile-navigation:after {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      90deg,
-      #bd895c80 0 3px,
-      transparent 3px 6px
-    );
-    z-index: -1;
   }
   body .mobile-navigation li:nth-child(3) .mobile-navigation__icon {
     outline: 1px dashed var(--luna-stitch);
