@@ -1,3 +1,5 @@
+import { showcase } from '../src/content/showcase.ts';
+import { isCommercial } from '../src/config/site-mode.ts';
 import { isSkyScript } from './sky-scripts.mjs';
 import { access, readdir, readFile } from 'node:fs/promises';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
@@ -7,12 +9,14 @@ const siteOrigin = 'https://lunatartas.es';
 const deploymentBase =
   (process.env.PAGES_BASE_PATH ?? '/').replace(/\/+$/, '') || '/';
 const htmlFiles = [];
+const scriptFiles = [];
 const stylesheetFiles = new Set();
 
 async function walk(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const pathname = join(directory, entry.name);
     if (entry.isDirectory()) await walk(pathname);
+    else if (extname(entry.name) === '.js') scriptFiles.push(pathname);
     else if (extname(entry.name) === '.html') htmlFiles.push(pathname);
   }
 }
@@ -79,8 +83,28 @@ function isAllowedProductListingModule(route, tagName, src) {
   );
 }
 
+function verifyShowcase(text, file) {
+  // Check generated output too: free-text YAML, metadata and photo captions
+  // can contain commercial information independent of the structured price.
+  const forbidden =
+    /€|&euro;|\d\s*(?:eur|euros?)\b|\d['’]\d{2}\b|\bwa\.me\/|api\.whatsapp\.com|data-(?:amount|contact-url|budget|price|minor|review|prepare|analytics-contact-whatsapp)\b|name="hasta"|value="price-(?:asc|desc)"|"offers"\s*:|"(?:lowPrice|priceCurrency|amountMinor)"\s*:|"(?:Aggregate)?Offer"/i;
+  const match = text.match(forbidden);
+  if (match)
+    fail(`${file} exposes commercial data in showcase mode (${match[0]})`);
+}
+
 await walk(dist);
 if (htmlFiles.length === 0) fail('no HTML pages found');
+
+if (!isCommercial) {
+  for (const file of scriptFiles) {
+    const script = await readFile(file, 'utf8');
+    if (/€|\bwa\.me\/|api\.whatsapp\.com|\d\s*(?:eur|euros?)\b/i.test(script))
+      fail(
+        `${relative(dist, file)} contains commercial pricing or WhatsApp links`,
+      );
+  }
+}
 
 const available = new Set(htmlFiles.map(routeFor));
 const pages = new Map();
@@ -88,6 +112,7 @@ for (const file of htmlFiles) {
   const route = routeFor(file);
   const html = await readFile(file, 'utf8');
   pages.set(route, html);
+  if (!isCommercial) verifyShowcase(html, route);
 
   if (!/^<!doctype html>/i.test(html)) fail(`${route} has no HTML doctype`);
   if (!/<main(?:\s|>)/i.test(html)) fail(`${route} has no main landmark`);
@@ -192,6 +217,15 @@ if (!Array.isArray(catalog.products) || catalog.products.length === 0) {
   fail('catalog has no published product for the critical smoke');
 }
 
+if (!isCommercial) verifyShowcase(JSON.stringify(catalog), 'catalog.json');
+const listing = pages.get('/productos/') ?? '';
+if (
+  isCommercial &&
+  (!listing.includes('data-budget') || !listing.includes('value="price-asc"'))
+) {
+  fail('commercial listing is missing price controls');
+}
+
 for (const product of catalog.products) {
   if (
     typeof product.url !== 'string' ||
@@ -204,6 +238,24 @@ for (const product of catalog.products) {
   if (productHtml === undefined) fail(`product ${product.id} page is missing`);
   if (!productHtml.includes(`<link rel="canonical" href="${product.url}">`)) {
     fail(`product ${product.id} canonical does not match catalog.json`);
+  }
+  if (!isCommercial) {
+    if (
+      product.price?.kind !== 'on_request' ||
+      Object.keys(product.price).length !== 1
+    )
+      fail(`product ${product.id} exposes a price in catalog.json`);
+    if (!productHtml.includes(showcase.notice))
+      fail(`product ${product.id} is missing the showcase notice`);
+    continue;
+  }
+  if (
+    product.price.kind !== 'on_request' &&
+    (!productHtml.includes('€') || !/"offers"\s*:/.test(productHtml))
+  ) {
+    fail(
+      `product ${product.id} lacks its commercial price or structured offer`,
+    );
   }
   if (!/href="https:\/\/wa\.me\/\d+\?text=[^"]+"/i.test(productHtml)) {
     fail(`product ${product.id} has no WhatsApp conversion CTA`);

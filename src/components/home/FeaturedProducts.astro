@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import { Image, Picture } from 'astro:assets';
 import featuredBackground from '../../assets/home/featured-products/fondo-banner.png';
 import lunaBanner from '../../assets/home/featured-products/luna-banner.png';
@@ -170,9 +171,11 @@ const mosaicItems = featured
                 <span class="featured-products__product-name">
                   {product.name}
                 </span>
-                <span class="featured-products__product-price">
-                  {product.priceLabel}
-                </span>
+                {isCommercial && (
+                  <span class="featured-products__product-price">
+                    {product.priceLabel}
+                  </span>
+                )}
                 <svg
                   class="featured-products__favorite"
                   viewBox="0 0 24 24"

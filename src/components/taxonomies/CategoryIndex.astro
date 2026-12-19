@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import { Image, Picture } from 'astro:assets';
 import heroImage from '../../assets/categories/categories-hero.png';
 import cloudImage from '../../assets/home/custom-idea/nube-azul.png';
@@ -119,6 +120,6 @@ const listing = projectTaxonomyIndex(catalog, 'category', 'productos');
     )
   }
 
-  <CategoryBenefits />
-  <CustomIdeaCta sourcePage="/categorias/" />
+  {isCommercial && <CategoryBenefits />}
+  {isCommercial && <CustomIdeaCta sourcePage="/categorias/" />}
 </div>

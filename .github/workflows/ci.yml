@@ -75,3 +75,13 @@ jobs:
 
       - name: Verify representative mutation is rejected
         run: npm run verify:mutation
+
+      - name: Verify commercial publication
+        env:
+          SITE_MODE: commercial
+        run: |
+          npm run build
+          npm run verify:artifact
+          npm run verify:links
+          npm run verify:structured-data
+          npm run verify:security

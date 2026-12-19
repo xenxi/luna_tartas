@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../config/site-mode';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import logo from '../assets/brand/logo-luna-tartas.png';
 import Occasions from '../components/home/Occasions.astro';
@@ -13,7 +14,7 @@ import CustomIdeaCta from '../components/home/CustomIdeaCta.astro';
 import HomeHighlights from '../components/home/HomeHighlights.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { siteConfig } from '../config/site';
-import { loadCatalog } from '../lib/catalog/source';
+import { loadCatalog } from '../lib/catalog/site-catalog';
 import { routes } from '../lib/catalog/domain/routes';
 import { createApprovedSiteIdentityJsonLd } from '../lib/seo/structured-data/organization';
 import '../components/home/home-composition.css';
@@ -39,9 +40,9 @@ const siteIdentity = createApprovedSiteIdentityJsonLd(
     <Collection catalog={catalog} />
     <Occasions catalog={catalog} />
     <TaxonomyDiscovery catalog={catalog} />
-    <TrustAndWork />
+    {isCommercial && <TrustAndWork />}
     <FeaturedProducts catalog={catalog} />
-    <CustomIdeaCta />
+    {isCommercial && <CustomIdeaCta />}
     <HomeHighlights catalog={catalog} />
   </div>
 </BaseLayout>

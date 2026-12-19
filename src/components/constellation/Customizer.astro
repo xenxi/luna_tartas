@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import {
   faces,
   palettes,
@@ -11,7 +12,7 @@ import { hangerArt, originalHanger } from '../../content/hanger-art';
 import { illustration } from './art';
 import { routes } from '../../lib/catalog/domain/routes';
 import { getPublishedProducts } from '../../lib/catalog/domain/queries';
-import { loadCatalog } from '../../lib/catalog/source';
+import { loadCatalog } from '../../lib/catalog/site-catalog';
 import { withBasePath } from '../../lib/site/urls';
 import './customizer.css';
 interface Props {
@@ -293,15 +294,17 @@ const facePaths = illustration('box', 'icon')
   }
   <small class="preview-hint" data-preview-hint
     >{
-      kind === 'box' || kind === 'star'
-        ? 'Simulación ilustrada. Confirmaremos el acabado contigo.'
-        : kind === 'paper' &&
-            preview.photo &&
-            ['tag', 'invite', 'kit', 'dino', 'card', 'carousel'].includes(
-              preview.photo,
-            )
-          ? 'Vista orientativa del nombre. Los demás datos de la foto son de ejemplo.'
-          : 'Vista orientativa. Confirmaremos el diseño final contigo.'
+      !isCommercial
+        ? 'Vista orientativa de la personalización.'
+        : kind === 'box' || kind === 'star'
+          ? 'Simulación ilustrada. Confirmaremos el acabado contigo.'
+          : kind === 'paper' &&
+              preview.photo &&
+              ['tag', 'invite', 'kit', 'dino', 'card', 'carousel'].includes(
+                preview.photo,
+              )
+            ? 'Vista orientativa del nombre. Los demás datos de la foto son de ejemplo.'
+            : 'Vista orientativa. Confirmaremos el diseño final contigo.'
     }</small
   >
 </div>

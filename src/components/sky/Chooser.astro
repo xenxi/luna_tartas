@@ -1,6 +1,7 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import { productsIndexContent } from '../../content/products-index';
-import { loadCatalog } from '../../lib/catalog/source';
+import { loadCatalog } from '../../lib/catalog/site-catalog';
 import {
   getPublishedTaxonomies,
   getPublishedProducts,
@@ -37,15 +38,19 @@ const categories = getPublishedTaxonomies(catalog, 'category').filter((item) =>
         }</select
       ></label
     >
-    <label
-      >Presupuesto<select name="hasta"
-        ><option value="">Sin límite</option>{
-          productsIndexContent.budgets.map((price) => (
-            <option value={price}>Hasta {price} €</option>
-          ))
-        }</select
-      ></label
-    >
+    {
+      isCommercial && (
+        <label>
+          Presupuesto
+          <select name="hasta">
+            <option value="">Sin límite</option>
+            {productsIndexContent.budgets.map((price) => (
+              <option value={price}>Hasta {price} €</option>
+            ))}
+          </select>
+        </label>
+      )
+    }
     <button class="luna-button" type="submit">Ver regalos →</button>
   </form>
 </dialog>

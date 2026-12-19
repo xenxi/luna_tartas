@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { loadCatalog } from '../lib/catalog/source';
+import { loadCatalog } from '../lib/catalog/site-catalog';
 import { createSitemapXml, getIndexablePaths } from '../lib/seo/crawl';
 
 export const GET: APIRoute = async () => {

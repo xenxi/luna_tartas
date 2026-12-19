@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import type { PublishedProduct } from '../../lib/catalog/domain/model';
 import { routes } from '../../lib/catalog/domain/routes';
 import { whatsappConfig } from '../../config/contact';
@@ -7,6 +8,7 @@ import { buildProductWhatsAppUrl } from '../../lib/whatsapp/product';
 import { createProductAnalyticsData } from '../../lib/analytics/product';
 import { formatPriceLabel } from '../catalog/price';
 import { withBasePath } from '../../lib/site/urls';
+import { showcase } from '../../content/showcase';
 import { productDetailContent } from '../../content/product-detail';
 import { previewFor } from '../../content/constellation';
 import ContactIcon from '../contact/ContactIcon.astro';
@@ -45,21 +47,27 @@ const analytics = createProductAnalyticsData(product);
 <aside
   class="product-conversion"
   data-gift={product.name}
-  aria-label="Precio y pedido"
+  aria-label={isCommercial ? 'Precio y pedido' : 'Sobre la pieza'}
 >
-  <div class="product-conversion__summary">
-    {preview?.kind === 'hat' && <span class="gift-quantity">Por unidad</span>}
-    <p class="product-conversion__price" aria-live="polite">
-      {formatPriceLabel(product.price)}
-    </p>
-    {quantity && <span class="gift-quantity">·　{quantity}</span>}
-  </div>
+  {
+    isCommercial && (
+      <div class="product-conversion__summary">
+        {preview?.kind === 'hat' && (
+          <span class="gift-quantity">Por unidad</span>
+        )}
+        <p class="product-conversion__price" aria-live="polite">
+          {formatPriceLabel(product.price)}
+        </p>
+        {quantity && <span class="gift-quantity">·　{quantity}</span>}
+      </div>
+    )
+  }
   <p class="product-detail__summary">
     {quantity ? productDetailContent.optionHint : product.summary}
   </p>
 
   {
-    options.length > 0 && (
+    isCommercial && options.length > 0 && (
       <fieldset class="gift-options" hidden>
         <legend>Elige una opción</legend>
         <div>
@@ -86,60 +94,89 @@ const analytics = createProductAnalyticsData(product);
   }
   <slot />
 
-  <div class="product-conversion__action">
-    <div class="product-conversion__actions">
-      <span aria-hidden="true" class="gift-price"
-        >{unit ?? formatPriceLabel(product.price)}</span
-      ><button
-        class="luna-button"
-        hidden
-        data-review
-        aria-label="Consultar por WhatsApp"
-        ><ContactIcon name="whatsapp" /> Consultar {
-          unit && <span class="price-touch">precio</span>
-        }<span>por WhatsApp</span></button
-      >
-      <ActionLink
-        href={href}
-        ariaLabel={`Pedir ${product.name} por WhatsApp`}
-        target="_blank"
-        rel="noopener noreferrer"
-        analytics={{
-          event: 'contact_whatsapp',
-          ctaLocation: 'product-detail',
-          ...analytics,
-        }}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M6 8h12v11H6zM9 8V6a3 3 0 0 1 6 0v2"></path>
-          <path d="M9.5 13.5c1.2 1.5 3.8 1.5 5 0"></path>
-        </svg>
-        Pedir por WhatsApp
-      </ActionLink>
-      <FavoriteButton
-        productId={product.slug}
-        productName={product.name}
-        variant="detail"
-      />
-    </div>
-    <p>
-      {
-        unit
-          ? 'Te confirmamos precio y plazo antes de preparar tu pedido.'
-          : 'Te confirmamos disponibilidad y acabamos de definirlo contigo.'
-      }
-    </p>
-  </div>
-  <div class="order-links">
-    <a href={withBasePath(routes.shipping(), import.meta.env.BASE_URL)}
-      >{productDetailContent.shipping}　→</a
-    >
-    <a
-      hidden
-      data-prepare
-      href={withBasePath(routes.contact(), import.meta.env.BASE_URL)}
-      >✉　{productDetailContent.prepare}</a
-    >
-  </div>
-  <Review />
+  {
+    isCommercial ? (
+      <>
+        <div class="product-conversion__action">
+          <div class="product-conversion__actions">
+            <>
+              <span aria-hidden="true" class="gift-price">
+                {unit ?? formatPriceLabel(product.price)}
+              </span>
+              <button
+                class="luna-button"
+                hidden
+                data-review
+                aria-label="Consultar por WhatsApp"
+              >
+                <ContactIcon name="whatsapp" /> Consultar{' '}
+                {unit && <span class="price-touch">precio</span>}
+                <span>por WhatsApp</span>
+              </button>
+            </>
+            <ActionLink
+              href={href}
+              ariaLabel={`Pedir ${product.name} por WhatsApp`}
+              target="_blank"
+              rel="noopener noreferrer"
+              analytics={{
+                event: 'contact_whatsapp',
+                ctaLocation: 'product-detail',
+                ...analytics,
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 8h12v11H6zM9 8V6a3 3 0 0 1 6 0v2" />
+                <path d="M9.5 13.5c1.2 1.5 3.8 1.5 5 0" />
+              </svg>
+              Pedir por WhatsApp
+            </ActionLink>
+            <FavoriteButton
+              productId={product.slug}
+              productName={product.name}
+              variant="detail"
+            />
+          </div>
+          <p>
+            {unit
+              ? 'Te confirmamos precio y plazo antes de preparar tu pedido.'
+              : 'Te confirmamos disponibilidad y acabamos de definirlo contigo.'}
+          </p>
+        </div>
+        <div class="order-links">
+          <a href={withBasePath(routes.shipping(), import.meta.env.BASE_URL)}>
+            {productDetailContent.shipping}　→
+          </a>
+          <a
+            hidden
+            data-prepare
+            href={withBasePath(routes.contact(), import.meta.env.BASE_URL)}
+          >
+            ✉　{productDetailContent.prepare}
+          </a>
+        </div>
+        <Review />
+      </>
+    ) : (
+      <div class="showcase-note">
+        <>
+          <span>{showcase.notice}</span>
+          <FavoriteButton
+            productId={product.slug}
+            productName={product.name}
+            variant="detail"
+          />
+        </>
+      </div>
+    )
+  }
 </aside>
+<style>
+  .showcase-note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--luna-wine);
+    font-weight: 600;
+  }
+</style>

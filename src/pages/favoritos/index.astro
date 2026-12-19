@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FavoritesPage from '../../components/favorites/FavoritesPage.astro';
 import { routes } from '../../lib/catalog/domain/routes';
-import { loadCatalog } from '../../lib/catalog/source';
+import { loadCatalog } from '../../lib/catalog/site-catalog';
 
 const catalog = await loadCatalog();
 ---

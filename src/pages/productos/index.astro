@@ -1,10 +1,11 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductListing from '../../components/products/ProductListing.astro';
 import CatalogHero from '../../components/catalog/CatalogHero.astro';
 import CategoryBenefits from '../../components/taxonomies/CategoryBenefits.astro';
 import CustomIdeaCta from '../../components/home/CustomIdeaCta.astro';
-import { loadCatalog } from '../../lib/catalog/source';
+import { loadCatalog } from '../../lib/catalog/site-catalog';
 import { routes } from '../../lib/catalog/domain/routes';
 import { catalogPageContent } from '../../content/catalog-pages';
 import ProductsBenefits from '../../components/products/ProductsBenefits.astro';
@@ -31,10 +32,18 @@ const catalog = await loadCatalog();
       variant="sky"
     />
     <ProductListing catalog={catalog} />
-    <div class="products-desktop-benefits"><ProductsBenefits /></div>
-    <div class="products-compact-closing">
-      <CategoryBenefits />
-      <CustomIdeaCta sourcePage={routes.products()} />
-    </div>
+    {
+      isCommercial && (
+        <>
+          <div class="products-desktop-benefits">
+            <ProductsBenefits />
+          </div>
+          <div class="products-compact-closing">
+            <CategoryBenefits />
+            <CustomIdeaCta sourcePage={routes.products()} />
+          </div>
+        </>
+      )
+    }
   </div>
 </BaseLayout>

@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import type { Catalog, TaxonomyKind } from '../../lib/catalog/domain/model';
 import type { MediaProjection } from '../catalog/types';
 import CardList from '../patterns/CardList.astro';
@@ -73,6 +74,6 @@ const heroContent = catalogPageContent.taxonomy[kind];
       </ContentSection>
     )
   }
-  <CategoryBenefits />
-  <CustomIdeaCta sourcePage={routes.taxonomyIndex(kind)} />
+  {isCommercial && <CategoryBenefits />}
+  {isCommercial && <CustomIdeaCta sourcePage={routes.taxonomyIndex(kind)} />}
 </div>

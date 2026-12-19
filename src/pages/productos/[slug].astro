@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductDetail from '../../components/products/ProductDetail.astro';
@@ -8,7 +9,7 @@ import CustomIdeaCta from '../../components/home/CustomIdeaCta.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import { productAliases } from '../../content/constellation';
 import { siteConfig } from '../../config/site';
-import { loadCatalog } from '../../lib/catalog/source';
+import { loadCatalog } from '../../lib/catalog/site-catalog';
 import {
   getPublishedProducts,
   getPublishedTaxonomies,
@@ -89,13 +90,21 @@ const breadcrumbJsonLd = createBreadcrumbListJsonLd({
     taxonomies={taxonomies}
     breadcrumbs={breadcrumbs}
   />
-  <div class="product-detail-benefits">
-    <p>Todo pensado para sorprender</p>
-    <CategoryBenefits />
-  </div>
+  {
+    isCommercial && (
+      <div class="product-detail-benefits">
+        <p>Todo pensado para sorprender</p>
+        <CategoryBenefits />
+      </div>
+    )
+  }
   <ProductRelated catalog={catalog} product={product} />
   <div class="product-detail-extras">
-    <CustomIdeaCta sourcePage={routes.product(product.slug)} />
+    {
+      isCommercial && (
+        <CustomIdeaCta sourcePage={routes.product(product.slug)} />
+      )
+    }
   </div>
 </BaseLayout>
 

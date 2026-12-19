@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 import { catalogImageMap } from '../components/catalog/catalog-images';
 import { getCanonicalUrl } from '../config/site';
 import { createPublicCatalog } from '../lib/catalog/public-projection';
-import { loadCatalog } from '../lib/catalog/source';
+import { loadCatalog } from '../lib/catalog/site-catalog';
 
 export const GET: APIRoute = async () => {
   const catalog = await loadCatalog();

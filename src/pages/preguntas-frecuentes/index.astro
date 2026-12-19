@@ -1,7 +1,10 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import FaqPage from '../../components/faq/FaqPage.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import { faqContent } from '../../content/faq';
+import ShowcasePage from '../../components/site/ShowcasePage.astro';
+import { showcase } from '../../content/showcase';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { routes } from '../../lib/catalog/domain/routes';
 import { faqBreadcrumb } from '../../lib/seo/navigation';
@@ -19,9 +22,17 @@ const breadcrumbJsonLd = createBreadcrumbListJsonLd({
   title={faqContent.metadata.title}
   titleSuffix=""
   canonicalPath={routes.faq()}
-  description={faqContent.metadata.description}
+  description={isCommercial
+    ? faqContent.metadata.description
+    : showcase.notice + ' ' + showcase.introduction}
 >
-  <JsonLd data={faqJsonLd} />
+  {isCommercial && <JsonLd data={faqJsonLd} />}
   <JsonLd data={breadcrumbJsonLd} />
-  <FaqPage />
+  {
+    isCommercial ? (
+      <FaqPage />
+    ) : (
+      <ShowcasePage title={faqContent.metadata.title.split(' | ')[0]!} />
+    )
+  }
 </BaseLayout>

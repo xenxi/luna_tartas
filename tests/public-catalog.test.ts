@@ -1,3 +1,5 @@
+import { resolveSiteMode } from '../src/config/site-mode';
+import { showcaseCatalog } from '../src/lib/catalog/showcase';
 import { describe, expect, it } from 'vitest';
 import type {
   Catalog,
@@ -177,5 +179,68 @@ describe('public catalog projection', () => {
     ).rejects.toThrow(
       'Public catalog cover URL must use the configured HTTPS origin',
     );
+  });
+});
+
+describe('site publication mode', () => {
+  it('only enables sales on explicit opt-in', () => {
+    for (const value of [
+      undefined,
+      '',
+      'showcase',
+      'Commercial',
+      'commercial ',
+      'true',
+    ]) {
+      expect(resolveSiteMode(value)).toBe('showcase');
+    }
+    expect(resolveSiteMode('commercial')).toBe('commercial');
+  });
+
+  it('removes offers and sales notes without mutating Studio data', async () => {
+    const original = product({
+      kind: 'from',
+      amountMinor: 1250,
+      currency: 'EUR',
+    });
+    const photo = {
+      ...original.media.cover,
+      alt: 'Imagen del diseño\nPrecio por unidad 12,50 €',
+      caption: 'Pedidos por WhatsApp',
+    };
+    const catalog: Catalog = {
+      categories: [taxonomy('category', 'category')],
+      occasions: [taxonomy('occasion', 'occasion')],
+      recipients: [taxonomy('recipient', 'recipient')],
+      products: [
+        {
+          ...original,
+          seo: { description: 'Consulta el precio por WhatsApp' },
+          summary: "Pack (0'30 etiqueta)",
+          description: 'Mide 8,47 × 10,85 cm.\nPedido mínimo de 10 unidades.',
+          links: { wallapop: 'https://es.wallapop.com/item/ejemplo' },
+          media: { cover: { ...photo, category: photo }, gallery: [photo] },
+          customization: {
+            kind: 'available',
+            options: ['Nombre', 'Opción A — 12,50 €'],
+            description: 'Elige el nombre.\nConsultar precio.',
+          },
+        },
+      ],
+    };
+    const snapshot = structuredClone(catalog);
+    const display = showcaseCatalog(catalog);
+    const visible = await createPublicCatalog(display, coverResolver);
+    expect(visible.products[0]).toMatchObject({
+      price: { kind: 'on_request' },
+      customization: { options: ['Nombre'], description: 'Elige el nombre.' },
+    });
+    const output = JSON.stringify(display);
+    expect(output).toContain('Mide 8,47 × 10,85 cm.');
+    expect(output).toContain('Imagen del diseño');
+    expect(output).not.toMatch(
+      /€|0'30|precio|wallapop|pedidos?|whatsapp|amountMinor/i,
+    );
+    expect(catalog).toEqual(snapshot);
   });
 });

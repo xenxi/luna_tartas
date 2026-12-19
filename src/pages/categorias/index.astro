@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CategoryIndex from '../../components/taxonomies/CategoryIndex.astro';
-import { loadCatalog } from '../../lib/catalog/source';
+import { loadCatalog } from '../../lib/catalog/site-catalog';
 import { routes } from '../../lib/catalog/domain/routes';
 
 const catalog = await loadCatalog();

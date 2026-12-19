@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import type {
   PublishedProduct,
   Taxonomy,
@@ -26,6 +27,7 @@ import { garland } from '../constellation/art';
 import Ornament from '../ui/Ornament.astro';
 import CakeWelcome from './CakeWelcome.astro';
 import { cakeSpotlight } from '../../content/home/hero';
+import { cakePhotos } from '../home/cake-photos';
 import { priceOptions } from './price-options';
 
 interface Props {
@@ -39,6 +41,7 @@ const preview = previewFor(product);
 const novel = preview && preview.kind !== 'paper';
 const analytics = createProductAnalyticsData(product);
 const welcome =
+  isCommercial &&
   product.slug === cakeSpotlight.slug &&
   product.customization.kind === 'available' &&
   priceOptions(product.customization.options).length > 0;
@@ -113,7 +116,14 @@ const taxonomyGroups = [
                 </div>
               </div>
             )}
-            <ProductGallery product={product} />
+            <ProductGallery
+              product={product}
+              photos={
+                !isCommercial && product.slug === cakeSpotlight.slug
+                  ? cakePhotos(product)
+                  : undefined
+              }
+            />
             <span aria-hidden="true" class="luna-seal" />
           </div>
           <div class="product-detail__intro">
@@ -177,15 +187,28 @@ const taxonomyGroups = [
             </a>
           )
         }
-        <a href={withBasePath('/envios-y-entregas/', import.meta.env.BASE_URL)}
-          >{productDetailContent.deliveryLabel}</a
-        >
-        <a
-          href={withBasePath(
-            '/preguntas-frecuentes/',
-            import.meta.env.BASE_URL,
-          )}>{productDetailContent.questionsLabel}</a
-        >
+        {
+          isCommercial && (
+            <>
+              <a
+                href={withBasePath(
+                  '/envios-y-entregas/',
+                  import.meta.env.BASE_URL,
+                )}
+              >
+                {productDetailContent.deliveryLabel}
+              </a>
+              <a
+                href={withBasePath(
+                  '/preguntas-frecuentes/',
+                  import.meta.env.BASE_URL,
+                )}
+              >
+                {productDetailContent.questionsLabel}
+              </a>
+            </>
+          )
+        }
       </nav>
       <section
         class="product-detail__story"

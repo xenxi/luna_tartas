@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TaxonomyLanding from '../../components/taxonomies/TaxonomyLanding.astro';
-import { loadCatalog } from '../../lib/catalog/source';
+import { loadCatalog } from '../../lib/catalog/site-catalog';
 import {
   findPublishedTaxonomyBySlug,
   getProductsForTaxonomy,

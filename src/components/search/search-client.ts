@@ -64,7 +64,7 @@ function configurationFrom(root: HTMLElement): SearchConfiguration {
     catalogUrl: requiredData(root, 'catalogUrl'),
     searchUrl: requiredData(root, 'searchUrl'),
     productsUrl: requiredData(root, 'productsUrl'),
-    contactUrl: requiredData(root, 'contactUrl'),
+    contactUrl: root.dataset.contactUrl ?? '',
     basePath: requiredData(root, 'basePath'),
     canonicalOrigin: requiredData(root, 'canonicalOrigin'),
   };
@@ -506,9 +506,11 @@ class SearchController {
 
     if (entry.kind === 'product') {
       const meta = element(this.document, 'span', 'search-result__meta');
-      const price = element(this.document, 'strong');
-      price.textContent = formatPublicPriceLabel(entry.product.price);
-      meta.append(price);
+      if (this.config.contactUrl) {
+        const price = element(this.document, 'strong');
+        price.textContent = formatPublicPriceLabel(entry.product.price);
+        meta.append(price);
+      }
       const category = entry.product.taxonomies.category[0];
       if (category !== undefined) {
         const categoryLabel = element(this.document, 'span');
@@ -550,8 +552,9 @@ class SearchController {
     heading.textContent = 'No hemos encontrado justo eso.';
     empty.append(heading);
     const copy = element(this.document, 'p');
-    copy.textContent =
-      'Prueba con otras palabras o cuéntanos tu idea. Seguro que podemos crear algo especial.';
+    copy.textContent = this.config.contactUrl
+      ? 'Prueba con otras palabras o cuéntanos tu idea. Seguro que podemos crear algo especial.'
+      : 'Prueba con otras palabras.';
     empty.append(copy);
     const actions = element(this.document, 'div', 'search-empty__actions');
     const products = element(
@@ -562,16 +565,18 @@ class SearchController {
     products.href = this.config.productsUrl;
     products.textContent = 'Ver todos los productos';
     actions.append(products);
-    const contact = element(
-      this.document,
-      'a',
-      'action-link action-link--primary',
-    );
-    contact.href = this.config.contactUrl;
-    contact.textContent = 'Cuéntanos tu idea';
-    contact.dataset.analyticsContactWhatsapp = '';
-    contact.dataset.analyticsCtaLocation = 'search-empty';
-    actions.append(contact);
+    if (this.config.contactUrl) {
+      const contact = element(
+        this.document,
+        'a',
+        'action-link action-link--primary',
+      );
+      contact.href = this.config.contactUrl;
+      contact.textContent = 'Cuéntanos tu idea';
+      contact.dataset.analyticsContactWhatsapp = '';
+      contact.dataset.analyticsCtaLocation = 'search-empty';
+      actions.append(contact);
+    }
     empty.append(actions);
     this.output.append(empty);
     this.footer.hidden = true;

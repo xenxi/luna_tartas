@@ -1,0 +1,56 @@
+---
+import Breadcrumb from '../navigation/Breadcrumb.astro';
+import { showcase } from '../../content/showcase';
+import { routes } from '../../lib/catalog/domain/routes';
+import { withBasePath } from '../../lib/site/urls';
+import { publicContactConfig } from '../../config/contact';
+
+interface Props {
+  title: string;
+  contact?: boolean;
+}
+const { title, contact } = Astro.props;
+---
+
+<div class="visual-container">
+  <Breadcrumb
+    items={[
+      { label: 'Inicio', href: routes.home() },
+      { label: title, current: true },
+    ]}
+  />
+</div>
+<section class="showcase-page">
+  <h1>{title}</h1>
+  <p>{showcase.notice}</p>
+  <p>{showcase.introduction}</p>
+  {
+    contact && (
+      <p>
+        <a href={publicContactConfig.email.href}>
+          {publicContactConfig.email.label}
+        </a>
+      </p>
+    )
+  }
+  <a
+    class="luna-button"
+    href={withBasePath(routes.products(), import.meta.env.BASE_URL)}
+    >{showcase.action} →</a
+  >
+</section>
+<style>
+  .showcase-page {
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: clamp(4rem, 12vh, 9rem) var(--gutter);
+    text-align: center;
+    color: var(--luna-plum);
+  }
+  .showcase-page p {
+    margin: 1rem auto;
+  }
+  .showcase-page .luna-button {
+    margin-top: 1rem;
+  }
+</style>

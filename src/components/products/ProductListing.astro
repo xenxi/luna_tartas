@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import type { Catalog } from '../../lib/catalog/domain/model';
 import CardList from '../patterns/CardList.astro';
 import ContentSection from '../patterns/ContentSection.astro';
@@ -162,18 +163,24 @@ const itemsWithMedia: ProductListingItemProjection[] = await Promise.all(
                 {productsIndexContent.sortLabel}
               </label>
               <select id="listing-sort" data-listing-sort>
-                {productsIndexContent.sortOptions.map((option) => (
-                  <option value={option.value}>{option.label}</option>
-                ))}
+                {productsIndexContent.sortOptions
+                  .filter(
+                    ({ value }) => isCommercial || !value.startsWith('price-'),
+                  )
+                  .map((option) => (
+                    <option value={option.value}>{option.label}</option>
+                  ))}
               </select>
             </div>
             <div class="listing-refine" hidden>
-              <select data-budget aria-label="Precio máximo">
-                <option value="">Precio</option>
-                {productsIndexContent.budgets.map((value) => (
-                  <option value={value}>Hasta {value} €</option>
-                ))}
-              </select>
+              {isCommercial && (
+                <select data-budget aria-label="Precio máximo">
+                  <option value="">Precio</option>
+                  {productsIndexContent.budgets.map((value) => (
+                    <option value={value}>Hasta {value} €</option>
+                  ))}
+                </select>
+              )}
               <select data-category aria-label="Categoría">
                 <option value="">Categoría</option>
                 {getPublishedTaxonomies(catalog, 'category').map((item) => (
@@ -229,12 +236,14 @@ const itemsWithMedia: ProductListingItemProjection[] = await Promise.all(
               aria-label="Restablecer orden"
               hidden
             />
-            <button
-              type="button"
-              data-remove="hasta"
-              aria-label="Quitar filtro de precio"
-              hidden
-            />
+            {isCommercial && (
+              <button
+                type="button"
+                data-remove="hasta"
+                aria-label="Quitar filtro de precio"
+                hidden
+              />
+            )}
             <button
               type="button"
               data-remove="categoria"
@@ -268,7 +277,9 @@ const itemsWithMedia: ProductListingItemProjection[] = await Promise.all(
                 data-search={`${product.name} ${product.summary} ${product.formatLabel ?? ''}`}
                 data-occasions={product.occasionIds.join(' ')}
                 data-categories={product.categoryIds.join(' ')}
-                data-price={product.priceAmountMinor ?? ''}
+                data-price={
+                  isCommercial ? (product.priceAmountMinor ?? '') : undefined
+                }
               >
                 {cakes &&
                 cakes.slug === product.id &&
@@ -283,7 +294,7 @@ const itemsWithMedia: ProductListingItemProjection[] = await Promise.all(
         </CardList>
         <>
           <Discover />
-          <ProductsIdeaCta />
+          {isCommercial && <ProductsIdeaCta />}
         </>
       </ContentSection>
     </div>

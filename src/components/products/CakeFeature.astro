@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import { Image } from 'astro:assets';
 import type { cakeSelection } from '../home/cake-selection';
 import { cakeSpotlight } from '../../content/home/hero';
@@ -60,8 +61,14 @@ const hint =
     <p>✦　Para dar la bienvenida</p>
     <h3><a data-cake-link href={first.href}>{cakeSpotlight.cardTitle}</a></h3>
     <button hidden data-edit-name><span data-dedication>para ti</span></button>
-    <strong data-cake-price={coverPrice}>{coverPrice}</strong>
-    <small data-cake-hint hidden={!hint}>{hint}</small>
+    {isCommercial && <strong data-cake-price={coverPrice}>{coverPrice}</strong>}
+    {
+      isCommercial && (
+        <small data-cake-hint hidden={!hint}>
+          {hint}
+        </small>
+      )
+    }
     <div>
       {
         cakes.themes.map(({ image, href, label }, i) => (
@@ -76,7 +83,8 @@ const hint =
         ))
       }
     </div>
-    <a class="luna-button" data-cake-link href={first.href}>Elegir mi tarta →</a
+    <a class="luna-button" data-cake-link href={first.href}
+      >{isCommercial ? 'Elegir mi tarta' : 'Ver la tarta'} →</a
     >
   </div>
 </article>

@@ -1,4 +1,6 @@
 ---
+import { showcase } from '../../content/showcase';
+import { isCommercial } from '../../config/site-mode';
 import type { LegalPageContent } from '../../content/legal';
 import { legalBreadcrumb } from '../../lib/seo/navigation';
 import { withBasePath } from '../../lib/site/urls';
@@ -22,7 +24,13 @@ const { content } = Astro.props;
       <div class="legal-hero__copy">
         <p class="eyebrow">{content.hero.eyebrow}</p>
         <h1 id="legal-title">{content.hero.title}</h1>
-        <p class="legal-hero__intro">{content.hero.intro}</p>
+        <p class="legal-hero__intro">
+          {
+            !isCommercial && content.kind === 'terms'
+              ? showcase.notice
+              : content.hero.intro
+          }
+        </p>
         <p class="legal-hero__updated">{content.hero.updated}</p>
       </div>
       <div class="legal-hero__art" aria-hidden="true">

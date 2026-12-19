@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import { cakeSpotlight } from '../../content/home/hero';
 import '../constellation/scene.css';
 import { hangerSlug, photoFocus } from '../../content/constellation';
@@ -55,7 +56,7 @@ if (!product.href.startsWith('/') || product.href.startsWith('//')) {
       >
     </Heading>
     <p class="catalog-card__summary">{product.summary}</p>
-    <p class="catalog-card__meta">{product.priceLabel}</p>
+    {isCommercial && <p class="catalog-card__meta">{product.priceLabel}</p>}
     <span class="catalog-card__action" aria-hidden="true">
       Ver producto
       <svg viewBox="0 0 24 24" focusable="false">

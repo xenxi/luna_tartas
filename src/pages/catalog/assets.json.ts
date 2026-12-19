@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { catalogImageMap } from '../../components/catalog/catalog-images';
-import { loadCatalog } from '../../lib/catalog/source';
+import { loadCatalog } from '../../lib/catalog/site-catalog';
 import { getCanonicalUrl } from '../../config/site';
 
 export const GET: APIRoute = async () => {

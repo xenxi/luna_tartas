@@ -22,11 +22,11 @@ export function initProductListing(root: HTMLElement): void {
       ?.dataset.listingFilter ?? '';
   const budget = root.querySelector<HTMLSelectElement>('[data-budget]');
   const category = root.querySelector<HTMLSelectElement>('[data-category]');
-  if (!budget || !category) return;
+  if (!category) return;
   root.querySelector('.listing-refine')?.removeAttribute('hidden');
-  budget.value = query.get('hasta') ?? '';
+  if (budget) budget.value = query.get('hasta') ?? '';
   category.value = query.get('categoria') ?? '';
-  if (budget.selectedIndex < 0) budget.selectedIndex = 0;
+  if (budget && budget.selectedIndex < 0) budget.selectedIndex = 0;
   if (category.selectedIndex < 0) category.selectedIndex = 0;
   const toggle = root.querySelector<HTMLButtonElement>('.shop-filters')!;
   const panel = root.querySelector<HTMLElement>('#listing-options')!;
@@ -114,14 +114,16 @@ export function initProductListing(root: HTMLElement): void {
     const cover = covers[index];
     if (!cover) return false;
     const explicit = !!limit || words.some((word) => !base.includes(word));
-    cake.dataset.price = explicit
-      ? (cover.dataset.minor ?? generalPrice)
-      : generalPrice;
-    const price = cake.querySelector<HTMLElement>('[data-cake-price]')!;
-    const hint = cake.querySelector<HTMLElement>('[data-cake-hint]')!;
-    price.textContent =
-      (explicit && cover.dataset.from) || price.dataset.cakePrice!;
-    hint.hidden = explicit || !hint.textContent;
+    if (budget) {
+      cake.dataset.price = explicit
+        ? (cover.dataset.minor ?? generalPrice)
+        : generalPrice;
+      const price = cake.querySelector<HTMLElement>('[data-cake-price]')!;
+      const hint = cake.querySelector<HTMLElement>('[data-cake-hint]')!;
+      price.textContent =
+        (explicit && cover.dataset.from) || price.dataset.cakePrice!;
+      hint.hidden = explicit || !hint.textContent;
+    }
     covers.forEach((el) => (el.hidden = el !== cover));
     cake
       .querySelectorAll<HTMLAnchorElement>('[data-cake-link]')
@@ -139,7 +141,7 @@ export function initProductListing(root: HTMLElement): void {
     return true;
   }
   function update(): void {
-    const limit = Number(budget!.value);
+    const limit = Number(budget?.value ?? '');
     const kind = category!.value;
     for (const button of activeFilters) {
       const field = controls.get(button.dataset.remove!);
@@ -225,7 +227,7 @@ export function initProductListing(root: HTMLElement): void {
     const url = new URL(location.href);
     for (const [key, value] of Object.entries({
       ocasion: occasion,
-      hasta: budget!.value,
+      hasta: budget?.value ?? '',
       categoria: category!.value,
     })) {
       if (value) url.searchParams.set(key, value);
@@ -240,11 +242,11 @@ export function initProductListing(root: HTMLElement): void {
     const formData = new FormData(event.currentTarget as HTMLFormElement);
     occasion = String(formData.get('ocasion') ?? '');
     category.value = String(formData.get('categoria') ?? '');
-    budget.value = String(formData.get('hasta') ?? '');
+    if (budget) budget.value = String(formData.get('hasta') ?? '');
     refine();
     chooser.close();
   });
-  budget.addEventListener('change', refine);
+  budget?.addEventListener('change', refine);
   category.addEventListener('change', refine);
   input.addEventListener('input', update);
   sort.addEventListener('change', update);

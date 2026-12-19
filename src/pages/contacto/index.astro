@@ -1,8 +1,11 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import chatIllustration from '../../assets/home/trust-steps/01-chat.png';
 import ContactPage from '../../components/contact/ContactPage.astro';
 import { contactContent } from '../../content/contact';
 import { siteConfig } from '../../config/site';
+import ShowcasePage from '../../components/site/ShowcasePage.astro';
+import { showcase } from '../../content/showcase';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { routes } from '../../lib/catalog/domain/routes';
 ---
@@ -11,11 +14,22 @@ import { routes } from '../../lib/catalog/domain/routes';
   title={contactContent.metadata.title}
   titleSuffix=""
   canonicalPath={routes.contact()}
-  description={contactContent.metadata.description}
+  description={isCommercial
+    ? contactContent.metadata.description
+    : showcase.notice + ' ' + showcase.introduction}
   image={{
     url: new URL(chatIllustration.src, siteConfig.siteUrl).href,
     alt: 'Ilustración de dos bocadillos de conversación en acuarela.',
   }}
 >
-  <ContactPage />
+  {
+    isCommercial ? (
+      <ContactPage />
+    ) : (
+      <ShowcasePage
+        title={contactContent.metadata.title.split(' | ')[0]!}
+        contact
+      />
+    )
+  }
 </BaseLayout>

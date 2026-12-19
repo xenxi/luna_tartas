@@ -125,7 +125,9 @@ export function initCustomizer(root: HTMLElement) {
       (el) => (el.textContent = image ? 'Consultar precio' : originalPrice),
     );
     root.querySelector('[data-preview-hint]')!.textContent = image
-      ? 'Simulación del modelo. Confirmaremos el precio y la disponibilidad contigo.'
+      ? prices.length
+        ? 'Simulación del modelo. Confirmaremos el precio y la disponibilidad contigo.'
+        : 'Simulación del modelo.'
       : 'Vista orientativa sobre la foto de la percha Luna.';
     update();
     if (
@@ -217,8 +219,8 @@ export function initCustomizer(root: HTMLElement) {
       const count = qty === 1 ? '1 adorno' : qty + ' adornos';
       root.querySelector('[data-count]')!.textContent =
         qty > 4 ? 'Vista de 4 de ' + count : count;
-      if (kind === 'fine')
-        page.querySelector('.gift-price')!.textContent = count;
+      const mobilePrice = page.querySelector('.gift-price');
+      if (kind === 'fine' && mobilePrice) mobilePrice.textContent = count;
       root.querySelector('[data-multi]')!.textContent =
         qty === 1 ? '＋ Añadir nombres' : 'Editar nombres ✎';
       family.hidden = qty === 1;

@@ -32,7 +32,38 @@ gestor de paquetes.
 Este único comando construye ambas presentaciones:
 
 ```powershell
-dir```
+npm run build
+```
+
+### Modo de publicación
+
+La web se genera en exposición por defecto. Solo el valor exacto
+`commercial` de la variable de entorno `SITE_MODE` activa precios y encargos.
+El cambio requiere compilar de nuevo. Los datos originales de Studio se
+conservan en ambos modos.
+
+1. En GitHub, abre **Settings → Secrets and variables → Actions → Variables**.
+2. Crea o edita la variable de repositorio `SITE_MODE` con valor
+   `commercial`. Para volver a exposición usa `showcase` o elimina la variable.
+3. En **Actions → Deploy to GitHub Pages → Run workflow**, selecciona
+   `main` y ejecuta el flujo. Cambiar la variable por sí solo no publica nada.
+4. Comprueba que el despliegue acaba correctamente y revisa una ficha y
+   `/catalog.json`. En exposición, el contrato de precios usa `on_request`
+   sin importe ni moneda y las fichas muestran el aviso de pausa.
+
+Para probar localmente en PowerShell, usa la misma sesión para compilar y
+verificar. Deja el último build en exposición si vas a compartirlo.
+
+```powershell
+$env:SITE_MODE = 'commercial'
+npm run build
+npm run verify:artifact
+Remove-Item Env:SITE_MODE
+npm run build
+npm run verify:artifact
+```
+
+### Vista previa
 
 El resultado queda en `dist/`. Para servir exactamente ese artefacto en local:
 

@@ -1,4 +1,5 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import type { PublishedProduct } from '../../lib/catalog/domain/model';
 import { trustAndWorkContent } from '../../content/home/trust-and-work';
 import { priceOptions } from './price-options';
@@ -24,9 +25,11 @@ const priced = new Set(
       <section aria-labelledby="product-customization-title">
         <p class="product-personalization__eyebrow">Personalización</p>
         <h2 id="product-customization-title">La hacemos única para ti</h2>
-        <p class="product-personalization__description">
-          {customization.description}
-        </p>
+        {customization.description && (
+          <p class="product-personalization__description">
+            {customization.description}
+          </p>
+        )}
         <ul class="product-personalization__options">
           {customization.options.map((option) => (
             <li data-priced={priced.has(option) || undefined}>{option}</li>
@@ -47,21 +50,26 @@ const priced = new Set(
         </div>
       </aside>
 
-      <section class="product-process" aria-labelledby="product-process-title">
-        <details>
-          <summary id="product-process-title">
-            Cómo preparamos tu encargo
-          </summary>
-          <ol>
-            {trustAndWorkContent.trust.steps.map((step) => (
-              <li>
-                <h3>{step.title}</h3>
-                <p>{step.copy}</p>
-              </li>
-            ))}
-          </ol>
-        </details>
-      </section>
+      {isCommercial && (
+        <section
+          class="product-process"
+          aria-labelledby="product-process-title"
+        >
+          <details>
+            <summary id="product-process-title">
+              Cómo preparamos tu encargo
+            </summary>
+            <ol>
+              {trustAndWorkContent.trust.steps.map((step) => (
+                <li>
+                  <h3>{step.title}</h3>
+                  <p>{step.copy}</p>
+                </li>
+              ))}
+            </ol>
+          </details>
+        </section>
+      )}
     </div>
   )
 }

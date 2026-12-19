@@ -1,6 +1,9 @@
 ---
+import { isCommercial } from '../../config/site-mode';
 import ShippingPage from '../../components/shipping/ShippingPage.astro';
 import { shippingContent } from '../../content/shipping';
+import ShowcasePage from '../../components/site/ShowcasePage.astro';
+import { showcase } from '../../content/showcase';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { routes } from '../../lib/catalog/domain/routes';
 ---
@@ -9,7 +12,15 @@ import { routes } from '../../lib/catalog/domain/routes';
   title={shippingContent.metadata.title}
   titleSuffix=""
   canonicalPath={routes.shipping()}
-  description={shippingContent.metadata.description}
+  description={isCommercial
+    ? shippingContent.metadata.description
+    : showcase.notice + ' ' + showcase.introduction}
 >
-  <ShippingPage />
+  {
+    isCommercial ? (
+      <ShippingPage />
+    ) : (
+      <ShowcasePage title={shippingContent.metadata.title.split(' | ')[0]!} />
+    )
+  }
 </BaseLayout>
